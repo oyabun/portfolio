@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <script>(function(){try{var p=JSON.parse(localStorage.getItem('cryz-prefs'))||{};var e=document.documentElement;e.setAttribute('data-theme',p.theme||'system');e.setAttribute('data-accent',p.accent||'pink');if(p.mono)e.classList.add('cryz-mono');if(p.field)e.classList.add('cryz-field');if(p.tilt===false)e.classList.add('cryz-no-tilt');if(p.heroBg!==true)e.classList.add('cryz-no-hero-bg');if(p.heroIcons!==true)e.classList.add('cryz-no-hero-icons');}catch(_){}})();</script>
-  <script>(function(){try{if(localStorage.getItem('work-unlocked')!=='1')document.documentElement.classList.add('work-locked');}catch(_){document.documentElement.classList.add('work-locked');}})();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="../favicon.ico">
@@ -26,9 +25,21 @@
       </a>
       <nav aria-label="Primary">
         <ul>
+          <li><a href="../#work">Work</a></li>
+          <li class="has-sub"><a href="../playground/">Playground</a>
+            <ul class="subnav" aria-label="Playground projects">
+              <li><a href="../playground/den/">Den <small>macOS sandbox app</small></a></li>
+              <li><a href="../playground/vcr/">VCR <small>AI agent replay</small></a></li>
+              <li><a href="../playground/figx/docs/">Figx <small>.fig viewer</small></a></li>
+              <li><a href="../playground/tui-studio/">TUI.Studio <small>TUI editor</small></a></li>
+              <li><a href="../playground/tinyd/">tinyd <small>container TUI</small></a></li>
+              <li><a href="../playground/#conveyor">Conveyor <small>Figma plugin</small></a></li>
+              <li><a href="../playground/#crane">Crane <small>Figma plugin</small></a></li>
+              <li class="sub-all"><a href="../playground/">All playground <small>→</small></a></li>
+            </ul>
+          </li>
+          <li><a href="../about.html">About</a></li>
           <li><a href="../resume.html">Resume</a></li>
-          <li><a href="../#work">Portfolio</a></li>
-          <li><a href="../playground/">Playground</a></li>
           <li><a href="#" data-mail>Contact</a></li>
           <li><a class="cryz" href="../cryz.html" aria-label="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="c2" cx="13.5" cy="6.5" r=".5"/><circle class="c2" cx="17.5" cy="10.5" r=".5"/><circle class="c2" cx="8.5" cy="7.5" r=".5"/><circle class="c2" cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.436-.652-.436-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>theme</a></li>
         </ul>
@@ -64,14 +75,72 @@
       </section>
 
       <section aria-label="Key decisions">
-        <h2>Key decisions</h2>
-        <p>Each card is the decision, the alternative, the reason and the result.</p>
-        <article class="usecase"><h3>Keep one mental model from CLI to desktop</h3><p class="uc-job">&ldquo;An agent built in the app should be the same agent the CLI runs&rdquo;</p><dl><dt>Options</dt><dd>Carry cagent&rsquo;s model into the GUI, or invent a simpler desktop-only abstraction.</dd><dt>What I chose</dt><dd>One model. I had designed cagent&rsquo;s TUI, so I knew which concepts were load-bearing and which were ceremony; the app renamed or hid the ceremony and kept the structure.</dd><dt>Result</dt><dd>An agent built in the app runs in cagent unchanged, and one set of docs serves both audiences.</dd></dl></article>
-        <article class="usecase"><h3>Lead with outcomes, not configuration</h3><p class="uc-job">&ldquo;What do you want this agent to do?&rdquo;</p><dl><dt>What I saw</dt><dd>The v0 opened on agent settings, models and tools, the way a YAML file does.</dd><dt>What I chose</dt><dd>Reordered the experience around the outcome the person wanted, with technical choices defaulted and revealed progressively.</dd><dt>Result</dt><dd>First run to working agent stopped requiring prior knowledge of what a model provider is.</dd></dl></article>
-        <article class="usecase"><h3>Make tools understandable before they&rsquo;re powerful</h3><p class="uc-job">&ldquo;MCP servers are the hardest concept for a non-developer&rdquo;</p><dl><dt>What I chose</dt><dd>Marketplace cards and a setup flow that explain each tool in plain language, show what it can access, and set it up in one click.</dd><dt>Result</dt><dd>Tools became a choice a knowledge worker could make, not a config file they had to trust.</dd></dl></article>
-        <article class="usecase"><h3>Bring Gordon&rsquo;s safety patterns to a new audience</h3><p class="uc-job">&ldquo;The agent acts on my machine, so I need to stay in control&rdquo;</p><dl><dt>What I chose</dt><dd>Carried over the approval flows and danger classification I had designed for Gordon, reworded for people who don&rsquo;t read commands: what will happen, what it touches, and a plain yes or no.</dd><dt>Result</dt><dd>Trust stopped being a developer-only feature.</dd></dl></article>
-        <article class="usecase"><h3>Decide where agents live on the desktop</h3><p class="uc-job">&ldquo;An agent should feel like a helper, not another app to open&rdquo;</p><dl><dt>Options</dt><dd>A system-tray widget that expands into the full app, versus a full-window-only approach.</dd><dt>What I chose</dt><dd>Prototyped the widget to test the always-nearby promise against the cost of a second surface to design and maintain.</dd><dt>Result</dt><dd>The exploration sharpened what the app itself had to get right; the full window carried the product.</dd></dl></article>
-        <article class="usecase"><h3>Validate on the real build, not in Figma</h3><p class="uc-job">&ldquo;No users, no time, and a product that has to work&rdquo;</p><dl><dt>What I chose</dt><dd>With no user base and no recruiting runway, I tested a working internal pre-alpha instead of clickable prototypes.</dd><dt>Result</dt><dd>It traded polish for truth: participants hit real models, real tools and real errors, and the findings were about the product, not the mockups.</dd></dl></article>
+        <h2>Decisions</h2>
+        <p><span class="todo">The demo and pre-alpha screens are private. For the image slots below, either rebuild sanitized versions (no internal names, fake data) and label them &ldquo;recreated&rdquo;, or show the Figma flows. Right now this case has no visuals at all.</span></p>
+
+        <article class="usecase">
+          <h3>Keep one mental model from the CLI to the desktop</h3>
+          <dl>
+            <dt>Options</dt><dd>Carry cagent&rsquo;s model into the GUI, or invent a simpler abstraction just for the desktop.</dd>
+            <dt>What I decided</dt><dd>One model. I had designed cagent&rsquo;s TUI, so I knew which concepts held the structure up and which were ceremony. The app renamed or hid the ceremony and kept the structure.</dd>
+            <dt>What it cost</dt><dd><span class="todo">What the one-model rule forced you to keep that a desktop-only design would have dropped.</span></dd>
+            <dt>What happened</dt><dd>An agent built in the app runs in cagent unchanged, and one set of docs covers both.</dd>
+          </dl>
+          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>The same agent shown twice: as YAML in cagent and as the app&rsquo;s agent screen. Draw lines between matching fields.</div><figcaption>Draft caption: one agent, two surfaces.</figcaption></figure></div>
+        </article>
+
+        <article class="usecase">
+          <h3>Start from what the agent should do</h3>
+          <dl>
+            <dt>Before</dt><dd>The v0 opened on agent settings, models and tools, in the same order as a YAML file.</dd>
+            <dt>What I decided</dt><dd>Start by asking what the person wants the agent to do. Models and tools get sensible defaults and show up later, when they matter.</dd>
+            <dt>What it cost</dt><dd><span class="todo">What the defaults got wrong, and who that hurt (probably developers who wanted to pick a model first).</span></dd>
+            <dt>What happened</dt><dd><span class="todo">What you saw in the usability sessions: did non-developers get to a working agent? Where did they still stall? The old line (&ldquo;stopped requiring prior knowledge&rdquo;) is a claim without the evidence behind it.</span></dd>
+          </dl>
+          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>v0 first screen next to the redesigned first screen.</div><figcaption>Draft caption: the first thing you see, before and after.</figcaption></figure></div>
+        </article>
+
+        <article class="usecase">
+          <h3>Explain each tool before asking anyone to turn it on</h3>
+          <dl>
+            <dt>Before</dt><dd>MCP servers were the hardest concept for non-developers. In the v0 they were a config step.</dd>
+            <dt>What I decided</dt><dd>Marketplace cards and a setup flow that say what each tool does in plain language, show what it can access, and set it up in one click.</dd>
+            <dt>What didn&rsquo;t work</dt><dd><span class="todo">A tool description or permission wording that confused participants.</span></dd>
+            <dt>What happened</dt><dd><span class="todo">What participants did with tools in the sessions.</span></dd>
+          </dl>
+          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>A marketplace card and its setup step, with the access description readable.</div><figcaption>Draft caption: what a tool does and what it can touch, before you add it.</figcaption></figure></div>
+        </article>
+
+        <article class="usecase">
+          <h3>Bring Gordon&rsquo;s approval model to people who don&rsquo;t read commands</h3>
+          <dl>
+            <dt>Before</dt><dd>Gordon&rsquo;s approvals show the command. This audience doesn&rsquo;t read commands.</dd>
+            <dt>What I decided</dt><dd>Kept the approval flow and danger classification I designed for Gordon and rewrote the prompts: what will happen, what it touches, and a plain yes or no.</dd>
+            <dt>What it cost</dt><dd><span class="todo">What gets lost when you hide the command (for example, developers can no longer check exactly what runs).</span></dd>
+            <dt>What happened</dt><dd><span class="todo">How participants reacted to the prompts.</span></dd>
+          </dl>
+          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>The same risky action as a Gordon approval and as an Agents approval, side by side.</div><figcaption>Draft caption: one approval, written for two audiences.</figcaption></figure></div>
+        </article>
+
+        <article class="usecase">
+          <h3>Try a tray widget, keep the full window</h3>
+          <dl>
+            <dt>Options</dt><dd>A system-tray widget that expands into the full app, or the full window only.</dd>
+            <dt>What I did</dt><dd>Prototyped the widget to test whether keeping the agent always nearby was worth a second surface to design and maintain.</dd>
+            <dt>What happened</dt><dd>The full window carried the product. <span class="todo">Why the widget lost: what the prototype showed.</span></dd>
+          </dl>
+          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>The widget prototype, collapsed and expanded. Label it as a discarded exploration.</div><figcaption>Draft caption: the tray widget we didn&rsquo;t ship.</figcaption></figure></div>
+        </article>
+
+        <article class="usecase">
+          <h3>Test the real build instead of a Figma prototype</h3>
+          <dl>
+            <dt>Before</dt><dd>No user base, no time to recruit, and a product that had to work.</dd>
+            <dt>What I decided</dt><dd>Ran usability sessions on the working internal pre-alpha instead of clickable prototypes.</dd>
+            <dt>What it cost</dt><dd><span class="todo">What testing on a real build cost you: bugs derailing sessions, things you couldn&rsquo;t test because they weren&rsquo;t built yet.</span></dd>
+            <dt>What happened</dt><dd>Participants hit real models, real tools and real errors, so what we learned was about the product. <span class="todo">Number of sessions and participants, and one finding that changed the build.</span></dd>
+          </dl>
+        </article>
       </section>
 
       <section aria-label="How it unfolded">
@@ -134,6 +203,5 @@
 
   <script src="../cryz.js" defer></script>
   <script src="../email.js" defer></script>
-  <script src="../work-gate.js" defer></script>
 </body>
 </html>

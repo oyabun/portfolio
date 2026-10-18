@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <script>(function(){try{var p=JSON.parse(localStorage.getItem('cryz-prefs'))||{};var e=document.documentElement;e.setAttribute('data-theme',p.theme||'system');e.setAttribute('data-accent',p.accent||'pink');if(p.mono)e.classList.add('cryz-mono');if(p.field)e.classList.add('cryz-field');if(p.tilt===false)e.classList.add('cryz-no-tilt');if(p.heroBg!==true)e.classList.add('cryz-no-hero-bg');if(p.heroIcons!==true)e.classList.add('cryz-no-hero-icons');}catch(_){}})();</script>
-  <script>(function(){try{if(localStorage.getItem('work-unlocked')!=='1')document.documentElement.classList.add('work-locked');}catch(_){document.documentElement.classList.add('work-locked');}})();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="../favicon.ico">
@@ -26,9 +25,21 @@
       </a>
       <nav aria-label="Primary">
         <ul>
+          <li><a href="../#work">Work</a></li>
+          <li class="has-sub"><a href="../playground/">Playground</a>
+            <ul class="subnav" aria-label="Playground projects">
+              <li><a href="../playground/den/">Den <small>macOS sandbox app</small></a></li>
+              <li><a href="../playground/vcr/">VCR <small>AI agent replay</small></a></li>
+              <li><a href="../playground/figx/docs/">Figx <small>.fig viewer</small></a></li>
+              <li><a href="../playground/tui-studio/">TUI.Studio <small>TUI editor</small></a></li>
+              <li><a href="../playground/tinyd/">tinyd <small>container TUI</small></a></li>
+              <li><a href="../playground/#conveyor">Conveyor <small>Figma plugin</small></a></li>
+              <li><a href="../playground/#crane">Crane <small>Figma plugin</small></a></li>
+              <li class="sub-all"><a href="../playground/">All playground <small>→</small></a></li>
+            </ul>
+          </li>
+          <li><a href="../about.html">About</a></li>
           <li><a href="../resume.html">Resume</a></li>
-          <li><a href="../#work">Portfolio</a></li>
-          <li><a href="../playground/">Playground</a></li>
           <li><a href="#" data-mail>Contact</a></li>
           <li><a class="cryz" href="../cryz.html" aria-label="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="c2" cx="13.5" cy="6.5" r=".5"/><circle class="c2" cx="17.5" cy="10.5" r=".5"/><circle class="c2" cx="8.5" cy="7.5" r=".5"/><circle class="c2" cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.436-.652-.436-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>theme</a></li>
         </ul>
@@ -63,13 +74,57 @@
         <p>The trade-off: exposing more attributes helps comparison but raises cognitive load. The card answers for people who know what they want; the flow answers for people who don't.</p>
       </section>
 
-      <section aria-label="Use cases">
-        <h2>UX use cases</h2>
-        <p>Each card defines the job, the design response, the objective, the measured outcome, and the trade-off made.</p>
-        <article class="usecase"><h3>Hub model cards (designed and coded in docker/model-cards) exposing size, quantization and task fit; comparable at a glance.</h3><p class="uc-job">&ldquo;Find a model that fits my task and my hardware&rdquo;</p><dl><dt>Objective</dt><dd>Make the commit decision (which model to download) cheap and reversible-looking.</dd><dt>Outcome</dt><dd>Discovery spread across ~18,200 distinct models with ~2.1M total pulls; top cards (nomic-embed-text ~313K, Qwen2.5-Coder ~304K, gemma3 ~170K) show varied picks, not one default.</dd><dt>Trade-off</dt><dd>More exposed attributes mean denser cards and cognitive load, traded against trial-and-error downloads.</dd></dl></article>
-        <article class="usecase"><h3>CLI inference UX aligned to the pull/run mental model.</h3><p class="uc-job">&ldquo;Pull and run a model like any image&rdquo;</p><dl><dt>Objective</dt><dd>Reuse Docker's oldest promise so local AI needs no new concepts.</dd><dt>Outcome</dt><dd>~91.5K distinct users and ~124.2K Desktop instances ran models through the familiar loop.</dd><dt>Trade-off</dt><dd>Treating models as images hides inference-specific needs (VRAM, context length), compensated in the cards.</dd></dl></article>
-        <article class="usecase"><h3>Model Runner UI: list, pull, run, delete without leaving the GUI.</h3><p class="uc-job">&ldquo;Manage local models inside Desktop&rdquo;</p><dl><dt>Objective</dt><dd>Give GUI-first developers (Sam) a safe home for what starts as a CLI experiment.</dd><dt>Outcome</dt><dd>Peak ~10,085 monthly active model users (Apr 2026).</dd><dt>Trade-off</dt><dd>Desktop surface area grows; accepted to keep inference discoverable next to containers.</dd></dl></article>
-        <article class="usecase"><h3>AI Model Flow selector: task-first questions narrowing to concrete candidates.</h3><p class="uc-job">&ldquo;Decide between similar models without guessing&rdquo;</p><dl><dt>Objective</dt><dd>Convert overwhelming choice into a shortlist.</dd><dt>Outcome</dt><dd>Part of the pull spread above; the selector repo and Miro documented for handoff continuity.</dd><dt>Trade-off</dt><dd>A guided flow slows expert users, who keep the raw catalog as the escape hatch.</dd></dl></article>
+      <section aria-label="Decisions">
+        <h2>Decisions</h2>
+
+        <article class="usecase">
+          <h3>Make the model card the place you decide what to download</h3>
+          <dl>
+            <dt>Before</dt><dd>Hub had ~18K models. Size, quantization, context window and VRAM needs were buried in READMEs, and a wrong pick cost a multi-gigabyte download and a failed run.</dd>
+            <dt>What I did</dt><dd>Designed the card around a table of variants you can compare row by row (parameters, quantization, context, VRAM, tool calling), with characteristics and benchmarks underneath. I coded it myself in docker/model-cards.</dd>
+            <dt>How I built it</dt><dd><span class="todo">How you went from Figma to code. If you used AI: what context you gave it, what it got wrong, what you rewrote by hand. One concrete moment beats a tool list.</span></dd>
+            <dt>What it cost</dt><dd>Denser cards. Someone who just wants &ldquo;a coding model&rdquo; sees more numbers than they need.</dd>
+            <dt>What didn&rsquo;t work</dt><dd><span class="todo">An attribute you removed, or a layout that tested badly.</span></dd>
+            <dt>How we knew</dt><dd>~2.1M pulls across ~18,200 distinct models. The most pulled cards were different kinds of model (nomic-embed-text ~313K, Qwen2.5-Coder ~304K, gemma3 ~170K), so people were picking for their task. <span class="todo">Is there a before number to compare against, like failed runs right after a pull? If not, say what you&rsquo;d measure.</span></dd>
+          </dl>
+          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>The shipped card with 3–4 annotations on the variant table: what each column answers. If you have an early iteration, put it next to it.</div><figcaption>Draft caption: the questions a card has to answer before a 5 GB download.</figcaption></figure></div>
+        </article>
+
+        <article class="usecase">
+          <h3>Make models work like images in the CLI</h3>
+          <dl>
+            <dt>Before</dt><dd>Running a model locally meant separate tools and new concepts.</dd>
+            <dt>What I decided</dt><dd><code>docker model pull</code> and <code>docker model run</code> follow the same loop developers already use for images.</dd>
+            <dt>What it cost</dt><dd>Models aren&rsquo;t images. VRAM and context length don&rsquo;t fit that mental model, so the card and <code>docker model info</code> had to carry them.</dd>
+            <dt>What didn&rsquo;t work</dt><dd><span class="todo">A command name or output format that changed after people used it.</span></dd>
+            <dt>How we knew</dt><dd>~91.5K distinct users and ~124.2K Desktop instances ran models this way.</dd>
+          </dl>
+          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>Terminal capture: pull → run → <code>docker model info</code> showing the hardware-fit output. A short GIF works better than a still here.</div><figcaption>Draft caption: the image loop, reused for models.</figcaption></figure></div>
+        </article>
+
+        <article class="usecase">
+          <h3>Give models a home in Desktop</h3>
+          <dl>
+            <dt>Before</dt><dd>Models lived in the CLI only. People who work in the GUI had nowhere to see what they had downloaded or how much disk it took.</dd>
+            <dt>What I decided</dt><dd>A Models view in Desktop to list, pull, run and delete, next to containers and images.</dd>
+            <dt>What it cost</dt><dd>One more section in a Desktop sidebar that was already crowded.</dd>
+            <dt>What didn&rsquo;t work</dt><dd><span class="todo">Something in this view you&rsquo;d change now.</span></dd>
+            <dt>How we knew</dt><dd>Monthly active model users peaked at ~10,085 in April 2026.</dd>
+          </dl>
+          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>The Models view in Desktop with a couple of models downloaded and one running.</div><figcaption>Draft caption: local models next to containers and images.</figcaption></figure></div>
+        </article>
+
+        <article class="usecase">
+          <h3>Help people who don&rsquo;t know which model they need</h3>
+          <dl>
+            <dt>Before</dt><dd>The card helps if you know what you&rsquo;re comparing. Plenty of people didn&rsquo;t.</dd>
+            <dt>What I decided</dt><dd>The AI Model Flow: a few questions about the task that narrow the catalog to a shortlist. The full catalog stays for people who already know.</dd>
+            <dt>What it cost</dt><dd>It&rsquo;s slower for experts.</dd>
+            <dt>What didn&rsquo;t work</dt><dd><span class="todo">A question that confused people, or one you dropped.</span></dd>
+            <dt>What happened</dt><dd><span class="todo">Did the flow ship, or stay a prototype? If it stayed a prototype, say so and what testing it taught you. The old copy (&ldquo;selector repo and Miro documented for handoff&rdquo;) isn&rsquo;t an outcome.</span></dd>
+          </dl>
+          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>The flow as 3–4 steps ending on a shortlist. Label it prototype or shipped.</div><figcaption>Draft caption: from &ldquo;what are you building?&rdquo; to three models.</figcaption></figure></div>
+        </article>
       </section>
 
       <section aria-label="Measurement">
@@ -117,6 +172,5 @@
 
   <script src="../cryz.js" defer></script>
   <script src="../email.js" defer></script>
-  <script src="../work-gate.js" defer></script>
 </body>
 </html>

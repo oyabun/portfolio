@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <script>(function(){try{var p=JSON.parse(localStorage.getItem('cryz-prefs'))||{};var e=document.documentElement;e.setAttribute('data-theme',p.theme||'system');e.setAttribute('data-accent',p.accent||'pink');if(p.mono)e.classList.add('cryz-mono');if(p.field)e.classList.add('cryz-field');if(p.tilt===false)e.classList.add('cryz-no-tilt');if(p.heroBg!==true)e.classList.add('cryz-no-hero-bg');if(p.heroIcons!==true)e.classList.add('cryz-no-hero-icons');}catch(_){}})();</script>
-  <script>(function(){try{if(localStorage.getItem('work-unlocked')!=='1')document.documentElement.classList.add('work-locked');}catch(_){document.documentElement.classList.add('work-locked');}})();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="../favicon.ico">
@@ -26,9 +25,21 @@
       </a>
       <nav aria-label="Primary">
         <ul>
+          <li><a href="../#work">Work</a></li>
+          <li class="has-sub"><a href="../playground/">Playground</a>
+            <ul class="subnav" aria-label="Playground projects">
+              <li><a href="../playground/den/">Den <small>macOS sandbox app</small></a></li>
+              <li><a href="../playground/vcr/">VCR <small>AI agent replay</small></a></li>
+              <li><a href="../playground/figx/docs/">Figx <small>.fig viewer</small></a></li>
+              <li><a href="../playground/tui-studio/">TUI.Studio <small>TUI editor</small></a></li>
+              <li><a href="../playground/tinyd/">tinyd <small>container TUI</small></a></li>
+              <li><a href="../playground/#conveyor">Conveyor <small>Figma plugin</small></a></li>
+              <li><a href="../playground/#crane">Crane <small>Figma plugin</small></a></li>
+              <li class="sub-all"><a href="../playground/">All playground <small>→</small></a></li>
+            </ul>
+          </li>
+          <li><a href="../about.html">About</a></li>
           <li><a href="../resume.html">Resume</a></li>
-          <li><a href="../#work">Portfolio</a></li>
-          <li><a href="../playground/">Playground</a></li>
           <li><a href="#" data-mail>Contact</a></li>
           <li><a class="cryz" href="../cryz.html" aria-label="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="c2" cx="13.5" cy="6.5" r=".5"/><circle class="c2" cx="17.5" cy="10.5" r=".5"/><circle class="c2" cx="8.5" cy="7.5" r=".5"/><circle class="c2" cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.436-.652-.436-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>theme</a></li>
         </ul>
@@ -63,13 +74,56 @@
         <p>The key trade-off was decided early: curation over openness. A smaller catalog with visible trust signals beats an unbounded list, with custom-URL servers kept as an escape hatch.</p>
       </section>
 
-      <section aria-label="Use cases">
-        <h2>UX use cases</h2>
-        <p>Each card defines the job, the design response, the objective, the measured outcome, and the trade-off made.</p>
-        <article class="usecase"><h3>Curated Catalog in Desktop plus the Hub Marketplace, with filtering and verified sources.</h3><p class="uc-job">&ldquo;Discover an MCP server I can trust&rdquo;</p><dl><dt>Objective</dt><dd>Cut search cost and trust anxiety so developers land on a server that fits the task.</dd><dt>Outcome</dt><dd>~13.1M catalog pulls and ~10.6M tool-call events; a long adoption tail (Playwright, Obsidian, GitHub, Fetch) rather than one default.</dd><dt>Trade-off</dt><dd>Curation adds review overhead and caps supply, traded against a sharper trust signal than the raw ecosystem.</dd></dl></article>
-        <article class="usecase"><h3>Toolkit add-server flow with client-connection steps for Cursor, Claude and Gordon.</h3><p class="uc-job">&ldquo;Add a server and connect it to my client in a couple of clicks&rdquo;</p><dl><dt>Objective</dt><dd>Turn discovery into a running tool call without config files or terminal archaeology.</dd><dt>Outcome</dt><dd>Desktop 4.45 → 4.6: acquisition 14.2% → 21.6% (+52%), activation of aware users 4.8% → 9.9% (2.1×), awareness → successful call 2.85% → 7.11% (2.5×).</dd><dt>Trade-off</dt><dd>Opinionated defaults shorten the flow but hide advanced configuration, exposed only as escape hatches.</dd></dl></article>
-        <article class="usecase"><h3>Dedicated credential step: secrets entered once, stored by Desktop, never echoed into chat or logs.</h3><p class="uc-job">&ldquo;Configure credentials safely&rdquo;</p><dl><dt>Objective</dt><dd>Make the safe path the easy path for tokens and API keys.</dd><dt>Outcome</dt><dd>Platform/governance users (Marco) could approve tooling without audit anxiety; part of the funnel lift above.</dd><dt>Trade-off</dt><dd>An extra prompt adds friction to every add, accepted to keep secrets out of agent context.</dd></dl></article>
-        <article class="usecase"><h3>Custom MCP Server via URL in Integrations.</h3><p class="uc-job">&ldquo;Bring my own server by URL&rdquo;</p><dl><dt>Objective</dt><dd>Keep the Toolkit useful for servers the catalog has not curated yet.</dd><dt>Outcome</dt><dd>Long-tail servers reachable without leaving the product; dynamic-mcps reached ~51.9K instances.</dd><dt>Trade-off</dt><dd>Openness weakens the curation promise, mitigated by surfacing provenance and permission state.</dd></dl></article>
+      <section aria-label="Decisions">
+        <h2>Decisions</h2>
+
+        <article class="usecase">
+          <h3>Curate the catalog instead of mirroring the whole ecosystem</h3>
+          <dl>
+            <dt>Before</dt><dd>Servers spread by word of mouth and were installed by hand-editing JSON. Nothing said who had published or checked them. Of the Desktop users who knew MCP existed, 2.85% ever got a tool call working.</dd>
+            <dt>What I decided</dt><dd>A smaller catalog, in Desktop and on Hub, where every server shows its publisher and provenance and installs like an image. Filters by task and by verified source.</dd>
+            <dt>What it cost</dt><dd>Every server is reviewed before it&rsquo;s listed, so the catalog grows slower than the ecosystem. <span class="todo">Who did the reviewing, and was that your call or a team decision?</span></dd>
+            <dt>What didn&rsquo;t work</dt><dd><span class="todo">An earlier direction you dropped (an open list, a different filter model, ranking by popularity?) and what made you drop it.</span></dd>
+            <dt>How we knew</dt><dd>~13.1M catalog pulls and ~10.6M tool-call events. Pulls spread across Playwright, Obsidian, GitHub, Fetch and others, so people were choosing a server for their task instead of taking whatever was on top.</dd>
+          </dl>
+          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>Side by side: adding a server the old way (a hand-edited JSON config) and the catalog card for the same server. Circle the publisher and provenance signals.</div><figcaption>Draft caption: the same server, before and after the catalog.</figcaption></figure></div>
+        </article>
+
+        <article class="usecase">
+          <h3>Replace config files with one add-and-connect flow</h3>
+          <dl>
+            <dt>Before</dt><dd>Adding a server meant editing each client&rsquo;s config by hand, and Cursor, Claude and Gordon each did it differently.</dd>
+            <dt>What I decided</dt><dd>One flow in the Toolkit: add the server, pick the client, connect. Defaults cover the common case. Advanced settings sit behind an explicit &ldquo;edit config&rdquo; path.</dd>
+            <dt>What it cost</dt><dd>People who wanted fine control had to go looking for it.</dd>
+            <dt>What didn&rsquo;t work</dt><dd><span class="todo">A step you cut or merged after testing, or a client that didn&rsquo;t fit the flow.</span></dd>
+            <dt>How we knew</dt><dd>From Desktop 4.45 to 4.6, acquisition went from 14.2% to 21.6%, activation of aware users from 4.8% to 9.9%, and awareness to a successful tool call from 2.85% to 7.11%. <span class="todo">What else shipped in those two releases that could explain part of the jump? Say it here, it makes the number more believable.</span></dd>
+          </dl>
+          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>Three frames in a row: add server → choose client → connected and first tool call. Real Desktop screenshots, same server in all three.</div><figcaption>Draft caption: from catalog to a working tool call.</figcaption></figure></div>
+        </article>
+
+        <article class="usecase">
+          <h3>Give credentials their own step</h3>
+          <dl>
+            <dt>Before</dt><dd>Tokens and API keys ended up pasted into config files or into the chat, where the agent and the logs could read them.</dd>
+            <dt>What I decided</dt><dd>A separate credential step. You enter a secret once, Desktop stores it, and it never appears in chat or logs.</dd>
+            <dt>What it cost</dt><dd>One more step every time you add a server.</dd>
+            <dt>What didn&rsquo;t work</dt><dd><span class="todo">Did anyone push back on the extra step? Did you try asking for secrets inline, inside the add flow?</span></dd>
+            <dt>How we knew</dt><dd><span class="todo">What told you it worked: a security review sign-off, a platform team adopting it, fewer support tickets about leaked keys? If nothing was measured, say what you would measure (for example, share of servers configured with stored secrets instead of inline values).</span></dd>
+          </dl>
+          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>The credential step, cropped tight enough to read. Point out where the secret goes and the note that it won&rsquo;t reach the chat.</div><figcaption>Draft caption: secrets go to Desktop, never to the agent.</figcaption></figure></div>
+        </article>
+
+        <article class="usecase">
+          <h3>Leave a door open for servers we hadn&rsquo;t curated</h3>
+          <dl>
+            <dt>Before</dt><dd>Curation meant some servers people needed weren&rsquo;t in the catalog yet.</dd>
+            <dt>What I decided</dt><dd>Add any server by URL from Integrations. Its provenance and permission state stay visible, so it&rsquo;s clear nobody at Docker reviewed it.</dd>
+            <dt>What it cost</dt><dd>It weakens the promise that everything in Docker has been checked.</dd>
+            <dt>What didn&rsquo;t work</dt><dd><span class="todo">Anything you tried for marking unreviewed servers that didn&rsquo;t land.</span></dd>
+            <dt>How we knew</dt><dd>dynamic-mcps reached ~51.9K instances. <span class="todo">Confirm dynamic-mcps is the custom-URL path; the old copy implied it without saying so.</span></dd>
+          </dl>
+          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>The custom URL dialog next to a curated server, so the difference in trust signals is visible.</div><figcaption>Draft caption: curated and custom servers, labeled differently on purpose.</figcaption></figure></div>
+        </article>
       </section>
 
       <section aria-label="Measurement">
@@ -117,6 +171,5 @@
 
   <script src="../cryz.js" defer></script>
   <script src="../email.js" defer></script>
-  <script src="../work-gate.js" defer></script>
 </body>
 </html>

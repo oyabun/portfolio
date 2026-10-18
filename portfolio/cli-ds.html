@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <script>(function(){try{var p=JSON.parse(localStorage.getItem('cryz-prefs'))||{};var e=document.documentElement;e.setAttribute('data-theme',p.theme||'system');e.setAttribute('data-accent',p.accent||'pink');if(p.mono)e.classList.add('cryz-mono');if(p.field)e.classList.add('cryz-field');if(p.tilt===false)e.classList.add('cryz-no-tilt');if(p.heroBg!==true)e.classList.add('cryz-no-hero-bg');if(p.heroIcons!==true)e.classList.add('cryz-no-hero-icons');}catch(_){}})();</script>
-  <script>(function(){try{if(localStorage.getItem('work-unlocked')!=='1')document.documentElement.classList.add('work-locked');}catch(_){document.documentElement.classList.add('work-locked');}})();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="../favicon.ico">
@@ -26,9 +25,21 @@
       </a>
       <nav aria-label="Primary">
         <ul>
+          <li><a href="../#work">Work</a></li>
+          <li class="has-sub"><a href="../playground/">Playground</a>
+            <ul class="subnav" aria-label="Playground projects">
+              <li><a href="../playground/den/">Den <small>macOS sandbox app</small></a></li>
+              <li><a href="../playground/vcr/">VCR <small>AI agent replay</small></a></li>
+              <li><a href="../playground/figx/docs/">Figx <small>.fig viewer</small></a></li>
+              <li><a href="../playground/tui-studio/">TUI.Studio <small>TUI editor</small></a></li>
+              <li><a href="../playground/tinyd/">tinyd <small>container TUI</small></a></li>
+              <li><a href="../playground/#conveyor">Conveyor <small>Figma plugin</small></a></li>
+              <li><a href="../playground/#crane">Crane <small>Figma plugin</small></a></li>
+              <li class="sub-all"><a href="../playground/">All playground <small>→</small></a></li>
+            </ul>
+          </li>
+          <li><a href="../about.html">About</a></li>
           <li><a href="../resume.html">Resume</a></li>
-          <li><a href="../#work">Portfolio</a></li>
-          <li><a href="../playground/">Playground</a></li>
           <li><a href="#" data-mail>Contact</a></li>
           <li><a class="cryz" href="../cryz.html" aria-label="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="c2" cx="13.5" cy="6.5" r=".5"/><circle class="c2" cx="17.5" cy="10.5" r=".5"/><circle class="c2" cx="8.5" cy="7.5" r=".5"/><circle class="c2" cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.436-.652-.436-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>theme</a></li>
         </ul>
@@ -63,12 +74,44 @@
         <p>The core trade-off: codified conventions constrain one-off command creativity. Exceptions are allowed, but they have to be argued for, which is exactly what turns a style guide into a system.</p>
       </section>
 
-      <section aria-label="Use cases">
-        <h2>UX use cases</h2>
-        <p>Each card defines the job, the design response, the objective, the measured outcome, and the trade-off made.</p>
-        <article class="usecase"><h3>Shared patterns, components and style guidance in the DDS-CLI system.</h3><p class="uc-job">&ldquo;Design a new CLI command that feels like Docker&rdquo;</p><dl><dt>Objective</dt><dd>Make consistency the default, not a review outcome.</dd><dt>Outcome</dt><dd>Adopted org-wide; products like Docker Offload build on it.</dd><dt>Trade-off</dt><dd>Codified conventions constrain one-off command creativity; exceptions must be argued in.</dd></dl></article>
-        <article class="usecase"><h3>Company-wide Figma library with documented conventions.</h3><p class="uc-job">&ldquo;Reuse proven patterns instead of inventing them&rdquo;</p><dl><dt>Objective</dt><dd>Give designers and PMs a starting point that is already right.</dd><dt>Outcome</dt><dd>Became &ldquo;Docker&rsquo;s Organizational Standard&rdquo; for CLI; raises speed for every team, not just Javier&rsquo;s surfaces.</dd><dt>Trade-off</dt><dd>A library only lives if owned; accepted an ongoing maintenance role as the price of the multiplier.</dd></dl></article>
-        <article class="usecase"><h3>Naming and structure conventions grounded in the DockerCon 2023 CLI research (10 attendees/captains interviewed).</h3><p class="uc-job">&ldquo;Align on terminology and structure&rdquo;</p><dl><dt>Objective</dt><dd>End synonym drift across products.</dd><dt>Outcome</dt><dd>Research-led first draft (27 Mar 2023), then the published system and CLI roadmap.</dd><dt>Trade-off</dt><dd>Consensus-driven naming is slower than one team&rsquo;s fiat, but adoption is the point.</dd></dl></article>
+      <section aria-label="Decisions">
+        <h2>Decisions</h2>
+
+        <article class="usecase">
+          <h3>Write down how a Docker command should look</h3>
+          <dl>
+            <dt>Before</dt><dd>Every team made up its own conventions. My audit found different sectioning, casing and color across commands, and the same thing called &ldquo;service&rdquo;, &ldquo;container&rdquo; or &ldquo;app&rdquo; depending on the product.</dd>
+            <dt>What I did</dt><dd>DDS-CLI: command anatomy, hierarchy rules, terminology, and components for terminal output (tables, key-value blocks, status chips, color for state), plus guidance for Bubbletea and Lipgloss, the libraries engineers build with.</dd>
+            <dt>What it cost</dt><dd>Teams lose the freedom to invent one-off formats. Exceptions are allowed, but someone has to argue for them.</dd>
+            <dt>What didn&rsquo;t work</dt><dd><span class="todo">A rule that got reverted, or a team that pushed back and why.</span></dd>
+            <dt>How we knew</dt><dd>Docker Build, Docker Compose and cagent adopted it, and Docker Offload builds on it.</dd>
+          </dl>
+          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>One rule from the system, annotated, next to a real command that follows it. The before/after of <code>docker info</code> below covers the big picture; this one shows the rule.</div><figcaption>Draft caption: one rule, and the command it shaped.</figcaption></figure></div>
+        </article>
+
+        <article class="usecase">
+          <h3>Put the system where PMs and engineers already work</h3>
+          <dl>
+            <dt>Before</dt><dd>Designers, PMs and engineers started every new command from a blank page.</dd>
+            <dt>What I did</dt><dd>A company-wide Figma library with the conventions documented next to the components, so anyone speccing a command starts from a correct pattern.</dd>
+            <dt>What it cost</dt><dd>A library only stays useful if someone keeps it up. I took on that maintenance.</dd>
+            <dt>What didn&rsquo;t work</dt><dd><span class="todo">What people misused or ignored in the library.</span></dd>
+            <dt>How we knew</dt><dd>It became Docker&rsquo;s organizational standard for CLI. <span class="todo">How do you know people use it? Library analytics, PRs that link to it, number of commands specced with it.</span></dd>
+          </dl>
+          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>A page of the Figma library: components with their usage notes visible.</div><figcaption>Draft caption: the library a PM opens before speccing a command.</figcaption></figure></div>
+        </article>
+
+        <article class="usecase">
+          <h3>Settle the names with research</h3>
+          <dl>
+            <dt>Before</dt><dd>The same concepts had different names across products, and each team defended its own.</dd>
+            <dt>What I did</dt><dd>Interviewed 10 CLI users and Docker community captains about how they read and trust terminal output, and used it to settle naming and structure.</dd>
+            <dt>What it cost</dt><dd>Naming by research and consensus is slower than one team deciding.</dd>
+            <dt>What didn&rsquo;t work</dt><dd><span class="todo">A name you were sure about that the interviews killed.</span></dd>
+            <dt>How we knew</dt><dd><span class="todo">Check the dates: the page puts the research at DockerCon 2023 (held in October) and the first draft on 27 March 2023. Which came first? Then add what changed because of the interviews.</span></dd>
+          </dl>
+          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>The terminology table: old names, chosen name, the reason. A sanitized research note works if the table is internal.</div><figcaption>Draft caption: one name per concept, and why.</figcaption></figure></div>
+        </article>
       </section>
 
       <section aria-label="Measurement">
@@ -117,6 +160,5 @@
 
   <script src="../cryz.js" defer></script>
   <script src="../email.js" defer></script>
-  <script src="../work-gate.js" defer></script>
 </body>
 </html>

@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <script>(function(){try{var p=JSON.parse(localStorage.getItem('cryz-prefs'))||{};var e=document.documentElement;e.setAttribute('data-theme',p.theme||'system');e.setAttribute('data-accent',p.accent||'pink');if(p.mono)e.classList.add('cryz-mono');if(p.field)e.classList.add('cryz-field');if(p.tilt===false)e.classList.add('cryz-no-tilt');if(p.heroBg!==true)e.classList.add('cryz-no-hero-bg');if(p.heroIcons!==true)e.classList.add('cryz-no-hero-icons');}catch(_){}})();</script>
-  <script>(function(){try{if(localStorage.getItem('work-unlocked')!=='1')document.documentElement.classList.add('work-locked');}catch(_){document.documentElement.classList.add('work-locked');}})();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="../favicon.ico">
@@ -26,9 +25,21 @@
       </a>
       <nav aria-label="Primary">
         <ul>
+          <li><a href="../#work">Work</a></li>
+          <li class="has-sub"><a href="../playground/">Playground</a>
+            <ul class="subnav" aria-label="Playground projects">
+              <li><a href="../playground/den/">Den <small>macOS sandbox app</small></a></li>
+              <li><a href="../playground/vcr/">VCR <small>AI agent replay</small></a></li>
+              <li><a href="../playground/figx/docs/">Figx <small>.fig viewer</small></a></li>
+              <li><a href="../playground/tui-studio/">TUI.Studio <small>TUI editor</small></a></li>
+              <li><a href="../playground/tinyd/">tinyd <small>container TUI</small></a></li>
+              <li><a href="../playground/#conveyor">Conveyor <small>Figma plugin</small></a></li>
+              <li><a href="../playground/#crane">Crane <small>Figma plugin</small></a></li>
+              <li class="sub-all"><a href="../playground/">All playground <small>→</small></a></li>
+            </ul>
+          </li>
+          <li><a href="../about.html">About</a></li>
           <li><a href="../resume.html">Resume</a></li>
-          <li><a href="../#work">Portfolio</a></li>
-          <li><a href="../playground/">Playground</a></li>
           <li><a href="#" data-mail>Contact</a></li>
           <li><a class="cryz" href="../cryz.html" aria-label="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="c2" cx="13.5" cy="6.5" r=".5"/><circle class="c2" cx="17.5" cy="10.5" r=".5"/><circle class="c2" cx="8.5" cy="7.5" r=".5"/><circle class="c2" cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.436-.652-.436-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>theme</a></li>
         </ul>
@@ -63,13 +74,56 @@
         <p>For the runtime, the concept was agents-as-composable-units: YAML definitions that are git-friendly and portable, with the app layer (dagent) providing creation, sharing and governance on top.</p>
       </section>
 
-      <section aria-label="Use cases">
-        <h2>UX use cases</h2>
-        <p>Each card defines the job, the design response, the objective, the measured outcome, and the trade-off made.</p>
-        <article class="usecase"><h3>cagent runtime with YAML-defined agents; the UX above it standardizes sessions, runs and logs.</h3><p class="uc-job">&ldquo;Run multi-agent workflows from the terminal&rdquo;</p><dl><dt>Objective</dt><dd>Make an agent team as composable and scriptable as an image.</dd><dt>Outcome</dt><dd>~20.7M command events on the runtime; the same primitives surface in the Agentic Platform sessions/sandboxes IA.</dd><dt>Trade-off</dt><dd>CLI-first maximizes composability and speed at the cost of discoverability, which the app layer answers.</dd></dl></article>
-        <article class="usecase"><h3>dagent lifecycle: create, edit, run, import/export, pull/push to the Agent Fleet marketplace.</h3><p class="uc-job">&ldquo;Create, run and share agents without building from scratch&rdquo;</p><dl><dt>Objective</dt><dd>Turn agents from one-off scripts into shareable artifacts.</dd><dt>Outcome</dt><dd>Prototype-scale validation: 369 agents created, 2,144 runs, 475 pulls across 96 users (Aug 2025 – Jun 2026).</dd><dt>Trade-off</dt><dd>Marketplace sharing before maturity risks low-quality listings; early scale accepted as the cost of learning the shape.</dd></dl></article>
-        <article class="usecase"><h3>Import by URL or .yaml upload (Qualtrics instrument: get the Agents from users with a URL or by uploading .yaml files).</h3><p class="uc-job">&ldquo;Bring an existing agent definition into Docker&rdquo;</p><dl><dt>Objective</dt><dd>Meet power users where their agents already live.</dd><dt>Outcome</dt><dd>90 imports logged in prototype; fed the sessions-vs-sandboxes modeling on the platform.</dd><dt>Trade-off</dt><dd>Accepting arbitrary YAML widens the failure surface; mitigated with validation feedback at import.</dd></dl></article>
-        <article class="usecase"><h3>The Dagent UX Study: moderated think-aloud sessions plus a continuous feedback form.</h3><p class="uc-job">&ldquo;Understand what people actually do with agents&rdquo;</p><dl><dt>Objective</dt><dd>Ground the platform's primitives in observed behavior, not opinion.</dd><dt>Outcome</dt><dd>Study findings shaped sessions/sandboxes, kits and the New Session Composer direction.</dd><dt>Trade-off</dt><dd>Prototype-scale metrics cannot carry the scale story; the study trades breadth for depth by design.</dd></dl></article>
+      <section aria-label="Decisions">
+        <h2>Decisions</h2>
+
+        <article class="usecase">
+          <h3>Give the runtime a terminal UI people can follow</h3>
+          <dl>
+            <dt>Before</dt><dd>cagent defined agents in YAML and ran them from the terminal. <span class="todo">What did a run look like before the TUI? Raw logs scrolling past? One line on this sets up everything else.</span></dd>
+            <dt>What I did</dt><dd>Designed the TUI on top of DDS-CLI: diff review inline, a to-do list the agent works through, and token usage updating live.</dd>
+            <dt>What it cost</dt><dd>The terminal is fast and scriptable but hard to discover. That gap is what the app layer (dagent) had to cover.</dd>
+            <dt>What didn&rsquo;t work</dt><dd><span class="todo">A TUI pattern you shipped and then changed: key bindings, how multiple agents share one stream, how diffs are shown.</span></dd>
+            <dt>How we knew</dt><dd>~20.7M command events on the runtime and 4.4K GitHub stars on docker-agent. <span class="todo">Those are runtime numbers, not TUI numbers. Say which part is yours, or what would show the TUI specifically worked.</span></dd>
+          </dl>
+          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>An early TUI iteration next to the shipped one, or a short recording of one run: task list filling in, a diff to review, tokens counting up.</div><figcaption>Draft caption: what a multi-agent run looks like in a terminal.</figcaption></figure></div>
+        </article>
+
+        <article class="usecase">
+          <h3>Make agents something you can share</h3>
+          <dl>
+            <dt>Before</dt><dd>Agents were YAML files on someone&rsquo;s laptop.</dd>
+            <dt>What I decided</dt><dd>In dagent, every agent can be created, edited, run, exported, and pushed to or pulled from the Agent Fleet marketplace.</dd>
+            <dt>What it cost</dt><dd>Opening a marketplace this early meant thin, uneven listings. We accepted that to see what people would actually share.</dd>
+            <dt>What didn&rsquo;t work</dt><dd><span class="todo">What people didn&rsquo;t share, or shared in a way you didn&rsquo;t expect.</span></dd>
+            <dt>How we knew</dt><dd>Prototype numbers, Aug 2025 to Jun 2026: 369 agents created, 2,144 runs, 475 pulls, 96 users. Small, and reported as prototype data.</dd>
+          </dl>
+          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>Create → run → publish, ending on the marketplace listing for that same agent.</div><figcaption>Draft caption: one agent, from first draft to a listing someone else can pull.</figcaption></figure></div>
+        </article>
+
+        <article class="usecase">
+          <h3>Let people bring the agents they already have</h3>
+          <dl>
+            <dt>Before</dt><dd>Power users kept agents in repos and files. Rebuilding them by hand in an app wasn&rsquo;t going to happen.</dd>
+            <dt>What I decided</dt><dd>Import by URL or by uploading the .yaml, with validation messages at import time.</dd>
+            <dt>What it cost</dt><dd>Accepting any YAML means many more ways for an import to fail.</dd>
+            <dt>What didn&rsquo;t work</dt><dd><span class="todo">What broke most often on import, and how the error messages changed because of it.</span></dd>
+            <dt>How we knew</dt><dd>90 imports in the prototype. They also showed how people structure real agents, which fed the sessions and sandboxes model.</dd>
+          </dl>
+          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>The import dialog plus one validation error, so the failure case is visible.</div><figcaption>Draft caption: importing an agent, including when it goes wrong.</figcaption></figure></div>
+        </article>
+
+        <article class="usecase">
+          <h3>Decide what a session is before designing the screens</h3>
+          <dl>
+            <dt>Before</dt><dd><span class="todo">Confirm: the team used &ldquo;session&rdquo;, &ldquo;sandbox&rdquo; and &ldquo;kit&rdquo; loosely, and the screens disagreed with each other?</span></dd>
+            <dt>What I did</dt><dd>Ran ~11 moderated think-aloud sessions in October 2025 on creating, running and sharing agents. The findings made the session the main unit: steps, artifacts and token budget visible, with cost shown inline.</dd>
+            <dt>What it cost</dt><dd>Eleven sessions give depth, not breadth. They can point a direction but can&rsquo;t size it.</dd>
+            <dt>What didn&rsquo;t work</dt><dd><span class="todo">One finding that overturned something you had already designed. This is the strongest line you can put in this case.</span></dd>
+            <dt>How we knew</dt><dd>It set the direction for the New Session Composer. <span class="todo">What did the composer look like before and after the study?</span></dd>
+          </dl>
+          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>The session view before and after the study, with one annotation tying the change to a finding.</div><figcaption>Draft caption: what eleven sessions changed in the session view.</figcaption></figure></div>
+        </article>
       </section>
 
       <section aria-label="Measurement">
@@ -118,6 +172,5 @@
 
   <script src="../cryz.js" defer></script>
   <script src="../email.js" defer></script>
-  <script src="../work-gate.js" defer></script>
 </body>
 </html>

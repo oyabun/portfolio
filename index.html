@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <script>(function(){try{var p=JSON.parse(localStorage.getItem('cryz-prefs'))||{};var e=document.documentElement;e.setAttribute('data-theme',p.theme||'system');e.setAttribute('data-accent',p.accent||'pink');if(p.mono)e.classList.add('cryz-mono');if(p.field)e.classList.add('cryz-field');if(p.tilt===false)e.classList.add('cryz-no-tilt');if(p.heroBg!==true)e.classList.add('cryz-no-hero-bg');if(p.heroIcons!==true)e.classList.add('cryz-no-hero-icons');}catch(_){}})();</script>
-  <script>(function(){try{if(localStorage.getItem('work-unlocked')!=='1')document.documentElement.classList.add('work-locked');}catch(_){document.documentElement.classList.add('work-locked');}})();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="favicon.ico">
@@ -28,9 +27,21 @@
       </a>
       <nav aria-label="Primary">
         <ul>
+          <li><a href="#work">Work</a></li>
+          <li class="has-sub"><a href="playground/">Playground</a>
+            <ul class="subnav" aria-label="Playground projects">
+              <li><a href="playground/den/">Den <small>macOS sandbox app</small></a></li>
+              <li><a href="playground/vcr/">VCR <small>AI agent replay</small></a></li>
+              <li><a href="playground/figx/docs/">Figx <small>.fig viewer</small></a></li>
+              <li><a href="playground/tui-studio/">TUI.Studio <small>TUI editor</small></a></li>
+              <li><a href="playground/tinyd/">tinyd <small>container TUI</small></a></li>
+              <li><a href="playground/#conveyor">Conveyor <small>Figma plugin</small></a></li>
+              <li><a href="playground/#crane">Crane <small>Figma plugin</small></a></li>
+              <li class="sub-all"><a href="playground/">All playground <small>→</small></a></li>
+            </ul>
+          </li>
+          <li><a href="about.html">About</a></li>
           <li><a href="resume.html">Resume</a></li>
-          <li><a href="#work">Portfolio</a></li>
-          <li><a href="playground/">Playground</a></li>
           <li><a href="#" data-mail>Contact</a></li>
           <li><a class="cryz" href="cryz.html" aria-label="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="c2" cx="13.5" cy="6.5" r=".5"/><circle class="c2" cx="17.5" cy="10.5" r=".5"/><circle class="c2" cx="8.5" cy="7.5" r=".5"/><circle class="c2" cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.436-.652-.436-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>theme</a></li>
         </ul>
@@ -46,7 +57,7 @@
         <div class="hero-card">
           <h1 class="hero-title">
             Hi! <span class="hero-wave" aria-hidden="true">👋🏻</span> I&rsquo;m <img class="hero-face" src="assets/memoji.png" alt="" width="42" height="42"><strong class="hero-name">Javier Alonso</strong>, <span class="role-unit"><span class="role-article" id="role-article">a</span>
-            <span class="chip chip-role" id="role-chip" role="button" tabindex="0" aria-expanded="false" aria-haspopup="listbox" title="See all roles"><img class="role-icon" id="role-icon" src="assets/icons/ai-product-designer.png" alt="" width="28" height="28"><span class="role-view" id="role-view"><span class="role-word active" data-article="an">AI Product Designer</span><span class="role-word" data-article="a">Product Builder</span><span class="role-word" data-article="a">Founder</span><span class="role-word" data-article="a">Speaker</span><span class="role-word" data-article="a">Mentor</span><span class="role-word" data-article="a">Sketchnoter</span><span class="role-word" data-article="a">Design Engineer</span><span class="role-word" data-article="an">Interaction Designer</span><span class="role-word" data-article="a">Design Technologist</span><span class="role-word" data-article="a">Systems thinker</span><span class="role-sizer" aria-hidden="true">Interaction Designer</span></span><svg class="role-caret" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg><ul class="role-list" id="role-list" role="listbox" aria-label="Roles"><li role="option" aria-selected="true" class="active">AI Product Designer</li><li role="option">Product Builder</li><li role="option">Founder</li><li role="option">Speaker</li><li role="option">Mentor</li><li role="option">Sketchnoter</li><li role="option">Design Engineer</li><li role="option">Interaction Designer</li><li role="option">Design Technologist</li><li role="option">Systems thinker</li></ul></span></span><br class="role-br">
+            <span class="chip chip-role" id="role-chip" role="button" tabindex="0" aria-expanded="false" aria-haspopup="listbox" title="See all roles"><img class="role-icon" id="role-icon" src="assets/icons/ai-product-designer.png" alt="" width="28" height="28"><span class="role-view" id="role-view"><span class="role-word active" data-article="an">AI Product Designer</span><span class="role-word" data-article="a">Product Builder</span><span class="role-word" data-article="a">Founder</span><span class="role-word" data-article="a">Speaker</span><span class="role-word" data-article="a">Mentor</span><span class="role-word" data-article="a">Sketchnoter</span><span class="role-word" data-article="a">Design Engineer</span><span class="role-word" data-article="an">Interaction Designer</span><span class="role-word" data-article="a">Design Technologist</span><span class="role-sizer" aria-hidden="true">Interaction Designer</span></span><svg class="role-caret" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg><ul class="role-list" id="role-list" role="listbox" aria-label="Roles"><li role="option" aria-selected="true" class="active">AI Product Designer</li><li role="option">Product Builder</li><li role="option">Founder</li><li role="option">Speaker</li><li role="option">Mentor</li><li role="option">Sketchnoter</li><li role="option">Design Engineer</li><li role="option">Interaction Designer</li><li role="option">Design Technologist</li></ul></span></span><br class="role-br">
             based in <a class="hero-loc" href="https://www.google.com/maps/place/C%C3%A1ceres/@39.484396,-6.3674453,8308a,35y,180h,3.24t/data=!3m1!1e3!4m6!3m5!1s0xd15dfe1495a2363:0x690bbafe8741c23!8m2!3d39.4755328!4d-6.3734664!16zL20vMDEyNTNk!5m1!1e1?entry=ttu&amp;g_ep=EgoyMDI2MTAwNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">C&aacute;ceres, Spain<i class="loc-ext" data-lucide="external-link" aria-hidden="true"></i></a>,<br>
             currently shipping AI &amp; developer products 0→1 <span class="docker-unit">at
             <button class="docker-chip shader-btn" id="docker-btn" type="button" aria-label="Docker"><canvas></canvas><svg xmlns="http://www.w3.org/2000/svg" width="38" height="30" viewBox="0 0 38 30" version="1.1" aria-hidden="true"><path d="M37.413,12.315c-0.933,-0.627 -3.382,-0.896 -5.163,-0.415c-0.097,-1.774 -1.012,-3.27 -2.685,-4.573l-0.619,-0.416l-0.414,0.624c-0.811,1.232 -1.153,2.873 -1.032,4.366c0.095,0.92 0.415,1.953 1.032,2.703c-2.318,1.345 -4.455,1.039 -13.919,1.039l-14.61,0c-0.042,2.137 0.302,6.248 2.915,9.593c0.289,0.37 0.604,0.727 0.948,1.072c2.126,2.128 5.336,3.689 10.138,3.693c7.325,0.007 13.601,-3.953 17.419,-13.527c1.257,0.02 4.572,0.225 6.195,-2.911c0.039,-0.052 0.413,-0.831 0.413,-0.831l-0.618,-0.415l0,-0.002Zm-27.875,-1.953l-4.108,0l-0,4.108l4.108,0l0,-4.108Zm5.308,0l-4.108,0l-0,4.108l4.108,0l0,-4.108Zm5.308,0l-4.108,0l-0,4.108l4.108,0l0,-4.108Zm5.308,0l-4.108,0l-0,4.108l4.108,0l0,-4.108Zm-21.232,0l-4.108,0l-0,4.108l4.108,0l0,-4.108Zm5.308,-5.19l-4.108,-0l-0,4.108l4.108,0l0,-4.108Zm5.308,-0l-4.108,-0l-0,4.108l4.108,0l0,-4.108Zm5.308,-0l-4.108,-0l-0,4.108l4.108,0l0,-4.108Zm0,-5.19l-4.108,0l-0,4.109l4.108,-0l0,-4.109Z" style="fill:#fff;fill-rule:nonzero;"></path></svg><span>Docker</span></button></span>
@@ -229,15 +240,8 @@
 
           <a class="tile t-wide" href="playground/vcr/" aria-label="VCR — preview the landing page.">
             <div class="tile-top">
-              <span class="tile-index">02 · Session replay · privacy-first</span>
-              <span class="tile-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="8.5" cy="12" r="3.5"></circle>
-                  <circle cx="8.5" cy="12" r="1"></circle>
-                  <circle cx="15.5" cy="12" r="3.5"></circle>
-                  <circle cx="15.5" cy="12" r="1"></circle>
-                </svg>
-              </span>
+              <span class="tile-index">02 · AI agent replay · privacy-first</span>
+              <span class="tile-icon" aria-hidden="true"><span class="tile-glyph">●■</span></span>
             </div>
             <span class="tile-preview"><img src="assets/previews/vcr-landing.webp" alt="VCR player preview" loading="lazy"></span>
             <h3>VCR</h3>
@@ -250,13 +254,14 @@
 
           <a class="tile t-x4 xp-banner" href="playground/" aria-label="All playground — the full project catalog.">
             <div class="tile-top">
-              <span class="tile-index">Figx · TUI.Studio · tinyd · Conveyor · Crane</span>
+              <span class="tile-index">Den · VCR · Figx · TUI.Studio · tinyd · Conveyor · Crane</span>
             </div>
             <div class="xp-main">
               <div>
                 <h3>All playground</h3>
                 <p class="blurb">The full shelf — shipped apps, session tools, Figma plugins and terminal toys.</p>
               </div>
+              <span class="study">Browse all <span class="arrow">→</span></span>
             </div>
           </a>
 
@@ -301,7 +306,7 @@
       var items = document.querySelectorAll('#role-list li');
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var idx = 0, open = false, timer = null;
-      var ICONS = ['ai-product-designer.png', 'builder.png', 'founder.png', 'speaker.png', 'Mentor.png', 'sketchnoter.png', 'design-engineer.png', 'interaction-design.png', 'forward-deployed-designer.png', 'design-technologist.png', 'system-thinker.png', 'futurist.png', 'growth.png'];
+      var ICONS = ['ai-product-designer.png', 'builder.png', 'founder.png', 'speaker.png', 'Mentor.png', 'sketchnoter.png', 'design-engineer.png', 'interaction-design.png', 'design-technologist.png', 'futurist.png', 'growth.png'];
       var iconEl = document.getElementById('role-icon');
       ICONS.forEach(function (f) { var im = new Image(); im.src = 'assets/icons/' + f; });
       for (var q = 0; q < items.length && q < ICONS.length; q++) {
@@ -729,6 +734,5 @@ void main(){
   <script src="nav.js" defer></script>
   <script src="cryz.js" defer></script>
   <script src="email.js" defer></script>
-  <script src="work-gate.js" defer></script>
 </body>
 </html>

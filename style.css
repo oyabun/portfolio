@@ -145,6 +145,36 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-ra
 /* hamburger toggle — hidden by default; mobile media query reveals it */
 .nav-toggle { display: none; }
 
+/* Playground project menu: opens on hover or keyboard focus, no JS */
+.top nav li.has-sub { position: relative; }
+.top nav .has-sub > a::after {
+  content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 7px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: translateY(-3px) rotate(45deg); opacity: 0.6;
+}
+.top nav ul.subnav {
+  display: none; position: absolute; top: 100%; left: -14px; z-index: 60;
+  flex-direction: column; gap: 0; margin-top: 10px; padding: 8px; min-width: 250px;
+  background: var(--highlight); border: 1px solid var(--dots); border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(32, 32, 44, 0.06), 0 24px 48px -24px rgba(32, 32, 44, 0.35);
+}
+/* invisible bridge so the menu survives the pointer crossing the gap */
+.top nav ul.subnav::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.top nav li.has-sub:hover > ul.subnav,
+.top nav li.has-sub:focus-within > ul.subnav { display: flex; }
+header.top:has(.has-sub:hover), header.top:has(.has-sub:focus-within) { z-index: 200; }
+.top nav .subnav a {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 18px;
+  padding: 8px 12px; border-radius: 10px; font-size: 15px; white-space: nowrap;
+}
+.top nav .subnav a:hover, .top nav .subnav a:focus-visible { background: var(--background); color: var(--text); }
+.top nav .subnav small { font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); }
+.top nav .subnav .sub-all { border-top: 1px dashed var(--leader); margin-top: 4px; padding-top: 4px; }
+:root[data-skin="os"] .top nav ul.subnav,
+:root[data-skin="os"] .top nav .has-sub > a::after { display: none; }
+:root[data-skin="terminal"] .top nav .subnav li { display: block; }
+:root[data-skin="terminal"] .top nav .subnav a { display: flex; border-right: 0; padding: 9px 12px; }
+
 /* ————— hero ————— "Hi, I'm…" card with inline chips + mini utility cards */
 .hero { padding-bottom: 60px; }
 
@@ -901,6 +931,7 @@ a.tile:hover {
 }
 
 .tile-icon svg { width: 20px; height: 20px; stroke: var(--text); }
+.tile-glyph { font-family: var(--font-mono); font-size: 12px; line-height: 1; letter-spacing: 0.05em; color: var(--text); }
 
 .tile-logo { width: 22px; height: 22px; object-fit: contain; display: block; }
 .tile-logo.t-dark { display: none; }
@@ -1044,7 +1075,8 @@ a.tile:hover .study .arrow { transform: translateX(4px); }
   mask-image: radial-gradient(90% 120% at 100% 0%, #000 5%, transparent 55%);
 }
 .xp-banner > * { position: relative; z-index: 1; }
-.xp-main { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: auto; padding-top: 14px; }
+.personal .bento { grid-auto-rows: auto; }
+.xp-main { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-top: auto; padding-top: 14px; }
 .xp-main h3 { margin: 0; }
 .xp-main .blurb { margin: 6px 0 0; }
 .xp-main .study { flex: none; }
@@ -1532,6 +1564,15 @@ a.tile:hover .tile-preview img { transform: scale(1.035); }
   }
   .top-inner.nav-open nav ul a:hover { color: var(--text); background: var(--background); }
   .top-inner.nav-open nav ul li { width: 100%; }
+  /* inside the mobile panel the project list is always shown, indented */
+  .top-inner.nav-open nav ul.subnav {
+    display: flex; position: static; margin: 0 0 4px 12px; padding: 0; min-width: 0;
+    max-height: none; overflow: visible; background: none; border: 0; border-left: 1px dashed var(--leader);
+    border-radius: 0; box-shadow: none;
+  }
+  .top-inner.nav-open nav ul.subnav::before { display: none; }
+  .top-inner.nav-open nav ul.subnav a { padding: 8px 14px; font-size: 14px; }
+  .top-inner.nav-open nav .has-sub > a::after { display: none; }
   .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
   .t-gordon, .t-wide, .t-x3, .t-x4 { grid-column: span 1; }
   .tile { padding: 20px; }
@@ -2048,6 +2089,13 @@ html.cryz-mono {
 }
 .screens img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; border: 1px solid var(--dots); display: block; }
 .screens figcaption { font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
+.screens figure.wide { grid-column: 1 / -1; }
+.screens.uc-shot { grid-template-columns: 1fr; margin-top: 18px; }
+.screens .ph { align-content: center; gap: 8px; line-height: 1.55; }
+.screens .ph b { display: block; color: var(--link); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+/* Draft marker: copy only the author can write. Remove before publishing. */
+.todo { font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6; color: var(--link); border: 1px dashed currentColor; border-radius: 6px; padding: 2px 7px; display: inline-block; }
+.todo::before { content: "TODO "; font-weight: 600; }
 @media (max-width: 640px) { .screens { grid-template-columns: 1fr; } .usecase dl { grid-template-columns: 1fr; gap: 4px; } .usecase dd { margin-bottom: 8px; } }
 
 /* ————— About: sketchnote postcards ————— */
@@ -2087,57 +2135,6 @@ html.cryz-no-tilt .snap { --tilt: 0deg; }
 }
 .snap figcaption a { color: var(--link); text-decoration: none; }
 .snap figcaption a:hover { text-decoration: underline; }
-
-/* ————— Work gate ————— */
-.gate-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 300;
-  background: var(--background);
-  display: grid;
-  place-items: center;
-  padding: 24px;
-}
-.gate-card {
-  width: 100%;
-  border: 1px dashed var(--leader);
-  border-radius: 14px;
-  background: var(--highlight);
-  padding: 28px;
-  margin: 24px 0 32px;
-}
-.gate-card h2 { font-size: 22px; margin: 6px 0 10px; letter-spacing: -0.4px; }
-.gate-card p { font-size: 14.5px; line-height: 1.6; color: var(--text-secondary); margin: 0 0 16px; }
-.gate-card a { color: var(--link); text-decoration: none; }
-.gate-form { display: flex; gap: 8px; }
-.gate-form input {
-  flex: 1;
-  min-width: 0;
-  font-family: var(--font-mono);
-  font-size: 14px;
-  padding: 10px 12px;
-  border: 1px solid var(--dots);
-  border-radius: 8px;
-  background: var(--background);
-  color: var(--text);
-}
-.gate-form input:focus { outline: 1px solid var(--link); border-color: var(--link); }
-.gate-form button {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  padding: 0 16px;
-  border: none;
-  border-radius: 8px;
-  background: var(--text);
-  color: var(--background);
-  cursor: pointer;
-}
-.gate-form button:hover { background: var(--link); }
-.gate-err { min-height: 18px; margin: 10px 0 0; font-family: var(--font-mono); font-size: 12px; color: var(--link); }
-.gate-note { margin: 14px 0 0; font-size: 12px; }
-.gate-locked > *:not(.t-contact) { display: none; }
-html.work-locked .detail { display: none; }
-html.work-locked #work .bento { display: none; }
 
 .cryz-color-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; }
 .cryz-color-sel { font: 500 12px var(--font-mono); color: var(--text); background: var(--highlight); border: 1px solid var(--dots); border-radius: 8px; padding: 6px 8px; cursor: pointer; }

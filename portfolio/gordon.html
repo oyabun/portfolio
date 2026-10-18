@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <script>(function(){try{var p=JSON.parse(localStorage.getItem('cryz-prefs'))||{};var e=document.documentElement;e.setAttribute('data-theme',p.theme||'system');e.setAttribute('data-accent',p.accent||'pink');if(p.mono)e.classList.add('cryz-mono');if(p.field)e.classList.add('cryz-field');if(p.tilt===false)e.classList.add('cryz-no-tilt');if(p.heroBg!==true)e.classList.add('cryz-no-hero-bg');if(p.heroIcons!==true)e.classList.add('cryz-no-hero-icons');}catch(_){}})();</script>
-  <script>(function(){try{if(localStorage.getItem('work-unlocked')!=='1')document.documentElement.classList.add('work-locked');}catch(_){document.documentElement.classList.add('work-locked');}})();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="../favicon.ico">
@@ -26,9 +25,21 @@
       </a>
       <nav aria-label="Primary">
         <ul>
+          <li><a href="../#work">Work</a></li>
+          <li class="has-sub"><a href="../playground/">Playground</a>
+            <ul class="subnav" aria-label="Playground projects">
+              <li><a href="../playground/den/">Den <small>macOS sandbox app</small></a></li>
+              <li><a href="../playground/vcr/">VCR <small>AI agent replay</small></a></li>
+              <li><a href="../playground/figx/docs/">Figx <small>.fig viewer</small></a></li>
+              <li><a href="../playground/tui-studio/">TUI.Studio <small>TUI editor</small></a></li>
+              <li><a href="../playground/tinyd/">tinyd <small>container TUI</small></a></li>
+              <li><a href="../playground/#conveyor">Conveyor <small>Figma plugin</small></a></li>
+              <li><a href="../playground/#crane">Crane <small>Figma plugin</small></a></li>
+              <li class="sub-all"><a href="../playground/">All playground <small>→</small></a></li>
+            </ul>
+          </li>
+          <li><a href="../about.html">About</a></li>
           <li><a href="../resume.html">Resume</a></li>
-          <li><a href="../#work">Portfolio</a></li>
-          <li><a href="../playground/">Playground</a></li>
           <li><a href="#" data-mail>Contact</a></li>
           <li><a class="cryz" href="../cryz.html" aria-label="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="c2" cx="13.5" cy="6.5" r=".5"/><circle class="c2" cx="17.5" cy="10.5" r=".5"/><circle class="c2" cx="8.5" cy="7.5" r=".5"/><circle class="c2" cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.436-.652-.436-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>theme</a></li>
         </ul>
@@ -48,6 +59,7 @@
 
       <div class="screens" style="margin-bottom:32px">
         <figure style="grid-column:1/-1"><img src="gordon/gordon-cover.png" alt="Gordon as a first-class tab in Docker Desktop beside the robot mascot, over the prompt 'What should I build, check, or explain?'" loading="lazy"><figcaption>One agent, designed for where developers already work.</figcaption></figure>
+        <figure class="wide"><div class="ph"><b>Video needed</b>30–60 s, no audio: one real task in Desktop or the terminal, from the question to an approved action. Add a poster frame and a one-line text summary for people who don&rsquo;t play it.</div><figcaption>Draft caption: Gordon fixing a failed container, start to finish.</figcaption></figure>
       </div>
 
       <section aria-label="At a glance">
@@ -81,7 +93,9 @@
         <p>I then evolved the concept through Docker Ask and Docker WTF / WhaleTF, testing each live with developers.</p>
         <div class="screens">
           <figure><img src="gordon/gordon.png" alt="Gordon's robot mascot, a chrome head with two glowing blue eyes and an antenna" loading="lazy"><figcaption>Gordon, the robot the concept grew into.</figcaption></figure>
+          <figure><div class="ph"><b>Image needed</b>The early concepts, dated: the 2023 assistant concept, Docker Ask, Docker WTF / WhaleTF. Label each as a prototype.</div><figcaption>Draft caption: three concepts before Gordon, and what each one taught us.</figcaption></figure>
         </div>
+        <p><span class="todo">One line per concept on what testing it with developers changed. That&rsquo;s the evidence that the concepts were tested, not just made.</span></p>
       </section>
 
       <section aria-label="Research">
@@ -99,7 +113,17 @@
         <h2>Situational awareness: context as design material</h2>
         <p>The core design principle I defined for Gordon was <em>agentic situational awareness</em>: the agent should understand the developer&rsquo;s situation before they explain it.</p>
         <p>Where a request starts tells the agent most of what it needs. &ldquo;Explain this image&rdquo; from an image view, &ldquo;Why did this container exit?&rdquo; from a failed container, and &ldquo;Containerize this project&rdquo; from a working directory are different tasks. Each entry point carries the right context so the developer types less and gets a specific answer. I designed around five layers of context: <b>intent</b>, <b>surface and resource</b>, <b>project scope</b>, <b>runtime state and errors</b>, and <b>Docker knowledge</b>.</p>
-        <article class="usecase"><h3>Contextual entry points over a blank chat</h3><p class="uc-job">&ldquo;The agent should know what I'm looking at before I explain it&rdquo;</p><dl><dt>Options</dt><dd>Stay a chat, like most assistants, or go beyond it with entry points embedded where problems happen.</dd><dt>What I chose</dt><dd>Contextual entry points, placed next to failures and resources, with context attached automatically.</dd><dt>Why</dt><dd>People are often vague about what they want, and a chat box puts all the work of explaining on them. Situational awareness lets the agent fill in what the developer didn&rsquo;t say and work through that vagueness with them.</dd><dt>Trade-off</dt><dd>More engineering per surface, and less of the single-glass-box discoverability a global chat gets for free.</dd></dl></article>
+        <article class="usecase">
+          <h3>Put Gordon next to the problem instead of in a chat box</h3>
+          <dl>
+            <dt>Options</dt><dd>A chat, like most assistants, or entry points placed where problems happen.</dd>
+            <dt>What I decided</dt><dd>Entry points next to failed containers, images and other resources, with their context attached automatically.</dd>
+            <dt>Why</dt><dd>People are often vague about what they want, and a chat box puts all the work of explaining on them. Starting from the resource lets the agent fill in what the developer didn&rsquo;t say.</dd>
+            <dt>What it cost</dt><dd>More engineering for every surface, and less of the discoverability a single global chat gets for free.</dd>
+            <dt>What didn&rsquo;t work</dt><dd><span class="todo">An entry point you placed that people ignored or that annoyed them, and what you did about it.</span></dd>
+          </dl>
+          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>A failed container in Desktop with the Gordon entry point, then the answer that already knows which container and which error. If you have the early chat-only exploration, put it first.</div><figcaption>Draft caption: asking about a failure from the failure itself.</figcaption></figure></div>
+        </article>
       </section>
 
       <section aria-label="The terminal">
@@ -122,14 +146,35 @@
           <li><b>Docker Hub.</b> Context: repository, images, tags, metadata. Answers questions; hands off to Desktop to act.</li>
           <li><b>Docker Docs.</b> Context: the page being read. Explains concepts.</li>
         </ul>
-        <p><b>Hub hands off instead of acting.</b> Hub has no access to the local environment, so it answers questions and sends the developer to Desktop for anything that changes their setup. Other teams integrated Gordon into their own products, including Hub and Support; I set the patterns they built on and partnered with the Hub designers to fit them into Hub&rsquo;s format. One end-to-end task shows the system working: containerizing an app, where Gordon inspects the project, generates Dockerfile and Compose files for review, then builds and runs with approval.</p>
+        <p><b>Hub hands off instead of acting.</b> Hub has no access to the local environment, so it answers questions and sends the developer to Desktop for anything that changes their setup. Other teams integrated Gordon into their own products, including Hub and Support; I set the patterns they built on and partnered with the Hub designers to fit them into Hub&rsquo;s format.</p>
+        <div class="screens">
+          <figure class="wide"><div class="ph"><b>Image needed</b>The four surfaces side by side, with the same short label on each: what context it has, what it can do, what it can&rsquo;t. Date or version each screenshot.</div><figcaption>Draft caption: one agent, four surfaces, four sets of limits.</figcaption></figure>
+        </div>
+        <h3>One task, end to end: containerizing an app</h3>
+        <p>Gordon inspects the project, generates a Dockerfile and Compose file for review, then builds and runs with approval.</p>
+        <div class="screens">
+          <figure><div class="ph"><b>Image needed · 1/4</b>Pick the project directory and ask Gordon to containerize it.</div><figcaption>Draft caption: the request, with the directory as context.</figcaption></figure>
+          <figure><div class="ph"><b>Image needed · 2/4</b>Gordon reports what it found in the project (language, framework, ports).</div><figcaption>Draft caption: what Gordon read before writing anything.</figcaption></figure>
+          <figure><div class="ph"><b>Image needed · 3/4</b>Generated Dockerfile and Compose file in review, before anything is written to disk.</div><figcaption>Draft caption: the files, shown for review first.</figcaption></figure>
+          <figure><div class="ph"><b>Image needed · 4/4</b>Approval to build and run, then the running container.</div><figcaption>Draft caption: one approval, then a running app.</figcaption></figure>
+        </div>
+        <p><span class="todo">Mark where context is used and where approval is asked. Say which version these screens are from.</span></p>
       </section>
 
       <section aria-label="Trust">
         <h2>Trust: designing for an agent that can delete things</h2>
         <p>Gordon can run <code>docker rm</code>, rewrite a Dockerfile, or prune volumes. A wrong action can destroy a developer&rsquo;s work. I designed the trust model that decides when Gordon acts, when it asks, and what the developer sees before saying yes. The principle: <b>an approval must be a real decision, not a reflex.</b> Every review shows what will run, which resource it affects, and whether it can be undone.</p>
         <p>The model has three levels of control: <b>ask every time</b> (the default), <b>session approval</b>, and <b>auto-approve</b> for developers who want speed and accept the risk. Destructive operations get extra safeguards through command classification by danger, so routine reads pass quietly and risky operations demand a deliberate decision.</p>
-        <article class="usecase"><h3>From approving everything to a command classifier</h3><p class="uc-job">&ldquo;An approval must be a real decision, not a reflex&rdquo;</p><dl><dt>What I saw</dt><dd>The first version asked approval for every command, from a harmless <code>docker ps</code> to a destructive <code>docker system prune</code>. Permission fatigue set in: when everything asks, developers stop reading and approve by reflex, which defeats the point of asking.</dd><dt>What I changed</dt><dd>We shipped a command classifier with several risk levels. Safe commands run without interrupting, and approval is reserved for commands that change or destroy something. Each prompt now signals real risk.</dd><dt>Result</dt><dd>Less frustration, fewer complaints, and a higher NPS. Specific figures are under NDA; happy to discuss in conversation.</dd></dl></article>
+        <article class="usecase">
+          <h3>Stop asking about every command</h3>
+          <dl>
+            <dt>Before</dt><dd>The first version asked for approval on every command, from a harmless <code>docker ps</code> to <code>docker system prune</code>. When everything asks, developers stop reading and click yes, which defeats the point of asking.</dd>
+            <dt>What we changed</dt><dd>We shipped a command classifier with several risk levels. Read-only commands run without interrupting. Approval is kept for commands that change or delete something. <span class="todo">Which part was yours (the levels, the prompt design, pushing for it) and which was engineering&rsquo;s?</span></dd>
+            <dt>What it cost</dt><dd><span class="todo">A command the classifier got wrong, or an edge case where &ldquo;safe&rdquo; wasn&rsquo;t.</span></dd>
+            <dt>How we knew</dt><dd>Fewer complaints and a higher NPS. The figures are under NDA. <span class="todo">Say where the signal came from (feedback pipeline, support, NPS survey) even if the numbers stay private.</span></dd>
+          </dl>
+          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>Two short sessions doing the same task: before, five approval prompts in a row; after, one prompt on the destructive step. A recording reads better than stills.</div><figcaption>Draft caption: the same task, before and after the classifier.</figcaption></figure></div>
+        </article>
         <div class="screens">
           <figure><img src="../assets/ux/gordon/permission-read.png" alt="Permission flow: temporary read grant" loading="lazy"><figcaption>Permission flow: temporary read grant, quiet by design.</figcaption></figure>
           <figure><img src="../assets/ux/gordon/permission-write.png" alt="Permission flow: confirmation before replacing the Dockerfile" loading="lazy"><figcaption>Permission flow: the operation, the affected resource and the decision, before anything is replaced.</figcaption></figure>
@@ -143,6 +188,14 @@
         <p><b>Research as an ongoing system.</b> Beyond the early field sessions, I built a Qualtrics feedback pipeline and authored a continuous research plan. The team kept learning after launch instead of relying on one round of research.</p>
         <div class="screens">
           <figure><img src="../assets/ux/gordon/new-chat.png" alt="New chat empty state with suggestions (shipped onboarding)" loading="lazy"><figcaption>New chat empty state with suggestions, the shipped onboarding.</figcaption></figure>
+        </div>
+      </section>
+
+      <section aria-label="How I used AI">
+        <h2>How I used AI on this project</h2>
+        <p><span class="todo">Write this one yourself, about one concrete moment. Skip the tool list. Answer four things: what you used it for (research synthesis, prototyping the TUI, writing copy for prompts?); what exactly you tried (a prompt you refined, rules you gave it, a Figma MCP flow); what went wrong and where you stopped and did it by hand; and which part of the result is yours and why you chose it. Then connect it to an outcome: if it made you faster, what did you do with the time?</span></p>
+        <div class="screens">
+          <figure class="wide"><div class="ph"><b>Image or video needed</b>A short silent screen recording of that moment works better than screenshots.</div><figcaption>Draft caption: to write once the text exists.</figcaption></figure>
         </div>
       </section>
 
@@ -162,11 +215,13 @@
           <li><b>Continuous learning built in.</b> A feedback pipeline and research plan that outlived the launch.</li>
         </ul>
         <p class="caveat">Growth reflects many contributors; design was a necessary enabler. &ldquo;Requests&rdquo; include background agentic calls. Figures approximate, current to Jul 2026.</p>
+        <p><span class="todo">The homepage tile says 69 → 119,739 monthly active users, but this page doesn&rsquo;t. Either add it here or take it off the tile.</span></p>
       </section>
 
       <section aria-label="Reflection">
         <h2>Reflection</h2>
         <p>Designing an agent is designing a relationship of trust. The interface is only part of it. The rest is deciding what the agent knows, when it acts, and how the developer stays in control.</p>
+        <p><span class="todo">Add one decision you&rsquo;d revisit and what you saw that makes you think so. The paragraph above is a belief; this would be a lesson.</span></p>
       </section>
 
       <hr class="dash">
@@ -193,6 +248,5 @@
 
   <script src="../cryz.js" defer></script>
   <script src="../email.js" defer></script>
-  <script src="../work-gate.js" defer></script>
 </body>
 </html>
