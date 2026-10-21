@@ -76,17 +76,17 @@
 
       <section aria-label="Key decisions">
         <h2>Decisions</h2>
-        <p><span class="todo">The demo and pre-alpha screens are private. For the image slots below, either rebuild sanitized versions (no internal names, fake data) and label them &ldquo;recreated&rdquo;, or show the Figma flows. Right now this case has no visuals at all.</span></p>
+        <p class="draft"><span class="todo">The demo and pre-alpha screens are private. For the image slots below, either rebuild sanitized versions (no internal names, fake data) and label them &ldquo;recreated&rdquo;, or show the Figma flows. Right now this case has no visuals at all.</span></p>
 
         <article class="usecase">
           <h3>Keep one mental model from the CLI to the desktop</h3>
           <dl>
             <dt>Options</dt><dd>Carry cagent&rsquo;s model into the GUI, or invent a simpler abstraction just for the desktop.</dd>
             <dt>What I decided</dt><dd>One model. I had designed cagent&rsquo;s TUI, so I knew which concepts held the structure up and which were ceremony. The app renamed or hid the ceremony and kept the structure.</dd>
-            <dt>What it cost</dt><dd><span class="todo">What the one-model rule forced you to keep that a desktop-only design would have dropped.</span></dd>
+            <dt>What it cost</dt><dd class="draft"><span class="todo">What the one-model rule forced you to keep that a desktop-only design would have dropped.</span></dd>
             <dt>What happened</dt><dd>An agent built in the app runs in cagent unchanged, and one set of docs covers both.</dd>
           </dl>
-          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>The same agent shown twice: as YAML in cagent and as the app&rsquo;s agent screen. Draw lines between matching fields.</div><figcaption>Draft caption: one agent, two surfaces.</figcaption></figure></div>
+          <div class="screens uc-shot draft"><figure class="draft"><div class="ph"><b>Image needed</b>The same agent shown twice: as YAML in cagent and as the app&rsquo;s agent screen. Draw lines between matching fields.</div><figcaption>Draft caption: one agent, two surfaces.</figcaption></figure></div>
         </article>
 
         <article class="usecase">
@@ -94,10 +94,10 @@
           <dl>
             <dt>Before</dt><dd>The v0 opened on agent settings, models and tools, in the same order as a YAML file.</dd>
             <dt>What I decided</dt><dd>Start by asking what the person wants the agent to do. Models and tools get sensible defaults and show up later, when they matter.</dd>
-            <dt>What it cost</dt><dd><span class="todo">What the defaults got wrong, and who that hurt (probably developers who wanted to pick a model first).</span></dd>
-            <dt>What happened</dt><dd><span class="todo">What you saw in the usability sessions: did non-developers get to a working agent? Where did they still stall? The old line (&ldquo;stopped requiring prior knowledge&rdquo;) is a claim without the evidence behind it.</span></dd>
+            <dt>What it cost</dt><dd class="draft"><span class="todo">What the defaults got wrong, and who that hurt (probably developers who wanted to pick a model first).</span></dd>
+            <dt>What happened</dt><dd class="draft"><span class="todo">What you saw in the usability sessions: did non-developers get to a working agent? Where did they still stall? The old line (&ldquo;stopped requiring prior knowledge&rdquo;) is a claim without the evidence behind it.</span></dd>
           </dl>
-          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>v0 first screen next to the redesigned first screen.</div><figcaption>Draft caption: the first thing you see, before and after.</figcaption></figure></div>
+          <div class="screens uc-shot draft"><figure class="draft"><div class="ph"><b>Image needed</b>v0 first screen next to the redesigned first screen.</div><figcaption>Draft caption: the first thing you see, before and after.</figcaption></figure></div>
         </article>
 
         <article class="usecase">
@@ -105,10 +105,10 @@
           <dl>
             <dt>Before</dt><dd>MCP servers were the hardest concept for non-developers. In the v0 they were a config step.</dd>
             <dt>What I decided</dt><dd>Marketplace cards and a setup flow that say what each tool does in plain language, show what it can access, and set it up in one click.</dd>
-            <dt>What didn&rsquo;t work</dt><dd><span class="todo">A tool description or permission wording that confused participants.</span></dd>
-            <dt>What happened</dt><dd><span class="todo">What participants did with tools in the sessions.</span></dd>
+            <dt>What didn&rsquo;t work</dt><dd class="draft"><span class="todo">A tool description or permission wording that confused participants.</span></dd>
+            <dt>What happened</dt><dd class="draft"><span class="todo">What participants did with tools in the sessions.</span></dd>
           </dl>
-          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>A marketplace card and its setup step, with the access description readable.</div><figcaption>Draft caption: what a tool does and what it can touch, before you add it.</figcaption></figure></div>
+          <div class="screens uc-shot draft"><figure class="draft"><div class="ph"><b>Image needed</b>A marketplace card and its setup step, with the access description readable.</div><figcaption>Draft caption: what a tool does and what it can touch, before you add it.</figcaption></figure></div>
         </article>
 
         <article class="usecase">
@@ -116,10 +116,10 @@
           <dl>
             <dt>Before</dt><dd>Gordon&rsquo;s approvals show the command. This audience doesn&rsquo;t read commands.</dd>
             <dt>What I decided</dt><dd>Kept the approval flow and danger classification I designed for Gordon and rewrote the prompts: what will happen, what it touches, and a plain yes or no.</dd>
-            <dt>What it cost</dt><dd><span class="todo">What gets lost when you hide the command (for example, developers can no longer check exactly what runs).</span></dd>
-            <dt>What happened</dt><dd><span class="todo">How participants reacted to the prompts.</span></dd>
+            <dt>What it cost</dt><dd class="draft"><span class="todo">What gets lost when you hide the command (for example, developers can no longer check exactly what runs).</span></dd>
+            <dt>What happened</dt><dd class="draft"><span class="todo">How participants reacted to the prompts.</span></dd>
           </dl>
-          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>The same risky action as a Gordon approval and as an Agents approval, side by side.</div><figcaption>Draft caption: one approval, written for two audiences.</figcaption></figure></div>
+          <div class="screens uc-shot draft"><figure class="draft"><div class="ph"><b>Image needed</b>The same risky action as a Gordon approval and as an Agents approval, side by side.</div><figcaption>Draft caption: one approval, written for two audiences.</figcaption></figure></div>
         </article>
 
         <article class="usecase">
@@ -129,7 +129,7 @@
             <dt>What I did</dt><dd>Prototyped the widget to test whether keeping the agent always nearby was worth a second surface to design and maintain.</dd>
             <dt>What happened</dt><dd>The full window carried the product. <span class="todo">Why the widget lost: what the prototype showed.</span></dd>
           </dl>
-          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>The widget prototype, collapsed and expanded. Label it as a discarded exploration.</div><figcaption>Draft caption: the tray widget we didn&rsquo;t ship.</figcaption></figure></div>
+          <div class="screens uc-shot draft"><figure class="draft"><div class="ph"><b>Image needed</b>The widget prototype, collapsed and expanded. Label it as a discarded exploration.</div><figcaption>Draft caption: the tray widget we didn&rsquo;t ship.</figcaption></figure></div>
         </article>
 
         <article class="usecase">
@@ -137,7 +137,7 @@
           <dl>
             <dt>Before</dt><dd>No user base, no time to recruit, and a product that had to work.</dd>
             <dt>What I decided</dt><dd>Ran usability sessions on the working internal pre-alpha instead of clickable prototypes.</dd>
-            <dt>What it cost</dt><dd><span class="todo">What testing on a real build cost you: bugs derailing sessions, things you couldn&rsquo;t test because they weren&rsquo;t built yet.</span></dd>
+            <dt>What it cost</dt><dd class="draft"><span class="todo">What testing on a real build cost you: bugs derailing sessions, things you couldn&rsquo;t test because they weren&rsquo;t built yet.</span></dd>
             <dt>What happened</dt><dd>Participants hit real models, real tools and real errors, so what we learned was about the product. <span class="todo">Number of sessions and participants, and one finding that changed the build.</span></dd>
           </dl>
         </article>

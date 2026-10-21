@@ -2093,7 +2093,9 @@ html.cryz-mono {
 .screens.uc-shot { grid-template-columns: 1fr; margin-top: 18px; }
 .screens .ph { align-content: center; gap: 8px; line-height: 1.55; }
 .screens .ph b { display: block; color: var(--link); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
-/* Draft marker: copy only the author can write. Remove before publishing. */
+/* Drafts are hidden on the live site. Delete this rule to see the TODOs and image slots. */
+.todo, .draft, .usecase dt:has(+ dd.draft) { display: none !important; }
+/* Draft marker: copy only the author can write. */
 .todo { font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6; color: var(--link); border: 1px dashed currentColor; border-radius: 6px; padding: 2px 7px; display: inline-block; }
 .todo::before { content: "TODO "; font-weight: 600; }
 @media (max-width: 640px) { .screens { grid-template-columns: 1fr; } .usecase dl { grid-template-columns: 1fr; gap: 4px; } .usecase dd { margin-bottom: 8px; } }

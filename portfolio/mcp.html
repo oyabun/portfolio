@@ -83,10 +83,10 @@
             <dt>Before</dt><dd>Servers spread by word of mouth and were installed by hand-editing JSON. Nothing said who had published or checked them. Of the Desktop users who knew MCP existed, 2.85% ever got a tool call working.</dd>
             <dt>What I decided</dt><dd>A smaller catalog, in Desktop and on Hub, where every server shows its publisher and provenance and installs like an image. Filters by task and by verified source.</dd>
             <dt>What it cost</dt><dd>Every server is reviewed before it&rsquo;s listed, so the catalog grows slower than the ecosystem. <span class="todo">Who did the reviewing, and was that your call or a team decision?</span></dd>
-            <dt>What didn&rsquo;t work</dt><dd><span class="todo">An earlier direction you dropped (an open list, a different filter model, ranking by popularity?) and what made you drop it.</span></dd>
+            <dt>What didn&rsquo;t work</dt><dd class="draft"><span class="todo">An earlier direction you dropped (an open list, a different filter model, ranking by popularity?) and what made you drop it.</span></dd>
             <dt>How we knew</dt><dd>~13.1M catalog pulls and ~10.6M tool-call events. Pulls spread across Playwright, Obsidian, GitHub, Fetch and others, so people were choosing a server for their task instead of taking whatever was on top.</dd>
           </dl>
-          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>Side by side: adding a server the old way (a hand-edited JSON config) and the catalog card for the same server. Circle the publisher and provenance signals.</div><figcaption>Draft caption: the same server, before and after the catalog.</figcaption></figure></div>
+          <div class="screens uc-shot draft"><figure class="draft"><div class="ph"><b>Image needed</b>Side by side: adding a server the old way (a hand-edited JSON config) and the catalog card for the same server. Circle the publisher and provenance signals.</div><figcaption>Draft caption: the same server, before and after the catalog.</figcaption></figure></div>
         </article>
 
         <article class="usecase">
@@ -95,10 +95,10 @@
             <dt>Before</dt><dd>Adding a server meant editing each client&rsquo;s config by hand, and Cursor, Claude and Gordon each did it differently.</dd>
             <dt>What I decided</dt><dd>One flow in the Toolkit: add the server, pick the client, connect. Defaults cover the common case. Advanced settings sit behind an explicit &ldquo;edit config&rdquo; path.</dd>
             <dt>What it cost</dt><dd>People who wanted fine control had to go looking for it.</dd>
-            <dt>What didn&rsquo;t work</dt><dd><span class="todo">A step you cut or merged after testing, or a client that didn&rsquo;t fit the flow.</span></dd>
+            <dt>What didn&rsquo;t work</dt><dd class="draft"><span class="todo">A step you cut or merged after testing, or a client that didn&rsquo;t fit the flow.</span></dd>
             <dt>How we knew</dt><dd>From Desktop 4.45 to 4.6, acquisition went from 14.2% to 21.6%, activation of aware users from 4.8% to 9.9%, and awareness to a successful tool call from 2.85% to 7.11%. <span class="todo">What else shipped in those two releases that could explain part of the jump? Say it here, it makes the number more believable.</span></dd>
           </dl>
-          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>Three frames in a row: add server → choose client → connected and first tool call. Real Desktop screenshots, same server in all three.</div><figcaption>Draft caption: from catalog to a working tool call.</figcaption></figure></div>
+          <div class="screens uc-shot draft"><figure class="draft"><div class="ph"><b>Image needed</b>Three frames in a row: add server → choose client → connected and first tool call. Real Desktop screenshots, same server in all three.</div><figcaption>Draft caption: from catalog to a working tool call.</figcaption></figure></div>
         </article>
 
         <article class="usecase">
@@ -107,10 +107,10 @@
             <dt>Before</dt><dd>Tokens and API keys ended up pasted into config files or into the chat, where the agent and the logs could read them.</dd>
             <dt>What I decided</dt><dd>A separate credential step. You enter a secret once, Desktop stores it, and it never appears in chat or logs.</dd>
             <dt>What it cost</dt><dd>One more step every time you add a server.</dd>
-            <dt>What didn&rsquo;t work</dt><dd><span class="todo">Did anyone push back on the extra step? Did you try asking for secrets inline, inside the add flow?</span></dd>
-            <dt>How we knew</dt><dd><span class="todo">What told you it worked: a security review sign-off, a platform team adopting it, fewer support tickets about leaked keys? If nothing was measured, say what you would measure (for example, share of servers configured with stored secrets instead of inline values).</span></dd>
+            <dt>What didn&rsquo;t work</dt><dd class="draft"><span class="todo">Did anyone push back on the extra step? Did you try asking for secrets inline, inside the add flow?</span></dd>
+            <dt>How we knew</dt><dd class="draft"><span class="todo">What told you it worked: a security review sign-off, a platform team adopting it, fewer support tickets about leaked keys? If nothing was measured, say what you would measure (for example, share of servers configured with stored secrets instead of inline values).</span></dd>
           </dl>
-          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>The credential step, cropped tight enough to read. Point out where the secret goes and the note that it won&rsquo;t reach the chat.</div><figcaption>Draft caption: secrets go to Desktop, never to the agent.</figcaption></figure></div>
+          <div class="screens uc-shot draft"><figure class="draft"><div class="ph"><b>Image needed</b>The credential step, cropped tight enough to read. Point out where the secret goes and the note that it won&rsquo;t reach the chat.</div><figcaption>Draft caption: secrets go to Desktop, never to the agent.</figcaption></figure></div>
         </article>
 
         <article class="usecase">
@@ -119,10 +119,10 @@
             <dt>Before</dt><dd>Curation meant some servers people needed weren&rsquo;t in the catalog yet.</dd>
             <dt>What I decided</dt><dd>Add any server by URL from Integrations. Its provenance and permission state stay visible, so it&rsquo;s clear nobody at Docker reviewed it.</dd>
             <dt>What it cost</dt><dd>It weakens the promise that everything in Docker has been checked.</dd>
-            <dt>What didn&rsquo;t work</dt><dd><span class="todo">Anything you tried for marking unreviewed servers that didn&rsquo;t land.</span></dd>
+            <dt>What didn&rsquo;t work</dt><dd class="draft"><span class="todo">Anything you tried for marking unreviewed servers that didn&rsquo;t land.</span></dd>
             <dt>How we knew</dt><dd>dynamic-mcps reached ~51.9K instances. <span class="todo">Confirm dynamic-mcps is the custom-URL path; the old copy implied it without saying so.</span></dd>
           </dl>
-          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>The custom URL dialog next to a curated server, so the difference in trust signals is visible.</div><figcaption>Draft caption: curated and custom servers, labeled differently on purpose.</figcaption></figure></div>
+          <div class="screens uc-shot draft"><figure class="draft"><div class="ph"><b>Image needed</b>The custom URL dialog next to a curated server, so the difference in trust signals is visible.</div><figcaption>Draft caption: curated and custom servers, labeled differently on purpose.</figcaption></figure></div>
         </article>
       </section>
 

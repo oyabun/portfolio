@@ -82,12 +82,12 @@
           <dl>
             <dt>Before</dt><dd>Hub had ~18K models. Size, quantization, context window and VRAM needs were buried in READMEs, and a wrong pick cost a multi-gigabyte download and a failed run.</dd>
             <dt>What I did</dt><dd>Designed the card around a table of variants you can compare row by row (parameters, quantization, context, VRAM, tool calling), with characteristics and benchmarks underneath. I coded it myself in docker/model-cards.</dd>
-            <dt>How I built it</dt><dd><span class="todo">How you went from Figma to code. If you used AI: what context you gave it, what it got wrong, what you rewrote by hand. One concrete moment beats a tool list.</span></dd>
+            <dt>How I built it</dt><dd class="draft"><span class="todo">How you went from Figma to code. If you used AI: what context you gave it, what it got wrong, what you rewrote by hand. One concrete moment beats a tool list.</span></dd>
             <dt>What it cost</dt><dd>Denser cards. Someone who just wants &ldquo;a coding model&rdquo; sees more numbers than they need.</dd>
-            <dt>What didn&rsquo;t work</dt><dd><span class="todo">An attribute you removed, or a layout that tested badly.</span></dd>
+            <dt>What didn&rsquo;t work</dt><dd class="draft"><span class="todo">An attribute you removed, or a layout that tested badly.</span></dd>
             <dt>How we knew</dt><dd>~2.1M pulls across ~18,200 distinct models. The most pulled cards were different kinds of model (nomic-embed-text ~313K, Qwen2.5-Coder ~304K, gemma3 ~170K), so people were picking for their task. <span class="todo">Is there a before number to compare against, like failed runs right after a pull? If not, say what you&rsquo;d measure.</span></dd>
           </dl>
-          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>The shipped card with 3–4 annotations on the variant table: what each column answers. If you have an early iteration, put it next to it.</div><figcaption>Draft caption: the questions a card has to answer before a 5 GB download.</figcaption></figure></div>
+          <div class="screens uc-shot draft"><figure class="draft"><div class="ph"><b>Image needed</b>The shipped card with 3–4 annotations on the variant table: what each column answers. If you have an early iteration, put it next to it.</div><figcaption>Draft caption: the questions a card has to answer before a 5 GB download.</figcaption></figure></div>
         </article>
 
         <article class="usecase">
@@ -96,10 +96,10 @@
             <dt>Before</dt><dd>Running a model locally meant separate tools and new concepts.</dd>
             <dt>What I decided</dt><dd><code>docker model pull</code> and <code>docker model run</code> follow the same loop developers already use for images.</dd>
             <dt>What it cost</dt><dd>Models aren&rsquo;t images. VRAM and context length don&rsquo;t fit that mental model, so the card and <code>docker model info</code> had to carry them.</dd>
-            <dt>What didn&rsquo;t work</dt><dd><span class="todo">A command name or output format that changed after people used it.</span></dd>
+            <dt>What didn&rsquo;t work</dt><dd class="draft"><span class="todo">A command name or output format that changed after people used it.</span></dd>
             <dt>How we knew</dt><dd>~91.5K distinct users and ~124.2K Desktop instances ran models this way.</dd>
           </dl>
-          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>Terminal capture: pull → run → <code>docker model info</code> showing the hardware-fit output. A short GIF works better than a still here.</div><figcaption>Draft caption: the image loop, reused for models.</figcaption></figure></div>
+          <div class="screens uc-shot draft"><figure class="draft"><div class="ph"><b>Image needed</b>Terminal capture: pull → run → <code>docker model info</code> showing the hardware-fit output. A short GIF works better than a still here.</div><figcaption>Draft caption: the image loop, reused for models.</figcaption></figure></div>
         </article>
 
         <article class="usecase">
@@ -108,10 +108,10 @@
             <dt>Before</dt><dd>Models lived in the CLI only. People who work in the GUI had nowhere to see what they had downloaded or how much disk it took.</dd>
             <dt>What I decided</dt><dd>A Models view in Desktop to list, pull, run and delete, next to containers and images.</dd>
             <dt>What it cost</dt><dd>One more section in a Desktop sidebar that was already crowded.</dd>
-            <dt>What didn&rsquo;t work</dt><dd><span class="todo">Something in this view you&rsquo;d change now.</span></dd>
+            <dt>What didn&rsquo;t work</dt><dd class="draft"><span class="todo">Something in this view you&rsquo;d change now.</span></dd>
             <dt>How we knew</dt><dd>Monthly active model users peaked at ~10,085 in April 2026.</dd>
           </dl>
-          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>The Models view in Desktop with a couple of models downloaded and one running.</div><figcaption>Draft caption: local models next to containers and images.</figcaption></figure></div>
+          <div class="screens uc-shot draft"><figure class="draft"><div class="ph"><b>Image needed</b>The Models view in Desktop with a couple of models downloaded and one running.</div><figcaption>Draft caption: local models next to containers and images.</figcaption></figure></div>
         </article>
 
         <article class="usecase">
@@ -120,10 +120,10 @@
             <dt>Before</dt><dd>The card helps if you know what you&rsquo;re comparing. Plenty of people didn&rsquo;t.</dd>
             <dt>What I decided</dt><dd>The AI Model Flow: a few questions about the task that narrow the catalog to a shortlist. The full catalog stays for people who already know.</dd>
             <dt>What it cost</dt><dd>It&rsquo;s slower for experts.</dd>
-            <dt>What didn&rsquo;t work</dt><dd><span class="todo">A question that confused people, or one you dropped.</span></dd>
-            <dt>What happened</dt><dd><span class="todo">Did the flow ship, or stay a prototype? If it stayed a prototype, say so and what testing it taught you. The old copy (&ldquo;selector repo and Miro documented for handoff&rdquo;) isn&rsquo;t an outcome.</span></dd>
+            <dt>What didn&rsquo;t work</dt><dd class="draft"><span class="todo">A question that confused people, or one you dropped.</span></dd>
+            <dt>What happened</dt><dd class="draft"><span class="todo">Did the flow ship, or stay a prototype? If it stayed a prototype, say so and what testing it taught you. The old copy (&ldquo;selector repo and Miro documented for handoff&rdquo;) isn&rsquo;t an outcome.</span></dd>
           </dl>
-          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>The flow as 3–4 steps ending on a shortlist. Label it prototype or shipped.</div><figcaption>Draft caption: from &ldquo;what are you building?&rdquo; to three models.</figcaption></figure></div>
+          <div class="screens uc-shot draft"><figure class="draft"><div class="ph"><b>Image needed</b>The flow as 3–4 steps ending on a shortlist. Label it prototype or shipped.</div><figcaption>Draft caption: from &ldquo;what are you building?&rdquo; to three models.</figcaption></figure></div>
         </article>
       </section>
 

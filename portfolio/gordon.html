@@ -59,7 +59,7 @@
 
       <div class="screens" style="margin-bottom:32px">
         <figure style="grid-column:1/-1"><img src="gordon/gordon-cover.png" alt="Gordon as a first-class tab in Docker Desktop beside the robot mascot, over the prompt 'What should I build, check, or explain?'" loading="lazy"><figcaption>One agent, designed for where developers already work.</figcaption></figure>
-        <figure class="wide"><div class="ph"><b>Video needed</b>30–60 s, no audio: one real task in Desktop or the terminal, from the question to an approved action. Add a poster frame and a one-line text summary for people who don&rsquo;t play it.</div><figcaption>Draft caption: Gordon fixing a failed container, start to finish.</figcaption></figure>
+        <figure class="wide draft"><div class="ph"><b>Video needed</b>30–60 s, no audio: one real task in Desktop or the terminal, from the question to an approved action. Add a poster frame and a one-line text summary for people who don&rsquo;t play it.</div><figcaption>Draft caption: Gordon fixing a failed container, start to finish.</figcaption></figure>
       </div>
 
       <section aria-label="At a glance">
@@ -93,9 +93,9 @@
         <p>I then evolved the concept through Docker Ask and Docker WTF / WhaleTF, testing each live with developers.</p>
         <div class="screens">
           <figure><img src="gordon/gordon.png" alt="Gordon's robot mascot, a chrome head with two glowing blue eyes and an antenna" loading="lazy"><figcaption>Gordon, the robot the concept grew into.</figcaption></figure>
-          <figure><div class="ph"><b>Image needed</b>The early concepts, dated: the 2023 assistant concept, Docker Ask, Docker WTF / WhaleTF. Label each as a prototype.</div><figcaption>Draft caption: three concepts before Gordon, and what each one taught us.</figcaption></figure>
+          <figure class="draft"><div class="ph"><b>Image needed</b>The early concepts, dated: the 2023 assistant concept, Docker Ask, Docker WTF / WhaleTF. Label each as a prototype.</div><figcaption>Draft caption: three concepts before Gordon, and what each one taught us.</figcaption></figure>
         </div>
-        <p><span class="todo">One line per concept on what testing it with developers changed. That&rsquo;s the evidence that the concepts were tested, not just made.</span></p>
+        <p class="draft"><span class="todo">One line per concept on what testing it with developers changed. That&rsquo;s the evidence that the concepts were tested, not just made.</span></p>
       </section>
 
       <section aria-label="Research">
@@ -120,9 +120,9 @@
             <dt>What I decided</dt><dd>Entry points next to failed containers, images and other resources, with their context attached automatically.</dd>
             <dt>Why</dt><dd>People are often vague about what they want, and a chat box puts all the work of explaining on them. Starting from the resource lets the agent fill in what the developer didn&rsquo;t say.</dd>
             <dt>What it cost</dt><dd>More engineering for every surface, and less of the discoverability a single global chat gets for free.</dd>
-            <dt>What didn&rsquo;t work</dt><dd><span class="todo">An entry point you placed that people ignored or that annoyed them, and what you did about it.</span></dd>
+            <dt>What didn&rsquo;t work</dt><dd class="draft"><span class="todo">An entry point you placed that people ignored or that annoyed them, and what you did about it.</span></dd>
           </dl>
-          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>A failed container in Desktop with the Gordon entry point, then the answer that already knows which container and which error. If you have the early chat-only exploration, put it first.</div><figcaption>Draft caption: asking about a failure from the failure itself.</figcaption></figure></div>
+          <div class="screens uc-shot draft"><figure class="draft"><div class="ph"><b>Image needed</b>A failed container in Desktop with the Gordon entry point, then the answer that already knows which container and which error. If you have the early chat-only exploration, put it first.</div><figcaption>Draft caption: asking about a failure from the failure itself.</figcaption></figure></div>
         </article>
       </section>
 
@@ -147,18 +147,18 @@
           <li><b>Docker Docs.</b> Context: the page being read. Explains concepts.</li>
         </ul>
         <p><b>Hub hands off instead of acting.</b> Hub has no access to the local environment, so it answers questions and sends the developer to Desktop for anything that changes their setup. Other teams integrated Gordon into their own products, including Hub and Support; I set the patterns they built on and partnered with the Hub designers to fit them into Hub&rsquo;s format.</p>
-        <div class="screens">
-          <figure class="wide"><div class="ph"><b>Image needed</b>The four surfaces side by side, with the same short label on each: what context it has, what it can do, what it can&rsquo;t. Date or version each screenshot.</div><figcaption>Draft caption: one agent, four surfaces, four sets of limits.</figcaption></figure>
+        <div class="screens draft">
+          <figure class="wide draft"><div class="ph"><b>Image needed</b>The four surfaces side by side, with the same short label on each: what context it has, what it can do, what it can&rsquo;t. Date or version each screenshot.</div><figcaption>Draft caption: one agent, four surfaces, four sets of limits.</figcaption></figure>
         </div>
         <h3>One task, end to end: containerizing an app</h3>
         <p>Gordon inspects the project, generates a Dockerfile and Compose file for review, then builds and runs with approval.</p>
-        <div class="screens">
-          <figure><div class="ph"><b>Image needed · 1/4</b>Pick the project directory and ask Gordon to containerize it.</div><figcaption>Draft caption: the request, with the directory as context.</figcaption></figure>
-          <figure><div class="ph"><b>Image needed · 2/4</b>Gordon reports what it found in the project (language, framework, ports).</div><figcaption>Draft caption: what Gordon read before writing anything.</figcaption></figure>
-          <figure><div class="ph"><b>Image needed · 3/4</b>Generated Dockerfile and Compose file in review, before anything is written to disk.</div><figcaption>Draft caption: the files, shown for review first.</figcaption></figure>
-          <figure><div class="ph"><b>Image needed · 4/4</b>Approval to build and run, then the running container.</div><figcaption>Draft caption: one approval, then a running app.</figcaption></figure>
+        <div class="screens draft">
+          <figure class="draft"><div class="ph"><b>Image needed · 1/4</b>Pick the project directory and ask Gordon to containerize it.</div><figcaption>Draft caption: the request, with the directory as context.</figcaption></figure>
+          <figure class="draft"><div class="ph"><b>Image needed · 2/4</b>Gordon reports what it found in the project (language, framework, ports).</div><figcaption>Draft caption: what Gordon read before writing anything.</figcaption></figure>
+          <figure class="draft"><div class="ph"><b>Image needed · 3/4</b>Generated Dockerfile and Compose file in review, before anything is written to disk.</div><figcaption>Draft caption: the files, shown for review first.</figcaption></figure>
+          <figure class="draft"><div class="ph"><b>Image needed · 4/4</b>Approval to build and run, then the running container.</div><figcaption>Draft caption: one approval, then a running app.</figcaption></figure>
         </div>
-        <p><span class="todo">Mark where context is used and where approval is asked. Say which version these screens are from.</span></p>
+        <p class="draft"><span class="todo">Mark where context is used and where approval is asked. Say which version these screens are from.</span></p>
       </section>
 
       <section aria-label="Trust">
@@ -170,10 +170,10 @@
           <dl>
             <dt>Before</dt><dd>The first version asked for approval on every command, from a harmless <code>docker ps</code> to <code>docker system prune</code>. When everything asks, developers stop reading and click yes, which defeats the point of asking.</dd>
             <dt>What we changed</dt><dd>We shipped a command classifier with several risk levels. Read-only commands run without interrupting. Approval is kept for commands that change or delete something. <span class="todo">Which part was yours (the levels, the prompt design, pushing for it) and which was engineering&rsquo;s?</span></dd>
-            <dt>What it cost</dt><dd><span class="todo">A command the classifier got wrong, or an edge case where &ldquo;safe&rdquo; wasn&rsquo;t.</span></dd>
+            <dt>What it cost</dt><dd class="draft"><span class="todo">A command the classifier got wrong, or an edge case where &ldquo;safe&rdquo; wasn&rsquo;t.</span></dd>
             <dt>How we knew</dt><dd>Fewer complaints and a higher NPS. The figures are under NDA. <span class="todo">Say where the signal came from (feedback pipeline, support, NPS survey) even if the numbers stay private.</span></dd>
           </dl>
-          <div class="screens uc-shot"><figure><div class="ph"><b>Image needed</b>Two short sessions doing the same task: before, five approval prompts in a row; after, one prompt on the destructive step. A recording reads better than stills.</div><figcaption>Draft caption: the same task, before and after the classifier.</figcaption></figure></div>
+          <div class="screens uc-shot draft"><figure class="draft"><div class="ph"><b>Image needed</b>Two short sessions doing the same task: before, five approval prompts in a row; after, one prompt on the destructive step. A recording reads better than stills.</div><figcaption>Draft caption: the same task, before and after the classifier.</figcaption></figure></div>
         </article>
         <div class="screens">
           <figure><img src="../assets/ux/gordon/permission-read.png" alt="Permission flow: temporary read grant" loading="lazy"><figcaption>Permission flow: temporary read grant, quiet by design.</figcaption></figure>
@@ -191,11 +191,11 @@
         </div>
       </section>
 
-      <section aria-label="How I used AI">
+      <section class="draft" aria-label="How I used AI">
         <h2>How I used AI on this project</h2>
-        <p><span class="todo">Write this one yourself, about one concrete moment. Skip the tool list. Answer four things: what you used it for (research synthesis, prototyping the TUI, writing copy for prompts?); what exactly you tried (a prompt you refined, rules you gave it, a Figma MCP flow); what went wrong and where you stopped and did it by hand; and which part of the result is yours and why you chose it. Then connect it to an outcome: if it made you faster, what did you do with the time?</span></p>
-        <div class="screens">
-          <figure class="wide"><div class="ph"><b>Image or video needed</b>A short silent screen recording of that moment works better than screenshots.</div><figcaption>Draft caption: to write once the text exists.</figcaption></figure>
+        <p class="draft"><span class="todo">Write this one yourself, about one concrete moment. Skip the tool list. Answer four things: what you used it for (research synthesis, prototyping the TUI, writing copy for prompts?); what exactly you tried (a prompt you refined, rules you gave it, a Figma MCP flow); what went wrong and where you stopped and did it by hand; and which part of the result is yours and why you chose it. Then connect it to an outcome: if it made you faster, what did you do with the time?</span></p>
+        <div class="screens draft">
+          <figure class="wide draft"><div class="ph"><b>Image or video needed</b>A short silent screen recording of that moment works better than screenshots.</div><figcaption>Draft caption: to write once the text exists.</figcaption></figure>
         </div>
       </section>
 
@@ -215,13 +215,13 @@
           <li><b>Continuous learning built in.</b> A feedback pipeline and research plan that outlived the launch.</li>
         </ul>
         <p class="caveat">Growth reflects many contributors; design was a necessary enabler. &ldquo;Requests&rdquo; include background agentic calls. Figures approximate, current to Jul 2026.</p>
-        <p><span class="todo">The homepage tile says 69 → 119,739 monthly active users, but this page doesn&rsquo;t. Either add it here or take it off the tile.</span></p>
+        <p class="draft"><span class="todo">The homepage tile says 69 → 119,739 monthly active users, but this page doesn&rsquo;t. Either add it here or take it off the tile.</span></p>
       </section>
 
       <section aria-label="Reflection">
         <h2>Reflection</h2>
         <p>Designing an agent is designing a relationship of trust. The interface is only part of it. The rest is deciding what the agent knows, when it acts, and how the developer stays in control.</p>
-        <p><span class="todo">Add one decision you&rsquo;d revisit and what you saw that makes you think so. The paragraph above is a belief; this would be a lesson.</span></p>
+        <p class="draft"><span class="todo">Add one decision you&rsquo;d revisit and what you saw that makes you think so. The paragraph above is a belief; this would be a lesson.</span></p>
       </section>
 
       <hr class="dash">
