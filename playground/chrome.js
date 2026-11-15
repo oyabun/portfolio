@@ -5,7 +5,7 @@
    light/dark theme. Notes opens a left side panel pushing the demo aside, with the
    project's story: what it is, why I built it, and what I was trying to learn.
    Include with:
-   <script src="../chrome.js" data-root=".." data-name="Den" defer></script> */
+   <script src="../chrome.js" data-root=".." data-name="VCR" defer></script> */
 (function () {
   'use strict';
   if (/[?&]bare=1/.test(location.search)) return;
@@ -18,12 +18,6 @@
   var home = root + '/../';
 
   var DEMOS = [
-    { name: 'Den', type: 'App', path: 'den/',
-      desc: 'macOS sandbox app', tags: ['Swift', 'macOS', 'Docker Sandboxes'],
-      what: 'A private microVM sandbox for each coding agent, with its own filesystem, daemon and guarded network.',
-      why: 'I wanted somewhere to let agents run wild, building and rewriting freely, without ever risking my actual machine.',
-      learn: 'Whether a landing page can show the product instead of screenshots: every UI shot here is a live, inert embed of the app itself, so updating the UI updates the whole page. Plus how far AI-assisted building goes without the slop, all the way to the <a href="#engine">3D sandbox map</a>.',
-      learned: 'That a designer can take a product this far solo when the agents do the heavy lifting and taste and scope stay under human control. The 3D map is where it stopped feeling like a prototype.' },
     { name: 'VCR', type: 'Web', path: 'vcr/',
       desc: 'AI agent replay', tags: ['Claude Code', 'Codex', 'in-browser'],
       what: 'Replay Claude Code and Codex sessions like a tape: every prompt, tool call, token and dollar on a scrubbable timeline.',
