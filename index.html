@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <script>(function(){try{var p=JSON.parse(localStorage.getItem('cryz-prefs'))||{};var e=document.documentElement;e.setAttribute('data-theme',p.theme||'system');e.setAttribute('data-accent',p.accent||'pink');if(p.mono)e.classList.add('cryz-mono');if(p.field)e.classList.add('cryz-field');if(p.tilt===false)e.classList.add('cryz-no-tilt');if(p.heroBg!==true)e.classList.add('cryz-no-hero-bg');if(p.heroIcons!==true)e.classList.add('cryz-no-hero-icons');}catch(_){}})();</script>
+  <script>(function(){try{if(localStorage.getItem('work-unlocked')!=='1')document.documentElement.classList.add('work-locked');}catch(_){document.documentElement.classList.add('work-locked');}})();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="favicon.ico">
@@ -175,7 +176,7 @@
             </div>
           </a>
 
-          <a class="tile" href="portfolio/cli-ds.html" aria-label="CLI Design System, adopted org-wide.">
+          <a class="tile t-wide" href="portfolio/cli-ds.html" aria-label="CLI Design System, adopted org-wide.">
             <div class="tile-top">
               <span class="tile-index">05 / 06 · Creator</span>
               <span class="tile-icon" aria-hidden="true">
@@ -185,15 +186,17 @@
                 </svg>
               </span>
             </div>
-            <h3>CLI Design System</h3>
-            <p class="blurb">Docker&rsquo;s first CLI design language — now how every team ships terminal UX.</p>
+            <div class="tile-body">
+              <h3>CLI Design System</h3>
+              <p class="blurb">Docker&rsquo;s first CLI design language — now how every team ships terminal UX.</p>
+            </div>
             <div class="tile-foot">
               <span class="tile-metric">org-wide adoption</span>
               <span class="tile-dates">2023–2024</span>
             </div>
           </a>
 
-          <a class="tile" href="portfolio/agents.html" aria-label="Agents by Docker, a desktop agent builder for non-developers.">
+          <a class="tile t-wide" href="portfolio/agents.html" aria-label="Agents by Docker, a desktop agent builder for non-developers.">
             <div class="tile-top">
               <span class="tile-index">06 / 06 · CLI → GUI</span>
               <span class="tile-icon" aria-hidden="true">
@@ -203,8 +206,10 @@
                 </svg>
               </span>
             </div>
-            <h3>Agents by Docker</h3>
-            <p class="blurb">cagent without the terminal: one mental model, outcome-first flows, and trust patterns for people who never open a CLI.</p>
+            <div class="tile-body">
+              <h3>Agents by Docker</h3>
+              <p class="blurb">cagent without the terminal: one mental model, outcome-first flows, and trust patterns for people who never open a CLI.</p>
+            </div>
             <div class="tile-foot">
               <span class="tile-metric">~24h stack swap</span>
               <span class="tile-dates">2025</span>
@@ -730,5 +735,6 @@ void main(){
   <script src="nav.js" defer></script>
   <script src="cryz.js" defer></script>
   <script src="email.js" defer></script>
+  <script src="work-gate.js" defer></script>
 </body>
 </html>
