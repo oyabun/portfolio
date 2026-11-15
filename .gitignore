@@ -3,3 +3,7 @@ node_modules
 dist
 inspiration/
 tools/
+
+# private working notes, never publish
+data/*
+!data/resume.json
