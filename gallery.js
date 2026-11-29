@@ -182,7 +182,8 @@
     next.addEventListener('click', function () { g.step(1); });
     function open() {
       /* a gallery that shows a crop of a very tall image opens the full file instead */
-      if (el.dataset.full) { window.open(el.dataset.full, '_blank', 'noopener'); return; }
+      var full = figs[g.i].dataset.full || el.dataset.full; /* per image, or for the whole gallery */
+      if (full) { window.open(full, '_blank', 'noopener'); return; }
       if (!box) buildBox();
       current = g;
       fillBox(g);

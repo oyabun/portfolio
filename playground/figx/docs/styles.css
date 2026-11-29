@@ -825,7 +825,7 @@ body {
   margin: 14px 0 16px;
 }
 
-.cli-copy p:last-child {
+.cli-copy > p:not(.eyebrow) {
   font-size: 15px;
   line-height: 1.7;
   color: var(--muted);
@@ -868,6 +868,101 @@ body {
 .t-p  { color: var(--amber); }
 .t-o  { color: #b59cb0; }
 .t-ok { color: #8fb573; }
+
+.cli-list {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.cli-list code, .tui code {
+  white-space: nowrap;
+  font-family: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.92em;
+  color: var(--plum);
+  background: #f6ece6;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+/* ================= Terminal UI ================= */
+.tui {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 96px;
+}
+.tui-head {
+  max-width: 620px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+.tui-head h2 {
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: -0.3px;
+  margin: 14px 0 16px;
+}
+.tui-head p:last-child {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.tui-demo {
+  max-width: 880px;
+  margin: 0 auto;
+  background: #0f0f12; /* the colour of the UI's own Clean Dark theme, so the frame and the capture read as one window */
+}
+.tui-demo img, .tui-tabs img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.tui-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 44px;
+}
+.tui-tabs img {
+  border-radius: 8px;
+  box-shadow: 0 10px 26px -14px rgba(67, 33, 58, 0.5);
+}
+.tui-tabs h3 {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+  margin: 18px 0 6px;
+}
+.tui-tabs p, .tui-notes {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.tui kbd {
+  font-family: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--plum);
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 1px 5px;
+  margin-right: 2px;
+  background: #fff;
+}
+.tui-notes {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin: 36px 0 0;
+  padding: 28px 0 0;
+  border-top: 1px solid var(--line);
+}
+.tui-notes b { color: var(--ink); font-weight: 600; }
 
 /* ================= Footer ================= */
 .site-footer {
@@ -941,7 +1036,9 @@ body {
   .feature:nth-child(even) { border-left: 1px solid var(--line); }
   .hero-sub br { display: none; }
   .cli { grid-template-columns: 1fr; gap: 28px; }
-  .cli-copy p:last-child { max-width: none; }
+  .cli-copy > p:not(.eyebrow) { max-width: none; }
+  .tui-tabs, .tui-notes { grid-template-columns: 1fr; }
+  .tui-head h2 { font-size: 28px; }
 }
 
 @media (max-width: 600px) {

@@ -463,23 +463,72 @@
         <p class="eyebrow left">Built for your agents</p>
         <h2>Works over a plain CLI.</h2>
         <p>
-          Wire Figx into any agent pipeline with pipes, flags and JSON on
-          stdout. No MCP servers, no plugins, nothing to install in your
-          editor. If it can run a command, it can read a .fig file.
+          Every command is flags in, tab-separated text or files out, so it
+          pipes into anything. No MCP servers, no plugins, nothing to install
+          in your editor. If it can run a command, it can read a .fig file.
         </p>
+        <ul class="cli-list">
+          <li><code>export</code> each frame, component or icon as its own SVG</li>
+          <li><code>screenshot</code> a page or the nodes you pick, as PNG</li>
+          <li><code>decode</code> the whole scene graph to JSON</li>
+          <li><code>render</code> a standalone HTML preview</li>
+        </ul>
       </div>
       <div class="terminal" aria-hidden="true">
         <div class="term-bar"><span></span><span></span><span></span></div>
-        <pre><code><span class="t-p">$</span> figx open landing.fig --json | jq '.children[0].name'
-<span class="t-o">"Button / Primary"</span>
+        <pre><code><span class="t-p">$</span> figx export design.fig --list --name=icon
+<span class="t-o">FRAME   Icon Button   11:11508
+VECTOR  Icon          6:10212</span>
 
-<span class="t-p">$</span> figx tokens landing.fig --format css > tokens.css
-<span class="t-ok">✓</span> <span class="t-o">42 variables → tokens.css</span>
+<span class="t-p">$</span> figx export design.fig icons/ --type=ALL --name=icon
+<span class="t-o">exported 2117 node(s) -> icons</span>
 
-<span class="t-p">$</span> figx tree landing.fig --depth 2
-<span class="t-o">FRAME  Landing Page
-└─ COMPONENT  Button / Primary</span></code></pre>
+<span class="t-p">$</span> figx screenshot design.fig shots/ --name=button --scale=2
+<span class="t-o">screenshot 21 node(s) -> shots</span>
+
+<span class="t-p">$</span> figx decode design.fig scene.json</code></pre>
       </div>
+    </section>
+
+    <!-- ============ Terminal UI ============ -->
+    <section class="tui container">
+      <div class="tui-head">
+        <p class="eyebrow">And for you</p>
+        <h2>A full-screen viewer, inside the terminal.</h2>
+        <p>
+          <code>figx canvas design.fig</code> opens the file where you already
+          work. No browser and no extra tools: pages are drawn with the image
+          protocol of your terminal (Kitty or iTerm2), or as plain ANSI blocks
+          everywhere else.
+        </p>
+      </div>
+      <figure class="terminal tui-demo">
+        <div class="term-bar"><span></span><span></span><span></span></div>
+        <img src="assets/cli/cli-demo.gif" width="1260" height="756" loading="lazy"
+             alt="The figx terminal UI: browsing pages, zooming into a page, filtering the gallery, reading the tokens and switching theme" />
+      </figure>
+      <div class="tui-tabs">
+        <article>
+          <img src="assets/cli/cli-canvas.png" width="1260" height="756" loading="lazy" alt="Canvas tab: the page list beside a zoomable page" />
+          <h3><kbd>F1</kbd> Canvas</h3>
+          <p>Pan and zoom a page with the page list beside it. Vectors render sharp again at each zoom level, and <kbd>s</kbd> saves a PNG of the view.</p>
+        </article>
+        <article>
+          <img src="assets/cli/cli-browse.png" width="1260" height="756" loading="lazy" alt="Browse tab: a thumbnail gallery filtered by name" />
+          <h3><kbd>F2</kbd> Browse</h3>
+          <p>A thumbnail gallery. Type to filter, Enter for full screen, Enter again to pick. The pick is printed, so it pipes into <code>export</code>.</p>
+        </article>
+        <article>
+          <img src="assets/cli/cli-tokens.png" width="1260" height="756" loading="lazy" alt="Tokens tab: variables per mode and styles, with colour swatches" />
+          <h3><kbd>F3</kbd> Tokens</h3>
+          <p>The variables of the file, per mode, and its styles. Also the tokens used by the node you highlighted in Browse.</p>
+        </article>
+      </div>
+      <ul class="tui-notes">
+        <li><b>Keyboard first.</b> Arrows or <kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd> to move, <kbd>+</kbd> <kbd>-</kbd> <kbd>0</kbd> to zoom and fit.</li>
+        <li><b>Four themes.</b> The same as the web viewer. <kbd>F4</kbd> cycles them, or set <code>--theme</code>.</li>
+        <li><b>Respects your terminal.</b> <code>NO_COLOR</code> and <code>--no-color</code> are honoured, and nothing interactive is ever required: every action is also a flag.</li>
+      </ul>
     </section>
   </main>
 

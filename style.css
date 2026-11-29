@@ -2584,3 +2584,17 @@ button.pill-dark:hover { transform: translateY(-2px); }
 .agents-tools code { font-family: var(--font-mono); font-size: 13px; color: var(--link); }
 .agents-tools span { font-size: 13.5px; color: var(--text-secondary); text-align: right; }
 @media (max-width: 760px) { .agents-card { flex-direction: column; gap: 28px; } .agents-tools { width: 100%; } .agents { padding-bottom: 88px; } }
+
+/* code file in a case study: a dark editor window with the file name, like the terminal screenshots */
+.detail.case figure.codefile { margin: 20px 0 24px; border-radius: 10px; overflow: hidden; background: #282a36; color: #e6e6ef; box-shadow: 0 14px 34px -22px rgba(0, 0, 0, .55); }
+.codefile figcaption { display: flex; align-items: center; gap: 7px; margin: 0; padding: 12px 16px; border-bottom: 1px solid rgba(255, 255, 255, .08); font-family: var(--font-mono); font-size: 12px; color: #9a9db3; }
+.codefile figcaption i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+.codefile figcaption i:nth-child(2) { background: #febc2e; }
+.codefile figcaption i:nth-child(3) { background: #28c840; }
+.codefile figcaption span { margin-left: 8px; }
+.codefile pre { margin: 0; padding: 16px 20px 20px; overflow-x: auto; font-family: var(--font-mono); font-size: 13px; line-height: 1.7; tab-size: 2; }
+.detail.case .codefile pre code { background: none; border: 0; padding: 0; font-size: inherit; color: inherit; white-space: pre; }
+.codefile .k { color: #8be9fd; }
+.codefile .s { color: #f1fa8c; }
+.codefile .p { color: #9a9db3; }
+.codefile .c { color: #7f85a8; font-style: italic; }

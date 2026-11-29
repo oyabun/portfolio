@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=mix65">
+  <link rel="stylesheet" href="../style.css?v=mix77">
   <script src="../themes/skin.js?v=mix19"></script>
 </head>
 <body>
@@ -30,6 +30,7 @@
             <ul class="subnav" aria-label="Selected work">
               <li><a href="../portfolio/gordon.html" aria-current="page">Gordon <small>AI agent</small></a></li>
               <li><a href="../portfolio/cli-ds.html">Docker CLI <small>design system</small></a></li>
+              <li><a href="../portfolio/model-runner-mcp.html">Model Runner &amp; MCP <small>AI tools</small></a></li>
             </ul>
           </li>
           <li class="has-sub"><a href="../playground/">Playground</a>
@@ -57,7 +58,7 @@
   <main class="detail case">
     <div class="wrap">
 
-      <p class="eyebrow" style="margin-bottom:8px">Case 01 / 02 · Selected Work</p>
+      <p class="eyebrow" style="margin-bottom:8px">Case 01 / 03 · Selected Work</p>
       <h1>Gordon</h1>
       <p class="sub">Troubleshooting where Docker problems happen.</p>
 
@@ -98,9 +99,9 @@
           <figure><img src="../assets/ux/gordon/ask-gordon-prompts.webp" alt="The Ask Gordon field on a container row, with four suggested questions about that container's entrypoint, environment variables, run time and security settings" loading="lazy" width="733" height="379"><figcaption>Suggested prompts for a container.</figcaption></figure>
         </div>
         <ol style="margin-top:24px">
-          <li><b>Docker detects the error.</b> Deterministic tools, plain code with no LLM, watch the system: container status, health, errors in logs. When a check fires, it emits an event. Being proactive does not mean letting a model decide when to speak. I proposed this approach to the engineers and they implemented it.</li>
+          <li><b>Docker detects the status of the primitive.</b> We detect the status of each primitive, a container, an image, a volume or a build, and the UI proposes context-based prompts based on it.</li>
           <li><b>The developer sees an action where the problem is.</b> Instead of just notifying the user, we offer a clear call to action to use an LLM for exploring and fixing, with the prompt that fits that error.</li>
-          <li><b>Gordon opens with the context.</b> When it opens, Gordon grabs the immediate context of the object using deterministic tools. The person has nothing to explain, and there is no copying and pasting into another assistant.</li>
+          <li><b>Gordon is aware of the invocation surface.</b> Opened from a listing of containers, images, volumes or builds, it knows which list the person is looking at. Opened directly from a specific primitive, it grabs the context of that object using deterministic tools. The person has nothing to explain, and there is no copying and pasting into another assistant.</li>
         </ol>
         <div class="screens draft">
           <figure class="draft"><div class="ph"><b>Image needed · step 1</b>The error being detected: a container that is unhealthy or stopped unexpectedly.</div><figcaption>Draft caption: Docker notices the failure, with no model involved.</figcaption></figure>
@@ -118,10 +119,10 @@
         </div>
         <p class="draft"><span class="todo">Name the patterns that other teams adopted.</span></p>
 
-        <h3>Two entries, one loop: a question or an event, and the person decides</h3>
-        <p>People reach Gordon in two ways. A person asks a vague question, such as &ldquo;redis&rdquo; or &ldquo;why is this failing?&rdquo;, in the app or with <code>docker ai</code> in a terminal. Or the monitors raise an event: plain code, no LLM, watching container status, health and logs. Both follow the same path.</p>
+        <h3>Three entries, one loop: a question, an object or an event, and the person decides</h3>
+        <p>People reach Gordon in three ways. A person asks a vague question, such as &ldquo;redis&rdquo; or &ldquo;why is this failing?&rdquo;, in the app or with <code>docker ai</code> in a terminal. A person starts from the interface: a listing of containers, images, volumes or builds, or directly a specific primitive, with prompts that fit it, like the suggested prompts for a container shown above. Or the monitors raise an event: plain code, no LLM, watching container status, health and logs. In every case Gordon is aware of the surface it was invoked from, and all three follow the same path.</p>
         <ol class="path">
-          <li><span>1 · Read</span><b>Gordon resolves and reads the situation</b><small>It walks the knowledge graph from the named objects to what they were built from and what they use. It knows the page, the containers that are running or failing, and the policies in force.</small></li>
+          <li><span>1 · Read</span><b>Gordon reads where it was invoked</b><small>It knows the invocation surface: a listing of containers, images, volumes or builds, or one specific primitive. It reads the status of what is there, such as the containers that are running or failing.</small></li>
           <li><span>2 · Propose</span><b>It proposes an action</b><small>It shows the plan first, with a one-click action.</small></li>
           <li class="now"><span>3 · Decide</span><b>The person decides</b><small>Approve, adjust or reject. The person sets the autonomy.</small></li>
           <li><span>4 · Act</span><b>It acts and leaves a trail</b><small>Undo when the risk is low, and an audit of what happened.</small></li>
@@ -195,7 +196,7 @@
   </footer>
 
   <script src="../cryz.js?v=mix5" defer></script>
-  <script src="../gallery.js?v=5" defer></script>
+  <script src="../gallery.js?v=6" defer></script>
   <script src="../dither-hover.js?v=7" defer></script>
   <script src="../email.js" defer></script>
 </body>
