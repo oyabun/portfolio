@@ -36,7 +36,12 @@
     boxCount.className = 'gal-count';
     boxCap = document.createElement('span');
     foot.append(boxCount, boxCap);
-    box.append(close, boxPrev, boxImg, boxNext, foot);
+    /* the image sits in a frame that scrolls, for the full version of a tall image */
+    var frame = document.createElement('div');
+    frame.className = 'gal-frame';
+    frame.tabIndex = 0;
+    frame.appendChild(boxImg);
+    box.append(close, boxPrev, frame, boxNext, foot);
     document.body.appendChild(box);
 
     close.addEventListener('click', function () { box.close(); });
@@ -53,7 +58,10 @@
 
   function fillBox(g) {
     var fig = g.figs[g.i], img = fig.querySelector('img'), cap = fig.querySelector('figcaption');
-    boxImg.src = img.currentSrc || img.src;
+    /* a figure that shows a crop opens its full version here, in a frame that scrolls */
+    boxImg.src = fig.dataset.full || img.currentSrc || img.src;
+    boxImg.classList.toggle('is-tall', !!fig.dataset.full);
+    boxImg.parentNode.scrollTop = 0;
     boxImg.alt = img.alt;
     boxCap.innerHTML = cap ? cap.innerHTML : '';
     boxCount.textContent = g.figs.length > 1 ? (g.i + 1) + ' / ' + g.figs.length : '';
@@ -182,8 +190,7 @@
     next.addEventListener('click', function () { g.step(1); });
     function open() {
       /* a gallery that shows a crop of a very tall image opens the full file instead */
-      var full = figs[g.i].dataset.full || el.dataset.full; /* per image, or for the whole gallery */
-      if (full) { window.open(full, '_blank', 'noopener'); return; }
+      if (el.dataset.full) { window.open(el.dataset.full, '_blank', 'noopener'); return; }
       if (!box) buildBox();
       current = g;
       fillBox(g);

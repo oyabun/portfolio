@@ -17,6 +17,7 @@ Without MCP, read the Markdown: [/about.md](/about.md) and [/resume.md](/resume.
 
 - [Gordon, Docker's AI assistant](/portfolio/gordon.html): Troubleshooting where Docker problems happen. When a container fails, deterministic checks detect it, Gordon is offered where the problem is, and it opens with the context already loaded; the developer decides before it acts. Lead product designer from the first idea to launch, across Desktop, Hub, Docs and the CLI.
 - [Docker Desktop CLI Design System](/portfolio/cli-ds.html): One interface language for the terminal, first for people and then for agents: the CLI map, three principles, hints, building blocks and TUI guidelines. Shipped in docker agent, docker ai and the sbx TUI.
+- [Model Runner & MCP Toolkit](/portfolio/model-runner-mcp.html): Docker Model Runner and the Docker MCP Toolkit, tools for developers using and exploring AI, built to work like images: a catalog, a card to decide from, one step to get it, and a home in Docker Desktop. Design lead for two teams at the same time.
 
 Usage and business figures for these products are Docker's and stay internal; Javier walks through them in conversation.
 

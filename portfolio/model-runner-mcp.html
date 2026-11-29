@@ -13,8 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=mix77">
+  <link rel="stylesheet" href="../style.css?v=mix80">
   <script src="../themes/skin.js?v=mix19"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="1f46b7c4-a2a7-4c7a-b74c-7883e0dd9a79"></script>
 </head>
 <body>
 
@@ -65,22 +66,15 @@
       <section aria-label="Overview" style="margin-top:48px">
         <div class="case-meta">
           <div class="leader"><b>Docker · Design lead</b><i aria-hidden="true"></i><span class="mono">plus front-end on the model cards</span></div>
-          <div class="leader"><b>Desktop · CLI · Hub</b><i aria-hidden="true"></i><span class="mono">two products at once, one idea</span></div>
+          <div class="leader"><b>Two teams</b><i aria-hidden="true"></i><span class="mono">4 to 6 developers each, plus EM and PM</span></div>
+          <div class="leader"><b>Desktop · CLI · Hub</b><i aria-hidden="true"></i><span class="mono">two teams at once, one idea</span></div>
         </div>
-        <p>When Docker moved into AI, two new things landed on developers&rsquo; machines at once: local inference with models, and containerized MCP servers. I led the design of both at the same time, <a href="https://docs.docker.com/ai/model-runner/" target="_blank" rel="noopener">Docker Model Runner</a> and the <a href="https://docs.docker.com/ai/mcp-catalog-and-toolkit/toolkit/" target="_blank" rel="noopener">Docker MCP Toolkit</a> with its catalog, across Docker Desktop, the CLI and Docker Hub, from the first concept to shipped product. Everything shown on this page shipped.</p>
-        <p>Most developers were still exploring: trying a model to see what it can do, giving an assistant one tool to see if it helps. The two products had to serve that exploring and the daily use that follows it. I solved both with the same idea: make the new thing behave like something developers already know how to use, a Docker image.</p>
+        <p>When Docker moved into AI, two new things landed on developers&rsquo; machines at once: local inference with models, and containerized MCP servers. I led the design of both at the same time, for two different teams: <a href="https://docs.docker.com/ai/model-runner/" target="_blank" rel="noopener">Docker Model Runner</a> and the <a href="https://docs.docker.com/ai/mcp-catalog-and-toolkit/toolkit/" target="_blank" rel="noopener">Docker MCP Toolkit</a> with its catalog, across Docker Desktop, the CLI and Docker Hub, from the first concept to shipped product. One gives a developer a model to talk to. The other gives that model, or any assistant, tools to act with. Everything shown on this page shipped.</p>
+        <p>Most developers were still exploring: trying a model to see what it can do, giving an assistant one tool to see if it helps. I solved both with the same idea: make the new thing behave like something developers already know how to use, a Docker image.</p>
+        <p>Each team had four to six developers, an engineering manager and a product manager. I kept both unblocked with a regular cadence: regular syncs, mockups shared for async review, and patterns reused from other designers so nothing was invented twice. I followed the issues and pull requests of both teams, so I knew what was changing before it reached me.</p>
         <div class="gallery">
           <figure data-full="../assets/ux/model-runner/hub-ai-home-full.webp"><img src="../assets/ux/model-runner/hub-ai-home.webp" alt="Docker Hub with a section for generative AI: a spotlight for MCP tools and new AI models, then cards for AI models and MCP tools" width="1600" height="1250"><figcaption>Docker Hub as the one place to find AI models and MCP tools.</figcaption></figure>
         </div>
-      </section>
-
-      <section aria-label="The products">
-        <h2>Two tools for working with AI on your own machine</h2>
-        <ul>
-          <li><b>Docker Model Runner</b> manages and runs AI models with Docker. Models are pulled from <a href="https://hub.docker.com/u/ai" target="_blank" rel="noopener">Docker Hub</a>, any OCI registry or <a href="https://huggingface.co/models" target="_blank" rel="noopener">Hugging Face</a>, and they are packaged as OCI artifacts, the same format as images. A running model is served on OpenAI-compatible and Ollama-compatible APIs, so the tools a developer already uses can talk to it. It works from the <code>docker model</code> CLI and from the Models view in Docker Desktop.</li>
-          <li><b>Docker MCP Toolkit</b> sets up, manages and runs <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">MCP</a> servers as containers, and connects them to AI clients such as Claude, Cursor and VS Code. Servers come from the <a href="https://hub.docker.com/mcp" target="_blank" rel="noopener">Docker MCP Catalog</a>, they are grouped in profiles, and one gateway gives each client access to the servers of its profile. It works from Docker Desktop and from the <code>docker mcp</code> CLI.</li>
-        </ul>
-        <p>One gives a developer a model to talk to. The other gives that model, or any assistant, tools to act with.</p>
       </section>
 
       <section aria-label="The problem">
@@ -90,7 +84,7 @@
           <li><b>Models.</b> Size, quantization, context window, VRAM needs and task fit were buried in READMEs. A wrong pick costs a multi-gigabyte download, a failed run, and trust in running models locally.</li>
           <li><b>MCP servers.</b> Servers spread by word of mouth and were installed by hand-editing a JSON config, differently for each client. Nothing said who had published or checked them, and tokens ended up pasted into config files or into the chat.</li>
         </ul>
-        <p>Someone who is exploring gives up at the first failed attempt. The question I set for both projects: what is the minimum honest information that makes the decision feel safe, and what is the shortest path from that decision to something that works?</p>
+        <p>Someone who is exploring gives up at the first failed attempt. So I set one question for both projects: what is the minimum honest information that makes the decision feel safe, and what is the shortest path from there to something that works?</p>
       </section>
 
       <section aria-label="The idea">
@@ -103,7 +97,7 @@
           <li><span>4 · Use</span><b>A home in Desktop</b><small>Models and servers listed next to containers and images.</small></li>
         </ol>
         <h3>One file, one line: the whole setup with Compose</h3>
-        <p>Because models and MCP servers behave like images, they also fit in the file developers already use to describe an application. A <a href="https://docs.docker.com/ai/compose/models-and-compose/" target="_blank" rel="noopener">Compose file</a> can declare the services, the AI models they use, and the <a href="https://docs.docker.com/ai/mcp-catalog-and-toolkit/mcp-gateway/" target="_blank" rel="noopener">MCP gateway</a> with its servers. One line, <code>docker compose up</code>, brings up the whole thing: the app, the models pulled and ready, and the tools connected. The file goes into the repository, so a teammate gets the same setup with the same line.</p>
+        <p>Because models and MCP servers behave like images, they fit in the file developers already use to describe an application. A <a href="https://docs.docker.com/ai/compose/models-and-compose/" target="_blank" rel="noopener">Compose file</a> can declare the services, the AI models they use, and the <a href="https://docs.docker.com/ai/mcp-catalog-and-toolkit/mcp-gateway/" target="_blank" rel="noopener">MCP gateway</a> with its servers. One line, <code>docker compose up</code>, brings up the whole thing, and a teammate gets the same setup from the same file.</p>
         <figure class="codefile">
           <figcaption><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>compose.yaml</span></figcaption>
           <pre><code><span class="k">services</span><span class="p">:</span>
@@ -131,30 +125,27 @@
         <h2>Models: a card you can decide from</h2>
         <p>Part of the UX was helping developers know, before the download, if the model they are about to pull is the right one. Nobody wants to find that out after downloading 4 GB.</p>
         <p>The team was at capacity, so I volunteered to build the model card myself, because it affects the experience directly. I designed it and coded it in <a href="https://github.com/docker/model-cards" target="_blank" rel="noopener"><code>docker/model-cards</code></a>.</p>
-        <p>First I spent time reading papers and learning what each number means, to tell information from noise. The goal was the minimum meaningful information to make a decision. The card is built around a table of variants you can compare row by row: parameters, quantization, context, VRAM and tool calling, with characteristics and benchmarks underneath.</p>
+        <p>First I did the research. I went through model pages on <a href="https://huggingface.co/models" target="_blank" rel="noopener">Hugging Face</a> and the papers behind the models, to learn what each number means. Two things stood out. The information is complex, and it is written for researchers. And the detail that decides if you can use a model, such as the memory a variant needs, was often buried deep inside the model&rsquo;s page or its paper.</p>
+        <p>That showed me what was information and what was noise. The goal was the minimum meaningful information to make a decision. The card is built around a table of variants you can compare row by row: parameters, quantization, context, VRAM and tool calling, with characteristics and benchmarks underneath.</p>
         <p>The card answers two questions. What can this model do? And the one people really have: will it work on my machine?</p>
         <div class="gallery">
           <figure data-full="../assets/ux/model-runner/hub-model-card-full.webp"><img src="../assets/ux/model-runner/hub-model-card.webp" alt="The Hub model card for Gemma 3: description, the pull command, a table of characteristics, and a table of variants with parameters, quantization, context window, VRAM, tool calling and size" loading="lazy" width="1480" height="1200"><figcaption>The model card: characteristics, then the variants to compare, with the VRAM each one needs.</figcaption></figure>
         </div>
         <ul>
           <li><b>In the CLI,</b> <code>docker model search</code>, <code>docker model pull</code> and <code>docker model run</code> follow the loop developers already use for images, and <code>docker model info</code> carries what the image model cannot: whether this model fits your hardware.</li>
-          <li><b>In Desktop,</b> a Models view sits next to containers and images. You pull a model from the Docker Hub tab, and from the Local tab you open a chat with it in one click, which is the fastest way to find out if a model is any good for your task. The Requests tab shows each request and its response, for when the model is called from your own code.</li>
-          <li><b>From your own tools,</b> the model answers on OpenAI-compatible and Ollama-compatible APIs, so moving from trying a model to building with it does not need a new client.</li>
+          <li><b>In Desktop,</b> a Models view sits next to containers and images. You pull a model from the Docker Hub tab, and from the Local tab you open a chat with it in one click, the fastest way to find out if a model is any good for your task.</li>
           <li><b>For people who do not know which model they need,</b> I designed a task-first flow, which shipped: a few questions that narrow the catalog to a shortlist.</li>
         </ul>
-        <p>The trade-off was density. Someone who just wants &ldquo;a coding model&rdquo; sees more numbers than they need, so the card answers for people who know what they want and the flow answers for people who do not.</p>
+        <p>The trade-off was density: someone who just wants &ldquo;a coding model&rdquo; sees more numbers than they need. The card serves people who know what they want, and the flow serves people who do not.</p>
         <div class="gallery">
           <figure><img src="../assets/ux/model-runner/dmr-cli-info.webp" alt="docker model info in the terminal: model details, then a compatibility block with the VRAM of the machine, the VRAM needed, and a highlighted answer to Runnable: slow inference" loading="lazy" width="1632" height="1200"><figcaption><code>docker model info</code> answers &ldquo;will it run here?&rdquo; before the download: this machine has 8 GB, the model needs more than 10 GB.</figcaption></figure>
           <figure><img src="../assets/ux/model-runner/dmr-cli-search.webp" alt="docker model search in the terminal: a table of models with architecture, parameters, quantization and description, and a hint with the next command" loading="lazy" width="1609" height="709"><figcaption><code>docker model search</code>: compare from the terminal, with the next step as a hint.</figcaption></figure>
-          <figure><img src="../assets/ux/model-runner/dmr-cli-command.webp" alt="The help of the model command in the terminal: description, usage, the list of commands and a What is next block" loading="lazy" width="1600" height="1068"><figcaption>The command set, following the CLI design system (early design, when the command was still called <code>docker ml</code>).</figcaption></figure>
         </div>
-        <p>Once a model is running, the same care goes into seeing what it does. The Requests view shows every call, how much of the context window it used, and the exact request and response, so a developer can understand a bad answer instead of guessing.</p>
+        <p>Once a model is running, the Requests view shows every call, its status and how much of the context window it used. Each one opens to the exact request and response, so a developer can understand a bad answer instead of guessing.</p>
         <div class="gallery">
           <figure><img src="../assets/ux/model-runner/dmr-models-tab.webp" alt="The Models view in Docker Desktop: local models with their quantization, parameters and size, and actions to run, stop and delete" loading="lazy" width="1400" height="900"><figcaption>The Models view in Docker Desktop, next to containers and images.</figcaption></figure>
-          <figure><img src="../assets/ux/model-runner/dmr-requests.webp" alt="The Requests tab of a model: each request with its prompt, tools, status, context usage and duration" loading="lazy" width="1400" height="900"><figcaption>Requests: every call to the model, with how much of the context window it used.</figcaption></figure>
+          <figure><img src="../assets/ux/model-runner/dmr-requests.webp" alt="The Requests tab of a model: each request with its prompt, tools, status, context usage and duration" loading="lazy" width="1400" height="900"><figcaption>Requests: every call to the model, with its status and how much of the context window it used. The failed one went over the context limit.</figcaption></figure>
           <figure><img src="../assets/ux/model-runner/dmr-request-overview.webp" alt="Inspect request, overview: response metadata, token usage, the prompt and the response with processing time and speed" loading="lazy" width="1400" height="900"><figcaption>Inspecting one request: tokens, context usage, timing and speed.</figcaption></figure>
-          <figure><img src="../assets/ux/model-runner/dmr-request-request.webp" alt="Inspect request, request tab: the endpoint and the JSON body, with actions to edit, copy and resend" loading="lazy" width="1400" height="900"><figcaption>The request as sent, editable and ready to resend.</figcaption></figure>
-          <figure><img src="../assets/ux/model-runner/dmr-request-response.webp" alt="Inspect request, response tab: the JSON response with the message and the token usage" loading="lazy" width="1400" height="900"><figcaption>The raw response.</figcaption></figure>
         </div>
       </section>
 
@@ -162,45 +153,44 @@
         <h2>MCP: a catalog you can trust</h2>
         <p>The concept was that the catalog is the product. Five decisions shaped it.</p>
         <ol>
-          <li><b>Curate instead of mirroring the whole ecosystem.</b> A smaller catalog where every server shows its publisher and provenance and installs like an image. Every server is reviewed before it is listed, so the catalog grows slower than the ecosystem.</li>
-          <li><b>One add-and-connect flow instead of config files.</b> Add the server from the Catalog tab, pick the client in the Clients tab (Claude, Cursor, VS Code, Gordon), connect. Defaults cover the common case, and advanced settings sit behind an explicit &ldquo;edit config&rdquo; path.</li>
-          <li><b>Credentials get their own step.</b> You enter a secret once, Desktop stores it, and it never appears in chat or logs. Services such as GitHub or Notion are authorized in the browser with OAuth, and the access can be revoked from Desktop. It costs one more step every time you add a server.</li>
-          <li><b>Safe by default, so trying a server is cheap.</b> Each server runs in its own container with limited CPU and memory and no access to your files unless you choose a folder. Trying an unknown tool does not put the machine at risk.</li>
-          <li><b>A door stays open.</b> Any server can be added by URL. Its provenance and permission state stay visible, so it is clear nobody at Docker reviewed it.</li>
+          <li><b>Curate instead of mirroring the whole ecosystem.</b> Every server shows its publisher and is reviewed before it is listed. The catalog grows slower than the ecosystem, and that is the price of trust.</li>
+          <li><b>One add-and-connect flow instead of config files.</b> Add the server from the Catalog tab, pick the client in the Clients tab (Claude Desktop, Cursor, Gordon and others), connect.</li>
+          <li><b>Credentials get their own step.</b> You enter a secret once, or authorize in the browser, and it never appears in chat or logs. It costs one more step for each server.</li>
+          <li><b>Safe by default, so trying a server is cheap.</b> Each server runs in its own container, with limited resources and no access to your files unless you choose a folder.</li>
+          <li><b>A door stays open.</b> Any server can be added by URL, and it stays clearly marked as not reviewed by Docker.</li>
         </ol>
-        <p>In Docker Desktop, the MCP Toolkit has three tabs that follow the loop: the Catalog to find and add a server, My MCPs for the ones you have, and Clients to connect them to your assistant.</p>
+        <p>In Docker Desktop, the MCP Toolkit follows the loop in three tabs: Catalog to find and add a server, My MCPs for the ones you have, and Clients to connect them to your assistant.</p>
         <div class="gallery">
           <figure><img src="../assets/ux/mcp/dd-catalog.webp" alt="The MCP Toolkit in Docker Desktop, Catalog tab: a grid of MCP servers as cards, each with a description, its number of tools and an Add button" loading="lazy" width="1400" height="1080"><figcaption>The Catalog tab of the MCP Toolkit in Docker Desktop: find a server and add it in one click.</figcaption></figure>
-          <figure><img src="../assets/ux/mcp/dd-server-overview.webp" alt="A server opened from the catalog: verified publisher, description, repository, an Add button, and an overview with its security, license and quality checks and its prerequisites" loading="lazy" width="1400" height="1080"><figcaption>A server before you add it: who publishes it, its checks, and what it needs.</figcaption></figure>
-          <figure><img src="../assets/ux/mcp/dd-server-tools.webp" alt="The Tools tab of a server: the list of tools it provides, each with a short description" loading="lazy" width="1400" height="1080"><figcaption>The tools a server gives to the assistant, listed before you add it.</figcaption></figure>
-          <figure><img src="../assets/ux/mcp/dd-my-mcps.webp" alt="My MCPs tab: the servers added, with their image, number of tools, and a notice on the ones that still need configuration" loading="lazy" width="1400" height="1080"><figcaption>My MCPs: the servers you added, and which ones still need configuration.</figcaption></figure>
+          <figure><img src="../assets/ux/mcp/dd-server-overview.webp" alt="A server opened from the catalog: verified publisher, description, repository, an Add button, and an overview with its security, license and quality checks and its prerequisites" loading="lazy" width="1034" height="780"><figcaption>A server before you add it: who publishes it, its checks, and what it needs.</figcaption></figure>
           <figure><img src="../assets/ux/mcp/dd-clients.webp" alt="Clients tab: Gordon, Claude Desktop, Cursor and ChatGPT Desktop, each with its connection state and a Connect or Disconnect button, plus a command for other clients" loading="lazy" width="1400" height="1080"><figcaption>Clients: connect Claude Desktop, Cursor or Gordon with one button, or any other client with one command.</figcaption></figure>
         </div>
-        <p>The same catalog is on the web, so a server can be found, read about and added from outside Docker Desktop.</p>
+        <p>The same catalog is on the web. A list of tools does not tell a developer what a server is good for, so each server page leads with use cases: real prompts you could ask once it is connected.</p>
         <div class="gallery">
-          <figure data-full="../assets/ux/mcp/mcp-hub-home-full.webp"><img src="../assets/ux/mcp/mcp-hub-home.webp" alt="A catalog home for MCP servers: a search field, featured servers as cards with their category and number of tools, and use cases written as prompts" loading="lazy" width="1440" height="1260"><figcaption>A catalog of MCP servers, searchable by name or by use case.</figcaption></figure>
-          <figure><img src="../assets/ux/mcp/mcp-hub-detail.webp" alt="The page of an MCP server: publisher, number of tools, use cases written as prompts, the install command and the clients it can be installed for" loading="lazy" width="1440" height="1490"><figcaption>A server page: who published it, what you can ask it, and one button to add it to Docker Desktop.</figcaption></figure>
+          <figure data-full="../assets/ux/mcp/mcp-hub-home-full.webp"><img src="../assets/ux/mcp/mcp-hub-home.webp" alt="A catalog home for MCP servers: a search field, featured servers as cards with their category and number of tools, and use cases written as prompts" loading="lazy" width="1440" height="965"><figcaption>A catalog of MCP servers, searchable by name or by use case.</figcaption></figure>
+          <figure><img src="../assets/ux/mcp/mcp-hub-detail.webp" alt="The page of the Atlassian MCP server: publisher, number of tools, a set of use cases written as prompts, such as Update all my Jira tickets or Summarize this page in Confluence, the install command and the clients it can be installed for" loading="lazy" width="1440" height="1490"><figcaption>A server page leads with use cases written as prompts, so you see how the server can be used before you add it.</figcaption></figure>
         </div>
         <p>Gordon was the first place Docker users could try an MCP server: add one in Docker Desktop, click once, and it is available to the agent, with no configuration file to edit.</p>
       </section>
 
-      <section aria-label="What we saw">
-        <h2>What we saw</h2>
+      <section aria-label="What happened">
+        <h2>What happened</h2>
+        <p>These are public facts about the two products. They are the result of two teams&rsquo; work, not of the design alone.</p>
         <ul>
-          <li><b>People chose for their task.</b> Pulls spread across many different models and servers instead of piling onto one default, and the most used ones were different kinds of thing.</li>
-          <li><b>The MCP funnel improved release over release.</b> Across two Desktop releases, more of the people who knew MCP existed reached a successful tool call.</li>
+          <li><b>Model Runner went from beta to general availability in five months.</b> Beta in Docker Desktop 4.40 (31 March 2025), generally available in 4.45 (28 August 2025). The request inspector shipped in 4.44, three weeks before. Source: <a href="https://docs.docker.com/desktop/release-notes/" target="_blank" rel="noopener">Docker Desktop release notes</a>.</li>
+          <li><b>The MCP Catalog passed one million pulls in weeks.</b> It was announced in April 2025 with <a href="https://www.docker.com/press-release/docker-extends-ai-momentum-with-mcp-tools-built-for-developers/" target="_blank" rel="noopener">100+ servers</a>, and the Toolkit became part of Docker Desktop in 4.42 (4 June 2025). On 1 July 2025 Docker wrote: <a href="https://www.docker.com/blog/docker-mcp-catalog-secure-way-to-discover-and-run-mcp-servers/" target="_blank" rel="noopener">&ldquo;In just weeks, our Docker MCP Catalog has surpassed 1 million pulls&rdquo;</a>. The catalog now lists <a href="https://docs.docker.com/ai/mcp-catalog-and-toolkit/" target="_blank" rel="noopener">300+ verified servers</a>.</li>
+          <li><b>People pull many different things.</b> On Docker Hub, on 29 November 2026, <a href="https://hub.docker.com/r/ai/gemma3" target="_blank" rel="noopener"><code>ai/gemma3</code></a> had 1.17 million pulls and <a href="https://hub.docker.com/r/mcp/playwright" target="_blank" rel="noopener"><code>mcp/playwright</code></a> had 3.0 million, with several other models and servers close behind.</li>
           <li><b>The card outlived the launch.</b> It became the reference layout for model metadata across Hub.</li>
         </ul>
-        <p class="draft"><span class="todo">Add one figure Docker is comfortable with in public for each product, with its date, and say what else shipped in those releases.</span></p>
-        <p class="caveat">Pull and usage figures are Docker&rsquo;s and stay internal. I am happy to walk through them in conversation.</p>
+        <p class="caveat">Funnel and usage figures inside the product are Docker&rsquo;s and stay internal. I am happy to walk through them in conversation.</p>
       </section>
 
       <section aria-label="What I learned">
         <h2>What I learned</h2>
         <ul>
           <li><b>Borrow the mental model, then mark where it breaks.</b> &ldquo;Like an image&rdquo; got people started. Hardware fit, credentials and trust are where the design had to say something new.</li>
-          <li><b>Curation is ongoing work, not a launch feature.</b> The catalog only holds trust because review keeps up with supply, and that operating cost is part of the design.</li>
-          <li><b>Get inside the loop.</b> Coding the card myself shortened the loop between a design decision and the real thing. The bigger lesson was to be a user of what I design: pull the models, run them, connect a server to my own assistant, and find my own use cases, even tiny ones. A small real use teaches more about the product than a review of the spec.</li>
+          <li><b>Curation is ongoing work, not a launch feature.</b> The catalog only holds trust while review keeps up with supply.</li>
+          <li><b>Get inside the loop.</b> Coding the card myself shortened the loop between a decision and the real thing. The bigger lesson was to be a user of what I design: pull the models, connect a server to my own assistant, and find my own use cases, even tiny ones.</li>
         </ul>
       </section>
 
@@ -233,6 +223,7 @@
         <a href="https://www.linkedin.com/in/javieralonsogomez/" target="_blank" rel="noopener">linkedin</a>
         <a href="https://x.com/oyabun" target="_blank" rel="noopener">x</a>
         <a href="../#work">work</a>
+        <a href="../privacy.html">privacy</a>
       </nav>
       <small class="agent-note">For agents: <a href="../llms.txt">llms.txt</a> · <a href="../about.md">about.md</a> · <a href="../resume.md">resume.md</a> · <a href="../#agents">MCP</a></small>
       <a class="to-top" href="#">↑</a>
@@ -240,7 +231,7 @@
   </footer>
 
   <script src="../cryz.js?v=mix5" defer></script>
-  <script src="../gallery.js?v=6" defer></script>
+  <script src="../gallery.js?v=7" defer></script>
   <script src="../dither-hover.js?v=7" defer></script>
   <script src="../email.js" defer></script>
 </body>
