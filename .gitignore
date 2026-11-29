@@ -7,3 +7,6 @@ tools/
 # private working notes, never publish
 data/*
 !data/resume.json
+
+# wrangler local cache
+.wrangler

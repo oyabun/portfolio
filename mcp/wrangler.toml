@@ -1,0 +1,10 @@
+name = "javieralonso-mcp"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+# Where the Worker reads the portfolio's Markdown and JSON from.
+[vars]
+SITE = "https://javieralonso.com"
+
+# Uncomment once the domain's DNS is on Cloudflare (or after adding a CNAME elsewhere):
+# routes = [{ pattern = "mcp.javieralonso.com", custom_domain = true }]

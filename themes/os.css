@@ -1,4 +1,4 @@
-/* ————— skin: OS / Desktop —————
+/* ----- skin: OS / Desktop -----
    from examples/03-osdesktop: warm gray wallpaper, glass windows with
    traffic lights, Signal Blue accent, a fixed menu bar. Always light. */
 
@@ -28,7 +28,7 @@
 
 /* dot grain becomes the menu bar */
 :root[data-skin="os"] body::before {
-  content: "▤  javier — portfolio";
+  content: "▤  javier · portfolio";
   background: rgba(244, 244, 243, 0.72);
   background-image: none;
   -webkit-mask-image: none;
@@ -143,7 +143,7 @@
   :root[data-skin="os"] .mini { padding-top: 38px; }
 }
 
-/* ————— layout: the nav becomes a bottom dock of app tiles ————— */
+/* ----- layout: the nav becomes a bottom dock of app tiles ----- */
 /* header must escape the base z-index:1 stacking context, or main paints over the dock */
 :root[data-skin="os"] .top { z-index: 130; }
 

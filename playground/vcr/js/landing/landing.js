@@ -167,7 +167,7 @@
       rd.onload = () => {
         let tape;
         try { tape = window.parseTape(rd.result, file.name); } catch (err) { toast('Not a session log: ' + file.name); return; }
-        if (!window.VCRCartridge) { toast('Still loading — try again in a moment'); return; }
+        if (!window.VCRCartridge) { toast('Still loading, try again in a moment'); return; }
         try { sessionStorage.setItem(TAPE_KEY, JSON.stringify(tape)); sessionStorage.removeItem(EJECTED_KEY); } catch (err) {}
         window.VCRCartridge.loadCustom(tape);
         document.getElementById('top').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });

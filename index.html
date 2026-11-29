@@ -1,21 +1,21 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <script>(function(){try{var p=JSON.parse(localStorage.getItem('cryz-prefs'))||{};var e=document.documentElement;e.setAttribute('data-theme',p.theme||'system');e.setAttribute('data-accent',p.accent||'pink');if(p.mono)e.classList.add('cryz-mono');if(p.field)e.classList.add('cryz-field');if(p.tilt===false)e.classList.add('cryz-no-tilt');if(p.heroBg!==true)e.classList.add('cryz-no-hero-bg');if(p.heroIcons!==true)e.classList.add('cryz-no-hero-icons');}catch(_){}})();</script>
-  <script>(function(){try{if(localStorage.getItem('work-unlocked')!=='1')document.documentElement.classList.add('work-locked');}catch(_){document.documentElement.classList.add('work-locked');}})();</script>
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('cryz-prefs'))||{};var e=document.documentElement;e.setAttribute('data-theme',p.theme||'system');e.setAttribute('data-accent',p.accent||'pink');if(p.field)e.classList.add('cryz-field');if(p.tilt===false)e.classList.add('cryz-no-tilt');if(p.heroBg!==true)e.classList.add('cryz-no-hero-bg');if(p.heroIcons!==true)e.classList.add('cryz-no-hero-icons');}catch(_){}})();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="favicon.ico">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="color-scheme" content="light dark">
-  <title>Javier Alonso — Selected Work</title>
-  <meta name="description" content="Staff Product Designer & AI/Agentic UX Lead at Docker. Gordon, MCP Toolkit & Catalog, Model Runner, Agentic Platform, CLI Design System.">
+  <title>Javier Alonso · Selected Work</title>
+  <meta name="description" content="Staff Product Designer & AI/Agentic UX Lead at Docker. Gordon and the Docker Desktop CLI Design System.">
+  <link rel="alternate" type="text/markdown" href="llms.txt" title="Markdown for agents">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400&family=Jost:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="themes/skin.js"></script>
+  <link rel="stylesheet" href="style.css?v=mix75">
+  <script src="themes/skin.js?v=mix19"></script>
 </head>
 <body>
 
@@ -23,27 +23,35 @@
 
   <header class="top">
     <div class="wrap top-inner">
-      <a class="wordmark" href="./" aria-label="Javier Alonso — home">
+      <a class="wordmark" href="./" aria-label="Javier Alonso, home">
         Javier Alonso
       </a>
       <nav aria-label="Primary">
         <ul>
-          <li><a href="#work">Work</a></li>
+          <li><a href="./" aria-current="page">Home</a></li>
+          <li class="has-sub"><a href="./#work">Work</a>
+            <ul class="subnav" aria-label="Selected work">
+              <li><a href="portfolio/gordon.html">Gordon <small>AI agent</small></a></li>
+              <li><a href="portfolio/cli-ds.html">Docker CLI <small>design system</small></a></li>
+            </ul>
+          </li>
           <li class="has-sub"><a href="playground/">Playground</a>
             <ul class="subnav" aria-label="Playground projects">
               <li><a href="playground/vcr/">VCR <small>AI agent replay</small></a></li>
               <li><a href="playground/figx/docs/">Figx <small>.fig viewer</small></a></li>
               <li><a href="playground/tui-studio/">TUI.Studio <small>TUI editor</small></a></li>
               <li><a href="playground/tinyd/">tinyd <small>container TUI</small></a></li>
+              <li><a href="playground/#dibujandocharlas">Dibujandocharlas <small>sketchnotes</small></a></li>
               <li><a href="playground/#conveyor">Conveyor <small>Figma plugin</small></a></li>
               <li><a href="playground/#crane">Crane <small>Figma plugin</small></a></li>
+              <li><a href="playground/#loom">Loom <small>Figma plugin</small></a></li>
               <li class="sub-all"><a href="playground/">All playground <small>→</small></a></li>
             </ul>
           </li>
-          <li><a href="about.html">About</a></li>
           <li><a href="resume.html">Resume</a></li>
+          <li><a href="about.html">About</a></li>
           <li><a href="#" data-mail>Contact</a></li>
-          <li><a class="cryz" href="cryz.html" aria-label="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="c2" cx="13.5" cy="6.5" r=".5"/><circle class="c2" cx="17.5" cy="10.5" r=".5"/><circle class="c2" cx="8.5" cy="7.5" r=".5"/><circle class="c2" cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.436-.652-.436-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>theme</a></li>
+          <li><a class="cryz" href="#" aria-label="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="c2" cx="13.5" cy="6.5" r=".5"/><circle class="c2" cx="17.5" cy="10.5" r=".5"/><circle class="c2" cx="8.5" cy="7.5" r=".5"/><circle class="c2" cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.436-.652-.436-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>theme</a></li>
         </ul>
       </nav>
     </div>
@@ -56,15 +64,16 @@
 
         <div class="hero-card">
           <h1 class="hero-title">
-            Hi! <span class="hero-wave" aria-hidden="true">👋🏻</span> I&rsquo;m <img class="hero-face" src="assets/memoji.png" alt="" width="42" height="42"><strong class="hero-name">Javier Alonso</strong>, <span class="role-unit"><span class="role-article" id="role-article">a</span>
-            <span class="chip chip-role" id="role-chip" role="button" tabindex="0" aria-expanded="false" aria-haspopup="listbox" title="See all roles"><img class="role-icon" id="role-icon" src="assets/icons/ai-product-designer.png" alt="" width="28" height="28"><span class="role-view" id="role-view"><span class="role-word active" data-article="an">AI Product Designer</span><span class="role-word" data-article="a">Product Builder</span><span class="role-word" data-article="a">Founder</span><span class="role-word" data-article="a">Speaker</span><span class="role-word" data-article="a">Mentor</span><span class="role-word" data-article="a">Sketchnoter</span><span class="role-word" data-article="a">Design Engineer</span><span class="role-word" data-article="an">Interaction Designer</span><span class="role-word" data-article="a">Design Technologist</span><span class="role-sizer" aria-hidden="true">Interaction Designer</span></span><svg class="role-caret" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg><ul class="role-list" id="role-list" role="listbox" aria-label="Roles"><li role="option" aria-selected="true" class="active">AI Product Designer</li><li role="option">Product Builder</li><li role="option">Founder</li><li role="option">Speaker</li><li role="option">Mentor</li><li role="option">Sketchnoter</li><li role="option">Design Engineer</li><li role="option">Interaction Designer</li><li role="option">Design Technologist</li></ul></span></span><br class="role-br">
+            Hi! <span class="hero-wave" aria-hidden="true">👋🏻</span> I&rsquo;m <img class="hero-face" src="assets/memoji.webp" alt="" width="42" height="42"><strong class="hero-name">Javier Alonso</strong>, <span class="role-unit"><span class="role-article" id="role-article">a</span>
+            <span class="chip chip-role" id="role-chip" role="button" tabindex="0" aria-expanded="false" aria-haspopup="listbox" title="See all roles"><img class="role-icon" id="role-icon" src="assets/icons/ai-product-designer.webp" alt="" width="28" height="28"><span class="role-view" id="role-view"><span class="role-word active" data-article="an">AI Product Designer</span><span class="role-word" data-article="a">Product Builder</span><span class="role-word" data-article="a">Speaker</span><span class="role-word" data-article="a">Sketchnoter</span><span class="role-sizer" aria-hidden="true">AI Product Designer</span></span><svg class="role-caret" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg><ul class="role-list" id="role-list" role="listbox" aria-label="Roles"><li role="option" aria-selected="true" class="active">AI Product Designer</li><li role="option">Product Builder</li><li role="option">Speaker</li><li role="option">Sketchnoter</li></ul></span></span><br class="role-br">
             based in <a class="hero-loc" href="https://www.google.com/maps/place/C%C3%A1ceres/@39.484396,-6.3674453,8308a,35y,180h,3.24t/data=!3m1!1e3!4m6!3m5!1s0xd15dfe1495a2363:0x690bbafe8741c23!8m2!3d39.4755328!4d-6.3734664!16zL20vMDEyNTNk!5m1!1e1?entry=ttu&amp;g_ep=EgoyMDI2MTAwNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">C&aacute;ceres, Spain<i class="loc-ext" data-lucide="external-link" aria-hidden="true"></i></a>,<br>
             currently shipping AI &amp; developer products 0→1 <span class="docker-unit">at
-            <button class="docker-chip shader-btn" id="docker-btn" type="button" aria-label="Docker"><canvas></canvas><svg xmlns="http://www.w3.org/2000/svg" width="38" height="30" viewBox="0 0 38 30" version="1.1" aria-hidden="true"><path d="M37.413,12.315c-0.933,-0.627 -3.382,-0.896 -5.163,-0.415c-0.097,-1.774 -1.012,-3.27 -2.685,-4.573l-0.619,-0.416l-0.414,0.624c-0.811,1.232 -1.153,2.873 -1.032,4.366c0.095,0.92 0.415,1.953 1.032,2.703c-2.318,1.345 -4.455,1.039 -13.919,1.039l-14.61,0c-0.042,2.137 0.302,6.248 2.915,9.593c0.289,0.37 0.604,0.727 0.948,1.072c2.126,2.128 5.336,3.689 10.138,3.693c7.325,0.007 13.601,-3.953 17.419,-13.527c1.257,0.02 4.572,0.225 6.195,-2.911c0.039,-0.052 0.413,-0.831 0.413,-0.831l-0.618,-0.415l0,-0.002Zm-27.875,-1.953l-4.108,0l-0,4.108l4.108,0l0,-4.108Zm5.308,0l-4.108,0l-0,4.108l4.108,0l0,-4.108Zm5.308,0l-4.108,0l-0,4.108l4.108,0l0,-4.108Zm5.308,0l-4.108,0l-0,4.108l4.108,0l0,-4.108Zm-21.232,0l-4.108,0l-0,4.108l4.108,0l0,-4.108Zm5.308,-5.19l-4.108,-0l-0,4.108l4.108,0l0,-4.108Zm5.308,-0l-4.108,-0l-0,4.108l4.108,0l0,-4.108Zm5.308,-0l-4.108,-0l-0,4.108l4.108,0l0,-4.108Zm0,-5.19l-4.108,0l-0,4.109l4.108,-0l0,-4.109Z" style="fill:#fff;fill-rule:nonzero;"></path></svg><span>Docker</span></button></span>
+            <a class="docker-chip shader-btn" id="docker-btn" href="https://www.docker.com" target="_blank" rel="noopener" aria-label="Docker (opens docker.com)"><canvas></canvas><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4584.78 757.78" aria-hidden="true"><g fill="#fff"><path d="m1077.76 0c-75.81 0-137.27 61.46-137.27 137.27-.01-75.81-61.47-137.27-137.28-137.27h-173.98v110.51c0 84.77 68.72 153.49 153.49 153.49h86.97v82.26h-84.37c-131.59 0-238.28-106.66-238.28-238.25v-108.01h-323.58c-123.42 0-223.46 100.03-223.46 223.43v307.8c0 123.4 100.04 223.43 223.46 223.43h561.87c123.42 0 223.46-100.03 223.46-223.43v-267.23h89.46c84.77 0 153.49-68.72 153.49-153.49v-110.51z"/><path d="m2891.78 191.16c44.39 0 84.08 8.1 119.05 24.31 34.96 16.21 63.04 39.06 84.18 68.55s33.53 63.41 37.17 101.73l.07.9h-121.35l-.15-.66c-5.03-24.76-17.99-45.16-38.89-61.19-20.88-16.01-47.92-24.06-81.17-24.06-27.08 0-51.29 6.42-72.62 19.24l-4.24 2.65c-21.63 13.85-38.23 33.92-49.79 60.22s-17.36 57.03-17.36 92.18 5.79 65.86 17.35 92.17l2.35 4.86c12.03 23.93 27.84 42.38 47.44 55.36l4.09 2.52c20.67 12.18 44.2 18.27 70.61 18.27 21.68 0 41.17-3.65 58.48-10.95 18.02-8.02 32.42-19.32 43.22-33.87 11.54-15.32 19.1-32.47 22.71-51.43l.12-.66h121.42l-.13.93c-5.09 36.83-18.21 71.1-39.32 102.77-21.14 30.97-49.93 56.02-86.33 75.17-35.7 18.42-76.86 27.62-123.44 27.62-52.39 0-98.65-12.15-138.72-36.46-39.34-24.32-69.57-57.47-90.69-99.46-21.11-42.71-31.66-91.31-31.66-145.75s10.91-104.14 32.76-146.85c22.57-43.45 54.26-77.34 95.05-101.65s87.41-36.46 139.81-36.46z"/><g fill-rule="evenodd"><path d="m2298.29 187.75c53.11 0 100.45 11.78 141.97 35.35s73.94 57.09 97.24 100.54c23.3 42.72 34.94 92.05 34.94 147.97s-11.64 104.51-34.94 147.96c-23.31 42.72-55.73 75.88-97.23 99.45-41.52 23.57-88.86 35.35-141.97 35.35s-101.54-11.77-143.07-35.35c-41.51-23.57-73.93-56.72-97.23-99.44-22.57-42.72-33.85-92.06-33.86-147.97 0-55.91 11.28-105.25 33.86-147.97 23.3-43.45 55.72-76.97 97.23-100.54 41.52-23.57 89.21-35.35 143.07-35.35zm0 109.58c-29.63 0-55.97 7.3-79.05 21.9h-.02c-23.08 13.87-41.13 34.29-54.13 61.33-12.28 26.3-18.44 56.65-18.44 91.06s6.15 64.74 18.43 91.04c13 26.3 31.04 46.74 54.13 61.34l4.37 2.51c22.02 12.19 46.92 18.29 74.7 18.29 29.62 0 55.6-6.94 77.97-20.8 23.09-14.59 40.76-35.03 53.05-61.32v-.02c13.01-26.3 19.52-56.64 19.52-91.04s-6.51-64.75-19.51-91.05v-.02c-12.29-27.03-29.98-47.45-53.05-61.31l-.02-.02c-22.37-14.59-48.34-21.89-77.95-21.89z"/><path d="m3939.56 187.75c78.59 0 140.89 24.29 186.81 72.94 45.91 48.64 68.83 114.21 68.83 196.6 0 8.1-.37 16.57-1.1 25.4 0 8.84-.73 18.4-2.18 28.68l-.1.71h-392.57c1.53 26.51 7.16 49.6 16.9 69.29 11.55 23.34 28.48 41.2 50.83 53.6l4.23 2.12c21.43 10.26 46.38 15.41 74.88 15.41s53.46-5.85 73.63-17.51c20.17-12.39 34.94-29.5 44.3-51.37l.22-.51h122.55l-.35 1.09c-11.65 35.33-28.38 65.9-50.25 91.68-21.14 25.07-47.74 44.59-79.8 58.59h-.02c-32.06 13.27-68.83 19.89-110.29 19.89-53.12 0-99.73-11.78-139.81-35.36-39.34-23.58-69.94-56.74-91.79-99.46-21.84-43.45-32.75-93.88-32.75-151.25s10.54-105.96 31.65-147.95c21.85-42.72 52.09-75.51 90.7-98.36 39.35-22.84 84.5-34.25 135.45-34.25zm0 97.46c-28.92 0-54.18 6.21-75.82 18.61-20.91 11.67-37.13 28.45-48.67 50.34-9.31 18.81-14.6 40.06-15.91 63.77h275.7v-3.58c0-38.73-11.91-69.71-35.68-93.02-23.77-24.04-56.93-36.11-99.6-36.11z"/><path d="m1959.72 738.94h-105.1v-49.28h-14.7c-2.85 3.22-5.83 6.36-8.96 9.4-18.24 17.71-40.85 31.36-67.81 40.94-26.23 9.57-54.99 14.36-86.29 14.36-48.66 0-91.89-11.06-129.65-33.19l-3.64-2.17c-37.89-23.58-67.4-56.74-88.51-99.46-21.12-42.72-31.67-92.04-31.67-147.94s10.55-105.23 31.67-147.95c21.11-43.44 50.62-76.97 88.51-100.55 38.62-23.58 83.06-35.36 133.29-35.36 29.84 0 57.16 4.41 81.94 13.26 25.51 8.85 47.03 22.12 64.54 39.83.92.9 1.83 1.81 2.73 2.72h14.39v-243.55h119.25v738.94zm-264.36-441.64c-29.62 0-55.6 7.31-77.95 21.9h-.02c-22.36 13.86-40.04 34.29-53.05 61.34-12.27 26.3-18.43 56.65-18.43 91.06s6.15 64.74 18.43 91.04c13 26.3 30.69 46.74 53.05 61.34 22.36 13.86 48.34 20.8 77.97 20.8 27.1 0 51.31-6.1 72.66-18.28l4.23-2.52c22.36-14.59 39.67-35.03 51.96-61.32 12.28-26.3 18.43-56.65 18.43-91.06s-6.15-64.76-18.43-91.06c-12.28-27.04-29.61-47.47-51.96-61.32h-.02c-22.36-14.6-47.98-21.91-76.87-21.91z"/></g><path d="m3311.75 0v393.68h69.56l166.36-190.25.25-.28h147l-1.17 1.36-208.52 242.11 209.5 292.32h-143.59l-.26-.35-169.63-234.24h-69.51v234.58h-118.17v-738.93h118.17z"/><path d="m4368.07 242.9h14.58c7.22-9.7 15.82-17.93 26.2-24.23h.02c9.55-5.58 22.34-9.43 35.98-11.89s28.19-3.54 41.3-3.54l98.64-.09v106.27h-111.9c-20.95 0-38.22 4.02-51.86 12-13.63 7.98-23.68 19.59-30.15 34.86-6.47 15.29-9.73 34.26-9.73 56.95v325.71h-118.17v-535.79h105.09z"/></g></svg></a></span>
           </h1>
 
           <div class="hero-rule" aria-hidden="true"></div>
-          <p class="hero-whisper"><strong>Staff Product Designer &amp; AI/Agentic UX Lead.</strong> I specialize in extremely complex environments for developers, like <span class="term" tabindex="0" data-tip="High-performance computing: scientific, simulation and large-scale compute workloads.">HPC</span>, <span class="term" tabindex="0" data-tip="Command-line interfaces: the terminal tools developers live in all day.">CLI</span>, <span class="term" tabindex="0" data-tip="Agentic frameworks, AI apps, MCPs, inference engines and tools for AI developers.">AI environments</span> and <span class="term" tabindex="0" data-tip="Server monitoring, vulnerabilities, incident response and the tooling that keeps systems safe.">Security</span>. I studied computer science and started as a developer before moving into design. I founded and sold my first company, grew from frontend engineering into product leadership as CEO and CPO, and spent years designing remotely for Silicon Valley companies.</p>
+          <p class="hero-whisper" id="lens-statement"><strong>I design the agents developers run on their own machines, and the part that asks permission first.</strong> Twenty years in extremely complex environments for developers: <span class="term" tabindex="0" data-tip="High-performance computing: scientific, simulation and large-scale compute workloads.">HPC</span>, <span class="term" tabindex="0" data-tip="Command-line interfaces: the terminal tools developers live in all day, and where some AI agents live too.">CLI</span>, <span class="term" tabindex="0" data-tip="Agentic frameworks, AI apps, MCPs, inference engines and tools for AI developers.">AI environments</span> and <span class="term" tabindex="0" data-tip="Server monitoring, vulnerabilities, incident response and the tooling that keeps systems safe.">Security</span>. At <a href="https://www.docker.com" target="_blank" rel="noopener">Docker</a> I designed <a href="portfolio/gordon.html">Gordon</a>, its AI assistant, and wrote the <a href="portfolio/cli-ds.html">CLI design system</a>. I set the direction, then build the prototypes myself.</p>
+          <p class="hero-actions"><button type="button" class="pill pill-dark" data-copy-mail><span aria-hidden="true">⧉</span> Copy email</button><a class="pill pill-line" id="lens-cta" href="resume.html">Résumé <span class="arrow" aria-hidden="true">→</span></a></p>
 
         </div>
 
@@ -85,16 +94,25 @@
             <span class="mini-cta">Resume <span class="arrow" aria-hidden="true">→</span></span>
           </a>
 
-          <div class="mini mini-where">
-            <span class="mini-photo-frame"><img class="mini-photo" src="assets/caceres-es.jpg" alt="The old town of Cáceres, Spain, at golden hour" loading="lazy"><img class="mini-photo mini-photo-alt" src="assets/vitoria-es.jpg" alt="Vitoria-Gasteiz, Basque Country" loading="lazy" tabindex="-1"></span>
-            <p class="mini-label"><i data-lucide="map-pin" aria-hidden="true"></i>Based in</p>
-            <div class="mini-where-txt">
-              <p class="mini-big">Cáceres, Spain</p>
-              <p class="mini-from">from <a class="mini-map" href="https://www.google.com/maps/search/?api=1&amp;query=Vitoria-Gasteiz%2C%20Basque%20Country" target="_blank" rel="noopener noreferrer">Vitoria</a>, Basque Country</p>
+          <div class="mini t-contact contact-card" id="contact">
+            <p class="mini-label"><i data-lucide="message-circle" aria-hidden="true"></i>Let&rsquo;s talk</p>
+            <div class="lines">
+              <a href="#" data-mail><span class="k">Email</span><i aria-hidden="true"></i><span data-mail-text></span></a>
+              <a class="place" href="https://www.linkedin.com/in/javieralonsogomez/" target="_blank" rel="noopener" aria-label="LinkedIn: /in/javieralonsogomez"><span class="k">LinkedIn</span><i aria-hidden="true"></i>/in/javieralonsogomez<span class="place-card place-profile pc-li" aria-hidden="true"><span class="pc-banner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span><span class="pc-head"><img src="assets/avatar-linkedin.jpg" alt="" loading="lazy" width="44" height="44"><span class="pc-id"><b>Javier Alonso</b><small>/in/javieralonsogomez</small></span></span><span class="pc-bio">Staff Product Designer at Docker, leading UX for AI and agentic products. Based in Cáceres, Spain.</span><span class="place-cta">Open on LinkedIn <span class="arrow">→</span></span></span></a>
+              <a class="place place-b" href="https://x.com/oyabun" target="_blank" rel="noopener" aria-label="X: @oyabun"><span class="k">X</span><i aria-hidden="true"></i>@oyabun<span class="place-card place-profile pc-x" aria-hidden="true"><span class="pc-banner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span><span class="pc-head"><img src="assets/avatar-x.jpg" alt="" loading="lazy" width="44" height="44"><span class="pc-id"><b>Javier Alonso</b><small>@oyabun · 親分</small></span></span><span class="pc-bio">oyabun: a public voice in the Spanish developer community since 2007. Design, agents and sketchnotes.</span><span class="place-cta">Open on X <span class="arrow">→</span></span></span></a>
+              <a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=C%C3%A1ceres%2C%20Spain" target="_blank" rel="noopener noreferrer" aria-label="Based in Cáceres, Spain: view in Google Maps"><span class="k">Based</span><i aria-hidden="true"></i>Cáceres, Spain<span class="place-card" aria-hidden="true"><img src="assets/caceres-es.webp" alt="" loading="lazy" width="960" height="721"><span class="place-cta">View in Google Maps <span class="arrow">→</span></span></span></a>
+              <a class="place place-b" href="https://www.google.com/maps/search/?api=1&amp;query=Vitoria-Gasteiz%2C%20Basque%20Country" target="_blank" rel="noopener noreferrer" aria-label="From Vitoria-Gasteiz (Basque Country, Spain): view in Google Maps"><span class="k">From</span><i aria-hidden="true"></i>Vitoria-Gasteiz (Basque Country, Spain)<span class="place-card" aria-hidden="true"><img src="assets/vitoria-es.webp" alt="" loading="lazy" width="960" height="952"><span class="place-cta">View in Google Maps <span class="arrow">→</span></span></span></a>
             </div>
           </div>
         </div>
 
+      </div>
+    </section>
+
+    <section class="work work-tight lens" id="lens" aria-label="Featured" hidden>
+      <div class="wrap">
+        <p class="eyebrow" id="lens-title"></p>
+        <div id="lens-body"></div>
       </div>
     </section>
 
@@ -105,7 +123,7 @@
 
           <a class="tile t-gordon" href="portfolio/gordon.html">
             <div class="tile-top">
-              <span class="tile-index">01 / 06 · Design lead · 0→1 → GA → monetization</span>
+              <span class="tile-index">01 / 02 · Gordon · Docker&rsquo;s AI assistant</span>
               <span class="tile-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="4" y="7" width="16" height="12" rx="3"></rect>
@@ -113,72 +131,18 @@
                 </svg>
               </span>
             </div>
-            <h3>Gordon<br>Docker&rsquo;s AI agent</h3>
-            <p class="blurb">Interaction model, onboarding, and safety UX that made it acceptable to let an agent act on your machine.</p>
-            <p class="big-stat">69 → 119,739<small>monthly active users · Nov 2024 → Jun 2026</small></p>
+            <span class="tile-art" style="--tint:#E6E2F6"><span class="shot" style="--z:1.2;--tx:-0.9%;--ty:-1.3%"><img src="assets/ux/gordon/desktop-window.webp" alt="Gordon as a tab in Docker Desktop, with the robot mascot above the prompt" loading="lazy" width="3192" height="2056"></span></span>
+            <h3>Troubleshooting <em>where</em> Docker problems happen</h3>
+            <p class="blurb">When a container fails, Gordon shows up where the problem is, with the context already loaded, and the developer decides before it acts. Lead product designer, from the first idea to launch.</p>
             <div class="tile-foot">
-              <span class="tile-dates">2023–2026</span>
+              <span class="tile-dates">2025–2026</span>
               <span class="study">Study <span class="arrow">→</span></span>
             </div>
           </a>
 
-          <a class="tile t-wide" href="portfolio/mcp.html" aria-label="MCP Toolkit and Catalog. About 13.1 million pulls.">
+          <a class="tile t-gordon" href="portfolio/cli-ds.html" aria-label="Docker Desktop CLI Design System: one interface language for the terminal.">
             <div class="tile-top">
-              <span class="tile-index">02 / 06 · Design lead · net-new</span>
-              <span class="tile-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M9 3v5M15 3v5M6 8h12v5a6 6 0 0 1-12 0V8ZM12 19v2"></path>
-                </svg>
-              </span>
-            </div>
-            <div class="tile-body">
-              <h3>MCP Toolkit &amp; Catalog</h3>
-              <p class="blurb">Two releases, ~2.5× end-to-end conversion — the most attributable funnel win in the portfolio.</p>
-            </div>
-            <div class="tile-foot">
-              <span class="tile-metric">~13.1M pulls · DD 4.45→4.46</span>
-              <span class="tile-dates">2024–2025</span>
-            </div>
-          </a>
-
-          <a class="tile" href="portfolio/model-runner.html" aria-label="Docker Model Runner. About 2.1 million pulls.">
-            <div class="tile-top">
-              <span class="tile-index">03 / 06 · 0→1</span>
-              <span class="tile-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="7" y="7" width="10" height="10" rx="2"></rect>
-                  <path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"></path>
-                </svg>
-              </span>
-            </div>
-            <h3>Docker Model Runner</h3>
-            <p class="blurb">Local LLMs across Desktop, CLI and Hub; he coded the Hub model cards himself.</p>
-            <div class="tile-foot">
-              <span class="tile-metric">~2.1M pulls</span>
-              <span class="tile-dates">2025</span>
-            </div>
-          </a>
-
-          <a class="tile" href="portfolio/cagent.html" aria-label="Agentic Platform and cagent, about 20.7 million command events.">
-            <div class="tile-top">
-              <span class="tile-index">04 / 06 · 0→1</span>
-              <span class="tile-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5M3 18l9 5 9-5" transform="translate(0,-2.5)"></path>
-                </svg>
-              </span>
-            </div>
-            <h3>Agentic Platform &amp; cagent</h3>
-            <p class="blurb">Defined the product&rsquo;s primitives and IA — sessions · sandboxes · kits.</p>
-            <div class="tile-foot">
-              <span class="tile-metric">~20.7M events</span>
-              <span class="tile-dates">2025–2026</span>
-            </div>
-          </a>
-
-          <a class="tile t-wide" href="portfolio/cli-ds.html" aria-label="CLI Design System, adopted org-wide.">
-            <div class="tile-top">
-              <span class="tile-index">05 / 06 · Creator</span>
+              <span class="tile-index">02 / 02 · Docker Desktop CLI Design System</span>
               <span class="tile-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="3" y="4" width="18" height="16" rx="3"></rect>
@@ -186,33 +150,12 @@
                 </svg>
               </span>
             </div>
-            <div class="tile-body">
-              <h3>CLI Design System</h3>
-              <p class="blurb">Docker&rsquo;s first CLI design language — now how every team ships terminal UX.</p>
-            </div>
+            <span class="tile-art" style="--tint:#E9E8E3"><span class="shot" style="--z:1.03;--tx:-1.2%;--ty:-0.9%;background:#1c1d22"><img src="assets/ux/cli-ds/docker-ai-start.webp" alt="The start screen of docker ai in the terminal, with suggested prompts, tools and session state" loading="lazy" width="1700" height="1264"></span></span>
+            <h3>One interface language <em>for the terminal</em></h3>
+            <p class="blurb">The principles, patterns and blocks of Docker&rsquo;s command line, first for people and then for agents. Shipped in docker agent, docker ai and the sbx TUI.</p>
             <div class="tile-foot">
-              <span class="tile-metric">org-wide adoption</span>
-              <span class="tile-dates">2023–2024</span>
-            </div>
-          </a>
-
-          <a class="tile t-wide" href="portfolio/agents.html" aria-label="Agents by Docker, a desktop agent builder for non-developers.">
-            <div class="tile-top">
-              <span class="tile-index">06 / 06 · CLI → GUI</span>
-              <span class="tile-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="4" width="18" height="14" rx="2.5"></rect>
-                  <path d="M3 9h18M8 21h8"></path>
-                </svg>
-              </span>
-            </div>
-            <div class="tile-body">
-              <h3>Agents by Docker</h3>
-              <p class="blurb">cagent without the terminal: one mental model, outcome-first flows, and trust patterns for people who never open a CLI.</p>
-            </div>
-            <div class="tile-foot">
-              <span class="tile-metric">~24h stack swap</span>
-              <span class="tile-dates">2025</span>
+              <span class="tile-dates">2023–2026</span>
+              <span class="study">Study <span class="arrow">→</span></span>
             </div>
           </a>
 
@@ -222,47 +165,47 @@
 
     <section class="work personal" id="personal" aria-label="Personal projects">
       <div class="wrap">
-        <p class="eyebrow">Personal Projects — solo builds &amp; side quests</p>
+        <p class="eyebrow">Personal Projects: solo builds &amp; side quests</p>
         <div class="bento">
 
-          <a class="tile t-wide" href="playground/vcr/" aria-label="VCR — preview the landing page.">
+          <a class="tile t-x4 xp-banner" href="playground/" aria-label="All playground: the full project catalog.">
+            <div class="tile-top">
+              <span class="tile-index">VCR · Figx · TUI.Studio · tinyd · Dibujandocharlas · Conveyor · Crane · Loom</span>
+            </div>
+            <div class="xp-main">
+              <div>
+                <h3>All playground</h3>
+                <p class="blurb">The full shelf: shipped apps, session tools, Figma plugins and terminal toys.</p>
+              </div>
+              <span class="study">Browse all <span class="arrow">→</span></span>
+            </div>
+          </a>
+
+          <a class="tile t-wide" href="playground/vcr/" aria-label="VCR: preview the landing page.">
             <div class="tile-top">
               <span class="tile-index">01 · AI agent replay · privacy-first</span>
               <span class="tile-icon" aria-hidden="true"><span class="tile-glyph">●■</span></span>
             </div>
             <span class="tile-preview"><img src="assets/previews/vcr-landing.webp" alt="VCR player preview" loading="lazy"></span>
             <h3>VCR</h3>
-            <p class="blurb">A VCR for your Claude Code and Codex sessions — drop in the session log and replay the whole run like a tape: every prompt, tool call, token and dollar on a scrubbable timeline, 1× to 60×. Parsed entirely in your browser; nothing uploaded, no server, no build step.</p>
+            <p class="blurb">A VCR for your Claude Code and Codex sessions: drop in the session log and replay the whole run like a tape: every prompt, tool call, token and dollar on a scrubbable timeline, 1× to 60×. Parsed entirely in your browser; nothing uploaded, no server, no build step.</p>
             <div class="tile-foot">
               <span class="study">Preview <span class="arrow">→</span></span>
               <span class="tile-dates">vcr · 2026</span>
             </div>
           </a>
 
-          <a class="tile t-wide" href="playground/figx/docs/" aria-label="Figx, an offline .fig file viewer — preview the landing page.">
+          <a class="tile t-wide" href="playground/figx/docs/" aria-label="Figx, an offline .fig file viewer: preview the landing page.">
             <div class="tile-top">
-              <span class="tile-index">02 · TypeScript · reverse engineering · SVG</span>
+              <span class="tile-index">02 · TypeScript · offline · SVG</span>
               <span class="tile-icon" aria-hidden="true"><span class="tile-glyph">.fig</span></span>
             </div>
             <span class="tile-preview"><img src="assets/previews/figx-landing.webp" alt="Figx viewer preview" loading="lazy"></span>
             <h3>Figx <span class="cv-tag">archived</span></h3>
-            <p class="blurb">A personal, offline .fig file viewer — decodes Figma's proprietary binary format (Kiwi schema, Zstandard) and renders the scene graph to SVG. Pan/zoom, a Pages/Layers sidebar and a design-token inspector. No account, no cloud, no plugin.</p>
+            <p class="blurb">A personal, offline .fig file viewer that reads Figma files and renders the scene graph to SVG. Pan/zoom, a Pages/Layers sidebar and a design-token inspector. No account, no cloud, no plugin.</p>
             <div class="tile-foot">
               <span class="study">Preview <span class="arrow">→</span></span>
               <span class="tile-dates">figx · 2026</span>
-            </div>
-          </a>
-
-          <a class="tile t-x4 xp-banner" href="playground/" aria-label="All playground — the full project catalog.">
-            <div class="tile-top">
-              <span class="tile-index">VCR · Figx · TUI.Studio · tinyd · Conveyor · Crane</span>
-            </div>
-            <div class="xp-main">
-              <div>
-                <h3>All playground</h3>
-                <p class="blurb">The full shelf — shipped apps, session tools, Figma plugins and terminal toys.</p>
-              </div>
-              <span class="study">Browse all <span class="arrow">→</span></span>
             </div>
           </a>
 
@@ -270,16 +213,23 @@
       </div>
     </section>
 
-    <section class="about" id="contact" aria-label="Contact">
+    <section class="agents" id="agents" aria-label="For agents">
       <div class="wrap">
-        <div class="mini t-contact contact-card">
-          <p class="mini-label"><i data-lucide="message-circle" aria-hidden="true"></i>Let&rsquo;s talk</p>
-          <div class="lines">
-            <a href="#" data-mail><span class="k">Email</span><i aria-hidden="true"></i><span data-mail-text></span></a>
-            <a href="https://www.linkedin.com/in/javieralonsogomez/" target="_blank" rel="noopener"><span class="k">LinkedIn</span><i aria-hidden="true"></i>/in/javieralonsogomez</a>
-            <a href="https://x.com/oyabun" target="_blank" rel="noopener"><span class="k">Twitter</span><i aria-hidden="true"></i>@oyabun</a>
-            <span><span class="k">Based</span><i aria-hidden="true"></i>Cáceres, Spain</span>
+        <p class="eyebrow">For agents</p>
+        <div class="mini agents-card">
+          <div class="agents-txt">
+            <h3>This site speaks MCP</h3>
+            <p>Add the remote MCP server to Claude, Cursor or any MCP client and ask about my work. Everything else is plain Markdown.</p>
+            <p class="agents-url"><button type="button" class="mcp-copy" data-copy="https://mcp.javieralonso.com/mcp" aria-label="Copy the MCP server URL"><code>https://mcp.javieralonso.com/mcp</code><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="ic-copy" x="9" y="9" width="12" height="12" rx="2"/><path class="ic-copy" d="M5 15V5a2 2 0 0 1 2-2h10"/><path class="ic-done" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="mcp-copied" aria-live="polite"></span></button></p>
+            <p class="agents-hint"><span class="agents-or">or tell your agent</span><button type="button" class="mcp-copy mcp-prompt" data-copy="Read javieralonso.com/prompt.md and install the MCP." aria-label="Copy the prompt for your agent"><span class="mcp-caret" aria-hidden="true">&rsaquo;</span><span class="mcp-say">Read <code>javieralonso.com/prompt.md</code> and install the MCP.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="ic-copy" x="9" y="9" width="12" height="12" rx="2"/><path class="ic-copy" d="M5 15V5a2 2 0 0 1 2-2h10"/><path class="ic-done" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="mcp-copied" aria-live="polite"></span></button></p>
+            <p class="agents-links"><a href="prompt.md">prompt.md</a><a href="llms.txt">llms.txt</a><a href="llms-full.txt">llms-full.txt</a><a href="about.md">about.md</a><a href="resume.md">resume.md</a><a href="data/resume.json">resume.json</a></p>
           </div>
+          <ul class="agents-tools" aria-label="MCP tools">
+            <li><code>about_javier</code><span>short bio and links</span></li>
+            <li><code>list_work</code><span>the two case studies</span></li>
+            <li><code>read_resume</code><span>roles, dates, skills</span></li>
+            <li><code>contact</code><span>how to reach me</span></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -291,13 +241,27 @@
       <nav aria-label="Footer">
         <a href="#" data-mail>email</a>
         <a href="https://www.linkedin.com/in/javieralonsogomez/" target="_blank" rel="noopener">linkedin</a>
-        <a href="https://x.com/oyabun" target="_blank" rel="noopener">twitter</a>
+        <a href="https://x.com/oyabun" target="_blank" rel="noopener">x</a>
         <a href="#work">work</a>
       </nav>
+      <small class="agent-note">For agents: <a href="llms.txt">llms.txt</a> · <a href="about.md">about.md</a> · <a href="resume.md">resume.md</a> · <a href="#agents">MCP</a></small>
       <a class="to-top" href="#" aria-label="Back to top">↑</a>
     </div>
   </footer>
 
+  <script>
+    (function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.mcp-copy'), function (b) {
+        var note = b.querySelector('.mcp-copied'), t;
+        b.addEventListener('click', function () {
+          var text = b.getAttribute('data-copy');
+          function done() { b.classList.add('done'); note.textContent = 'Copied'; clearTimeout(t); t = setTimeout(function () { b.classList.remove('done'); note.textContent = ''; }, 1600); }
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () {});
+          else { var r = document.createRange(); r.selectNodeContents(b.querySelector('.mcp-say, code')); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); try { document.execCommand('copy'); done(); } catch (e) {} }
+        });
+      });
+    })();
+  </script>
   <script>
     (function () {
       var chip = document.getElementById('role-chip');
@@ -307,7 +271,7 @@
       var items = document.querySelectorAll('#role-list li');
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var idx = 0, open = false, timer = null;
-      var ICONS = ['ai-product-designer.png', 'builder.png', 'founder.png', 'speaker.png', 'Mentor.png', 'sketchnoter.png', 'design-engineer.png', 'interaction-design.png', 'design-technologist.png', 'futurist.png', 'growth.png'];
+      var ICONS = ['ai-product-designer.webp', 'builder.webp', 'speaker.webp', 'sketchnoter.webp', 'futurist.webp', 'growth.webp'];
       var iconEl = document.getElementById('role-icon');
       ICONS.forEach(function (f) { var im = new Image(); im.src = 'assets/icons/' + f; });
       for (var q = 0; q < items.length && q < ICONS.length; q++) {
@@ -332,7 +296,11 @@
         sizeTo();
       }
 
-      function start() { if (!reduce && !timer) timer = setInterval(function () { show((idx + 1) % words.length); }, 3000); }
+      /* the rotation is off unless "Role animation" is switched on in the theme panel */
+      function allowed() { return document.documentElement.classList.contains('cryz-roles'); }
+      var picked = false; /* once a role is chosen by hand, the rotation stays off */
+      function start() { if (!picked && allowed() && !reduce && !timer) timer = setInterval(function () { show((idx + 1) % words.length); }, 3000); }
+      document.addEventListener('cryzprefs', function () { if (allowed() && !open) start(); else stop(); });
       function stop() { if (timer) { clearInterval(timer); timer = null; } }
 
       function setOpen(v) {
@@ -344,7 +312,7 @@
 
       chip.addEventListener('click', function (e) {
         var li = e.target.closest('#role-list li');
-        if (li) { show(Array.prototype.indexOf.call(items, li)); setOpen(false); return; }
+        if (li) { var n = Array.prototype.indexOf.call(items, li); picked = true; stop(); show(n); setOpen(false); if (window.roleLens) window.roleLens(n); return; }
         setOpen(!open);
       });
 
@@ -365,7 +333,7 @@
 
   <script>
   /* Dusk field, adapted from 04-terminal (8x8 Bayer ordered dither, pixelSize 4,
-     levels 7) — recolored to the 07 paper/hibiscus palette, light and dark. */
+     levels 7), recolored to the 07 paper/hibiscus palette, light and dark. */
   (function () {
     "use strict";
     var canvas = document.getElementById("field");
@@ -523,7 +491,7 @@
   </script>
 
   <script>
-  /* Shader button engine — ported from inspiration/shader-button.html (Framer shader button). */
+  /* Shader button engine: ported from inspiration/shader-button.html (Framer shader button). */
   (function () {
     'use strict';
     var FRAG = `
@@ -708,19 +676,19 @@ void main(){
       definition: 1.6, bands: 0.55, glow: 1.5, grain: 0.22,
       drift: 0.7, rotation: 0.35,
       sparkles: 0.4, sparkleSize: 1.5, sparkleDensity: 7,
-      colorA: '#00AAFF', colorB: '#0054DB', background: '#000000',
+      colorA: '#475BFF', colorB: '#2335C8', background: '#101010',
       hoverColorA: '#FF5FA8', hoverColorB: '#C01F6F', hoverBackground: '#12000A',
-      borderColor: '#00AAFF', borderWidth: 1.5, hoverBorderColor: '#FF5FA8' 
+      borderColor: '#475BFF', borderWidth: 1, hoverBorderColor: '#FF5FA8' 
     });
 
     /* Docker chip colours follow the CRYZ accent (off = the signature blue -> pink) */
     var DOCKER_PALETTES = {
-      bn:     { colorA:'#9aa0a6', colorB:'#3a3f45', background:'#000000', hoverColorA:'#cfd3d8', hoverColorB:'#6b7078', hoverBackground:'#0a0a0c', borderColor:'#9aa0a6', hoverBorderColor:'#cfd3d8' },
-      pink:   { colorA:'#00AAFF', colorB:'#0054DB', background:'#000000', hoverColorA:'#FF5FA8', hoverColorB:'#C01F6F', hoverBackground:'#12000A', borderColor:'#00AAFF', hoverBorderColor:'#FF5FA8' },
-      blue:   { colorA:'#00AAFF', colorB:'#0054DB', background:'#000000', hoverColorA:'#6d9bff', hoverColorB:'#2f6fed', hoverBackground:'#000814', borderColor:'#00AAFF', hoverBorderColor:'#6d9bff' },
-      green:  { colorA:'#2fbf71', colorB:'#0f6b3a', background:'#000000', hoverColorA:'#4cc97f', hoverColorB:'#1f9d57', hoverBackground:'#00120a', borderColor:'#2fbf71', hoverBorderColor:'#4cc97f' },
-      amber:  { colorA:'#f0a34e', colorB:'#8a4d12', background:'#000000', hoverColorA:'#f7c07a', hoverColorB:'#d98324', hoverBackground:'#140a00', borderColor:'#f0a34e', hoverBorderColor:'#f7c07a' },
-      violet: { colorA:'#a48bff', colorB:'#4b2fb0', background:'#000000', hoverColorA:'#c3b3ff', hoverColorB:'#7c5cff', hoverBackground:'#0a0014', borderColor:'#a48bff', hoverBorderColor:'#c3b3ff' }
+      bn:     { colorA:'#9aa0a6', colorB:'#3a3f45', background:'#101010', hoverColorA:'#cfd3d8', hoverColorB:'#6b7078', hoverBackground:'#0a0a0c', borderColor:'#9aa0a6', hoverBorderColor:'#cfd3d8' },
+      pink:   { colorA:'#475BFF', colorB:'#2335C8', background:'#101010', hoverColorA:'#FF5FA8', hoverColorB:'#C01F6F', hoverBackground:'#12000A', borderColor:'#475BFF', hoverBorderColor:'#FF5FA8' },
+      blue:   { colorA:'#475BFF', colorB:'#2335C8', background:'#101010', hoverColorA:'#6d9bff', hoverColorB:'#2f6fed', hoverBackground:'#000814', borderColor:'#475BFF', hoverBorderColor:'#6d9bff' },
+      green:  { colorA:'#2fbf71', colorB:'#0f6b3a', background:'#101010', hoverColorA:'#4cc97f', hoverColorB:'#1f9d57', hoverBackground:'#00120a', borderColor:'#2fbf71', hoverBorderColor:'#4cc97f' },
+      amber:  { colorA:'#f0a34e', colorB:'#8a4d12', background:'#101010', hoverColorA:'#f7c07a', hoverColorB:'#d98324', hoverBackground:'#140a00', borderColor:'#f0a34e', hoverBorderColor:'#f7c07a' },
+      violet: { colorA:'#a48bff', colorB:'#4b2fb0', background:'#101010', hoverColorA:'#c3b3ff', hoverColorB:'#7c5cff', hoverBackground:'#0a0014', borderColor:'#a48bff', hoverBorderColor:'#c3b3ff' }
     };
     function syncDocker(){
       if (!btn || !btn.__applyDockerColors) return;
@@ -733,8 +701,62 @@ void main(){
   </script>
 
   <script src="nav.js" defer></script>
-  <script src="cryz.js" defer></script>
+  <script src="cryz.js?v=mix5" defer></script>
+  <script>
+  /* Role lens: choosing a role in the headline changes what is shown first.
+     0 AI Product Designer (the default page) · 1 Product Builder · 2 Speaker · 3 Sketchnoter.
+     Nothing is removed: the statement, the second button and the first block change, and the rest stays below. */
+  (function () {
+    var st = document.getElementById('lens-statement'), cta = document.getElementById('lens-cta');
+    var lens = document.getElementById('lens'), title = document.getElementById('lens-title'), body = document.getElementById('lens-body');
+    var work = document.getElementById('work'), personal = document.getElementById('personal');
+    if (!st || !cta || !lens || !work || !personal) return;
+    var base = { statement: st.innerHTML, cta: cta.innerHTML, href: cta.getAttribute('href') };
+    var arrow = ' <span class="arrow" aria-hidden="true">→</span>';
+    var LENS = [
+      null,
+      { statement: '<strong>I build the prototypes and the tools myself.</strong> <a href="playground/vcr/">VCR</a> replays agent sessions so you can see how your agents really perform. <a href="playground/tui-studio/">TUI.Studio</a> is a visual editor for designing terminal UIs. <a href="playground/figx/docs/">Figx</a> opens Figma files without Figma, and <a href="playground/tinyd/">tinyd</a> is a tiny TUI for your containers. Plus three <a href="playground/#conveyor">Figma plugins</a>. The prototyping habit, taken to production.',
+        cta: 'Browse the playground', href: 'playground/', first: 'personal' },
+      { statement: '<strong>I talk about UX, product design and AI on stage.</strong> <a href="https://extremaduradigitalday.com/javier-alonso-edd26/" target="_blank" rel="noopener">Building and using agents</a>, serving models locally, choosing a model and how to quantize it, <a href="https://www.youtube.com/watch?v=AV1Gz85olko" target="_blank" rel="noopener">building product in the AI era</a>, and <a href="https://speakerdeck.com/oyabun/el-futuro-de-la-tecnologia" target="_blank" rel="noopener">where technology is heading</a>. The full list is in <a href="about.html#talks">Talks</a>.',
+        cta: 'See the talks', href: 'about.html#talks', title: 'Talks',
+        rows: [
+          ['Riding artificial laziness: AI agents and safe AI sandboxes', 'EDD 2026', 'https://extremaduradigitalday.com/javier-alonso-edd26/'],
+          ['The great filter, and the questions to ask yourself before building “product” in the AI era', 'LechazoConf 2026', 'https://www.youtube.com/watch?v=AV1Gz85olko'],
+          ['Inference Engines: Running LLMs Locally', 'EDD 2025', ''],
+          ['AI Prompt Wars: design and AI on the command line', 'TRGCON 2025', '']
+        ] },
+      { statement: '<strong>I draw talks live, so complex ideas stay readable.</strong> Two decades of sketchnotes at developer conferences, collected in <a href="https://dibujandocharlas.com" target="_blank" rel="noopener">Dibujandocharlas</a>. Official sketchnoter at <a href="https://www.trgcon.com/" target="_blank" rel="noopener">TRGCON</a>, graphic recording for the European Commission&rsquo;s <a href="https://www.s4d4c.eu/day-by-day-review-of-scidipnet2021/" target="_blank" rel="noopener">S4D4C</a> meeting, taught since 2015 and featured in <a href="https://www.vogue.es/belleza/articulos/sketchnoting-apuntes-notas-visuales-mejorar-concentracion-memoria-trabajo" target="_blank" rel="noopener">Vogue España</a>.',
+        cta: 'Visit Dibujandocharlas', href: 'https://dibujandocharlas.com', title: 'Sketchnotes',
+        cards: [
+          ['assets/previews/dibujandocharlas.webp', 'Dibujandocharlas', 'Sketchnotes drawn live while someone gives a talk. One notebook per conference, one page per talk.', 'https://dibujandocharlas.com'],
+          ['assets/about/vogue-uxspain.webp', 'In Vogue España', 'A feature on sketchnoting, with my note of a UXSpain 2017 talk.', 'https://www.vogue.es/belleza/articulos/sketchnoting-apuntes-notas-visuales-mejorar-concentracion-memoria-trabajo']
+        ] }
+    ];
+    function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+    window.roleLens = function (n) {
+      var L = LENS[n];
+      st.innerHTML = L ? L.statement : base.statement;
+      cta.innerHTML = L ? esc(L.cta) + arrow : base.cta;
+      cta.setAttribute('href', L ? L.href : base.href);
+      if (L && /^https?:/.test(L.href)) { cta.target = '_blank'; cta.rel = 'noopener'; } else { cta.removeAttribute('target'); cta.removeAttribute('rel'); }
+      /* which block comes first: the playground for the builder, the case studies otherwise */
+      var main = work.parentNode;
+      if (L && L.first === 'personal') main.insertBefore(personal, work); else main.insertBefore(work, personal);
+      /* the extra block for talks and sketchnotes */
+      var h = '';
+      if (L && L.rows) h = '<ul class="lens-rows">' + L.rows.map(function (r) {
+        var t = r[2] ? '<a href="' + r[2] + '" target="_blank" rel="noopener">' + esc(r[0]) + '</a>' : esc(r[0]);
+        return '<li><b>' + t + '</b><span>' + esc(r[1]) + '</span></li>'; }).join('') + '</ul>';
+      if (L && L.cards) h = '<div class="lens-cards">' + L.cards.map(function (c) {
+        return '<a class="lens-card" href="' + c[3] + '" target="_blank" rel="noopener"><img src="' + c[0] + '" alt="" loading="lazy"><b>' + esc(c[1]) + '</b><span>' + esc(c[2]) + '</span></a>'; }).join('') + '</div>';
+      lens.hidden = !h;
+      title.textContent = L && L.title ? L.title : '';
+      body.innerHTML = h;
+      if (window.WIRE_MAIL) window.WIRE_MAIL();
+    };
+  })();
+  </script>
+  <script src="dither-hover.js?v=7" defer></script>
   <script src="email.js" defer></script>
-  <script src="work-gate.js" defer></script>
 </body>
 </html>

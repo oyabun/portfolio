@@ -1,20 +1,21 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <script>(function(){try{var p=JSON.parse(localStorage.getItem('cryz-prefs'))||{};var e=document.documentElement;e.setAttribute('data-theme',p.theme||'system');e.setAttribute('data-accent',p.accent||'pink');if(p.mono)e.classList.add('cryz-mono');if(p.field)e.classList.add('cryz-field');if(p.tilt===false)e.classList.add('cryz-no-tilt');if(p.heroBg!==true)e.classList.add('cryz-no-hero-bg');if(p.heroIcons!==true)e.classList.add('cryz-no-hero-icons');}catch(_){}})();</script>
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('cryz-prefs'))||{};var e=document.documentElement;e.setAttribute('data-theme',p.theme||'system');e.setAttribute('data-accent',p.accent||'pink');if(p.field)e.classList.add('cryz-field');if(p.tilt===false)e.classList.add('cryz-no-tilt');if(p.heroBg!==true)e.classList.add('cryz-no-hero-bg');if(p.heroIcons!==true)e.classList.add('cryz-no-hero-icons');}catch(_){}})();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="favicon.ico">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="color-scheme" content="light dark">
-  <title>Experience — Javier Alonso</title>
-  <meta name="description" content="Staff Product Designer / AI and Agentic Flows UX Lead — full experience, skills and CV.">
+  <title>Experience · Javier Alonso</title>
+  <meta name="description" content="Staff Product Designer / AI and Agentic Flows UX Lead: full experience, skills and CV.">
+  <link rel="alternate" type="text/markdown" href="resume.md" title="Markdown for agents">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="themes/skin.js"></script>
+  <link rel="stylesheet" href="style.css?v=mix65">
+  <script src="themes/skin.js?v=mix19"></script>
 </head>
 <body>
 
@@ -25,22 +26,30 @@
       </a>
       <nav aria-label="Primary">
         <ul>
-          <li><a href="./#work">Work</a></li>
+          <li><a href="./">Home</a></li>
+          <li class="has-sub"><a href="./#work">Work</a>
+            <ul class="subnav" aria-label="Selected work">
+              <li><a href="portfolio/gordon.html">Gordon <small>AI agent</small></a></li>
+              <li><a href="portfolio/cli-ds.html">Docker CLI <small>design system</small></a></li>
+            </ul>
+          </li>
           <li class="has-sub"><a href="playground/">Playground</a>
             <ul class="subnav" aria-label="Playground projects">
               <li><a href="playground/vcr/">VCR <small>AI agent replay</small></a></li>
               <li><a href="playground/figx/docs/">Figx <small>.fig viewer</small></a></li>
               <li><a href="playground/tui-studio/">TUI.Studio <small>TUI editor</small></a></li>
               <li><a href="playground/tinyd/">tinyd <small>container TUI</small></a></li>
+              <li><a href="playground/#dibujandocharlas">Dibujandocharlas <small>sketchnotes</small></a></li>
               <li><a href="playground/#conveyor">Conveyor <small>Figma plugin</small></a></li>
               <li><a href="playground/#crane">Crane <small>Figma plugin</small></a></li>
+              <li><a href="playground/#loom">Loom <small>Figma plugin</small></a></li>
               <li class="sub-all"><a href="playground/">All playground <small>→</small></a></li>
             </ul>
           </li>
-          <li><a href="about.html">About</a></li>
           <li><a href="resume.html" aria-current="page">Resume</a></li>
+          <li><a href="about.html">About</a></li>
           <li><a href="#" data-mail>Contact</a></li>
-          <li><a class="cryz" href="cryz.html" aria-label="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="c2" cx="13.5" cy="6.5" r=".5"/><circle class="c2" cx="17.5" cy="10.5" r=".5"/><circle class="c2" cx="8.5" cy="7.5" r=".5"/><circle class="c2" cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.436-.652-.436-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>theme</a></li>
+          <li><a class="cryz" href="#" aria-label="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="c2" cx="13.5" cy="6.5" r=".5"/><circle class="c2" cx="17.5" cy="10.5" r=".5"/><circle class="c2" cx="8.5" cy="7.5" r=".5"/><circle class="c2" cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.436-.652-.436-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>theme</a></li>
         </ul>
       </nav>
     </div>
@@ -53,19 +62,17 @@
         <div class="hero-card">
           <p class="eyebrow" style="margin-bottom:14px">Experience</p>
           <div class="cv-id">
-            <span class="cv-avatar"><img class="cv-sticker" src="assets/memoji.png" alt="" width="156" height="156"></span>
+            <span class="cv-avatar"><img class="cv-sticker" src="assets/memoji.webp" alt="" width="156" height="156"></span>
             <div class="cv-id-text">
               <h1>Javier Alonso</h1>
               <p class="sub">Staff Product Designer / AI and Agentic Flows UX Lead</p>
-              <p class="cv-aka">Also known as <b><a href="https://twitter.com/oyabun" target="_blank" rel="noopener">oyabun</a></b></p>
             </div>
           </div>
-          <p class="cv-summary">Product design leader with 20+ years of experience: 12 of them as founder and CEO of my own digital products company, and the last decade on monitoring, security and developer tools at Netdata, Sysdig, Rstor/Atrio and Docker. Product-minded and execution-focused, setting direction, aligning cross-functional teams, and translating complex technical contexts into simple, scalable workflows, driving measurable outcomes (adoption, conversion, usability) from strategy through delivery.</p>
-          <p class="cv-summary cv-summary-aka">Under the handle <b><a href="https://twitter.com/oyabun" target="_blank" rel="noopener">oyabun</a></b>: a public voice in the Spanish developer community since 2007, with 42K posts on X. Speaker on Agile UX, low-tech product thinking and AI-assisted workflows, from <a href="https://lechazoconf.com" target="_blank" rel="noopener">LechazoConf</a> and <a href="https://www.tarugoconf.com" target="_blank" rel="noopener">TarugoConf</a> to <a href="https://extremaduradigitalday.com/" target="_blank" rel="noopener">EDD 2026</a> on Docker Sandboxes, with 8 talks published on Speaker Deck. Visual note-taker and sketchnoter at developer events, a practice featured in <a href="https://www.vogue.es/belleza/articulos/sketchnoting-apuntes-notas-visuales-mejorar-concentracion-memoria-trabajo" target="_blank" rel="noopener">Vogue España</a>.</p>
+          <p class="cv-summary">Staff Product Designer with 20+ years in digital products, the last decade on monitoring, security and developer tools at Netdata, Sysdig, Rstor/Atrio and Docker. I take products from a vague brief to shipped, prototype in code, and work side by side with engineers.</p>
           <div class="cv-pills">
             <a class="pill pill-dark" href="#" data-mail>Say hello <span class="arrow" aria-hidden="true">→</span></a>
             <a class="pill pill-open" href="https://www.linkedin.com/in/javieralonsogomez" target="_blank" rel="noopener"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
-            <a class="pill pill-open" href="https://www.twitter.com/oyabun" target="_blank" rel="noopener"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.95 4.57a10 10 0 0 1-2.83.78 4.93 4.93 0 0 0 2.17-2.72c-.96.56-2.01.96-3.13 1.18a4.92 4.92 0 0 0-8.38 4.48A13.94 13.94 0 0 1 1.64 3.16a4.82 4.82 0 0 0-.67 2.48c0 1.71.87 3.21 2.19 4.1a4.9 4.9 0 0 1-2.23-.62v.06a4.92 4.92 0 0 0 3.95 4.83 4.99 4.99 0 0 1-2.21.08 4.94 4.94 0 0 0 4.6 3.42A9.87 9.87 0 0 1 0 19.54a13.94 13.94 0 0 0 7.56 2.21c9.05 0 14-7.5 14-13.99l-.02-.63a9.94 9.94 0 0 0 2.41-2.56z"/></svg>Twitter</a>
+            <a class="pill pill-open" href="https://x.com/oyabun" target="_blank" rel="noopener"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>X</a>
             <a class="pill pill-open" href="https://github.com/jalonsogo" target="_blank" rel="noopener"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.4 1.2-3.2-.1-.3-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.2 2 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
           </div>
         </div>
@@ -90,11 +97,12 @@
           <li>Redesigned Docker CLI to improve usability for millions of developers, simplifying onboarding and everyday workflows; improved CLI OAuth flows measurably.</li>
           <li>Served as interim PM across CLI/GUI/AI, shaping the roadmap and prioritizing UX delivery; defined the foundations of the Docker TUI (Text-based UI) and led cross-product integration of TUI features, taking it from concept to active implementation.</li>
           <li>Built functional proof-of-concepts (beyond prototypes) combining LLM tools (Claude, v0, Lovable) with the CLI and developer workflows, accelerating validation and driving adoption in beta programs.</li>
+          <li>Worked side by side with engineers every day: defined features, not only designed them, and coded prototypes in the product codebase to settle open questions before they reached the roadmap.</li>
         </ul>
       </article>
       <article class="cv-job">
         <div class="cv-job-top">
-          <h3>Metrist.io <span class="cv-tag">no longer active</span></h3>
+          <h3>Metrist.io <span class="cv-tag">Ceased Operations</span></h3>
 <span class="cv-dates">Remote</span>        </div>
         <p class="cv-role">Lead Product Designer</p>
         <ul>
@@ -140,7 +148,7 @@
       </article>
       <article class="cv-job">
         <div class="cv-job-top">
-          <h3>Delis.io <span class="cv-tag">intrapreneurship · no longer active</span></h3>
+          <h3>Delis.io <span class="cv-tag">intrapreneurship · Ceased Operations</span></h3>
         </div>
         <p class="cv-role">CPO</p>
         <ul>
@@ -151,11 +159,11 @@
       </article>
       <article class="cv-job">
         <div class="cv-job-top">
-          <h3>Uvalent <span class="cv-tag">no longer active</span></h3>
+          <h3>Uvalent <span class="cv-tag">Ceased Operations</span></h3>
         </div>
         <p class="cv-role">CPO</p>
         <ul>
-          <li>Intexmedia invested in this HRM startup — a mix of cash and tech-angel sweat equity — and I led product as CPO while the company acted as its tech provider.</li>
+          <li>Intexmedia invested in this HRM startup (a mix of cash and tech-angel sweat equity) and I led product as CPO while the company acted as its tech provider.</li>
           <li>Shaped the product strategy for a revolutionary HR management system from the inside.</li>
         </ul>
       </article>
@@ -171,7 +179,7 @@
       </article>
       <article class="cv-job">
         <div class="cv-job-top">
-          <h3>Liqueed Studio <span class="cv-tag">no longer active</span></h3>
+          <h3>Liqueed Studio <span class="cv-tag">Ceased Operations</span></h3>
         </div>
         <p class="cv-role">Founder</p>
         <ul>
@@ -188,9 +196,9 @@
         <div class="mini cv-skill"><b>Design Systems</b><ul class="hero-skills"><li>Tokens/Variables</li><li>Git Integration</li><li>Slack Integration</li><li>Scaling</li></ul></div>
         <div class="mini cv-skill"><b>Research &amp; Feedback</b><ul class="hero-skills"><li>Customer Interviews</li><li>Usability Testing</li><li>Insight Synthesis</li></ul></div>
         <div class="mini cv-skill"><b>Data &amp; Analytics</b><ul class="hero-skills"><li>Dovetail</li><li>Maze</li><li>FullStory</li><li>A/B Testing</li></ul></div>
-        <div class="mini cv-skill"><b>Technical Fluency</b><ul class="hero-skills"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Ruby</li><li>Go</li><li>GitHub</li><li>GitHub Actions</li></ul></div>
-        <div class="mini cv-skill"><b>Advanced Prototyping</b><ul class="hero-skills"><li>Figma</li><li>POCs</li><li>Claude Code</li><li>Codex</li><li>MCPs</li><li>Pencil</li><li>Lovable</li><li>v0</li><li>Bolt</li></ul></div>
-        <div class="mini cv-skill"><b>AI/LLM Tooling</b><ul class="hero-skills"><li>Inference Engines</li><li>MCPs</li><li>LLM Evaluation</li></ul></div>
+        <div class="mini cv-skill"><b>Technical Fluency</b><ul class="hero-skills"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Ruby</li><li>Go</li><li>GitHub</li><li>GitHub Actions</li><li>PHP</li><li>CLI</li><li>Linux</li></ul></div>
+        <div class="mini cv-skill"><b>Advanced Prototyping</b><ul class="hero-skills"><li>Figma</li><li>Claude Code</li><li>MCPs</li><li>Pencil</li><li>Lovable</li><li>v0</li><li>Bolt</li><li>Origami</li></ul></div>
+        <div class="mini cv-skill"><b>AI/LLM Tooling</b><ul class="hero-skills"><li>Inference Engines</li><li>MCPs</li><li>LLM Evaluation</li><li>Skills</li><li>Agents</li></ul></div>
         </div>
       </section>
 
@@ -229,13 +237,16 @@
         <a href="https://www.linkedin.com/in/javieralonsogomez" target="_blank" rel="noopener">linkedin</a>
         <a href="./#work">work</a>
       </nav>
+      <small class="agent-note">For agents: <a href="llms.txt">llms.txt</a> · <a href="about.md">about.md</a> · <a href="resume.md">resume.md</a> · <a href="./#agents">MCP</a></small>
       <a class="to-top" href="#">↑</a>
     </div>
   </footer>
 
   <script src="nav.js" defer></script>
-  <script src="cryz.js" defer></script>
+  <script src="cryz.js?v=mix5" defer></script>
   <script src="email.js" defer></script>
-  <script src="resume-live.js" defer></script>
+  <script src="resume-live.js?v=3" defer></script>
+  <script src="resume-export.js?v=2" defer></script>
+  <script src="timeline-dot.js?v=2" defer></script>
 </body>
 </html>

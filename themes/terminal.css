@@ -1,4 +1,4 @@
-/* ————— skin: Terminal —————
+/* ----- skin: Terminal -----
    from examples/04-terminal, taken further: phosphor green on a black
    ground, CRT scanlines, zero-radius boxes with hard drop shadows,
    block cursor, mono everywhere. */
@@ -148,7 +148,7 @@
   :root[data-skin="terminal"] .hero-title::after { animation: none; }
 }
 
-/* ————— layout: strip bar + file-listing work section ————— */
+/* ----- layout: strip bar + file-listing work section ----- */
 :root[data-skin="terminal"] .top {
   position: sticky;
   top: 0;

@@ -27,6 +27,10 @@ BASENAME = "Javier-Alonso-Resume"  # neutral, always. Never parameterised by tar
 def load():
     with open(SRC, encoding="utf-8") as f:
         data = json.load(f)
+    # data/resume.json stores the address as "name [at] domain [dot] tld"; the built resume needs the real one
+    _b = data.get("basics", {})
+    if _b.get("email"):
+        _b["email"] = _b["email"].replace(" [at] ", "@").replace(" [dot] ", ".")
     profile = sys.argv[1] if len(sys.argv) > 1 else None
     tail = data.get("tailoring", {})
     if profile and profile in tail:

@@ -1,20 +1,21 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <script>(function(){try{var p=JSON.parse(localStorage.getItem('cryz-prefs'))||{};var e=document.documentElement;e.setAttribute('data-theme',p.theme||'system');e.setAttribute('data-accent',p.accent||'pink');if(p.mono)e.classList.add('cryz-mono');if(p.field)e.classList.add('cryz-field');if(p.tilt===false)e.classList.add('cryz-no-tilt');if(p.heroBg!==true)e.classList.add('cryz-no-hero-bg');if(p.heroIcons!==true)e.classList.add('cryz-no-hero-icons');}catch(_){}})();</script>
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('cryz-prefs'))||{};var e=document.documentElement;e.setAttribute('data-theme',p.theme||'system');e.setAttribute('data-accent',p.accent||'pink');if(p.field)e.classList.add('cryz-field');if(p.tilt===false)e.classList.add('cryz-no-tilt');if(p.heroBg!==true)e.classList.add('cryz-no-hero-bg');if(p.heroIcons!==true)e.classList.add('cryz-no-hero-icons');}catch(_){}})();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="favicon.ico">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="color-scheme" content="light dark">
-  <title>About — Javier Alonso (oyabun)</title>
-  <meta name="description" content="How a yakuza handle, two decades of community, live sketchnotes at developer conferences and a deliberate step back from the C-suite shaped the way I design AI and developer products today.">
+  <title>About · Javier Alonso (oyabun)</title>
+  <meta name="description" content="Javier Alonso (oyabun): developer turned designer, former CEO and CPO, now Staff Product Designer at Docker leading AI and agentic UX. Based in Cáceres, Spain.">
+  <link rel="alternate" type="text/markdown" href="about.md" title="Markdown for agents">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="themes/skin.js"></script>
+  <link rel="stylesheet" href="style.css?v=mix66">
+  <script src="themes/skin.js?v=mix19"></script>
 </head>
 <body>
 
@@ -25,143 +26,128 @@
       </a>
       <nav aria-label="Primary">
         <ul>
-          <li><a href="./#work">Work</a></li>
+          <li><a href="./">Home</a></li>
+          <li class="has-sub"><a href="./#work">Work</a>
+            <ul class="subnav" aria-label="Selected work">
+              <li><a href="portfolio/gordon.html">Gordon <small>AI agent</small></a></li>
+              <li><a href="portfolio/cli-ds.html">Docker CLI <small>design system</small></a></li>
+            </ul>
+          </li>
           <li class="has-sub"><a href="playground/">Playground</a>
             <ul class="subnav" aria-label="Playground projects">
               <li><a href="playground/vcr/">VCR <small>AI agent replay</small></a></li>
               <li><a href="playground/figx/docs/">Figx <small>.fig viewer</small></a></li>
               <li><a href="playground/tui-studio/">TUI.Studio <small>TUI editor</small></a></li>
               <li><a href="playground/tinyd/">tinyd <small>container TUI</small></a></li>
+              <li><a href="playground/#dibujandocharlas">Dibujandocharlas <small>sketchnotes</small></a></li>
               <li><a href="playground/#conveyor">Conveyor <small>Figma plugin</small></a></li>
               <li><a href="playground/#crane">Crane <small>Figma plugin</small></a></li>
+              <li><a href="playground/#loom">Loom <small>Figma plugin</small></a></li>
               <li class="sub-all"><a href="playground/">All playground <small>→</small></a></li>
             </ul>
           </li>
-          <li><a href="about.html" aria-current="page">About</a></li>
           <li><a href="resume.html">Resume</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
           <li><a href="#" data-mail>Contact</a></li>
-          <li><a class="cryz" href="cryz.html" aria-label="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="c2" cx="13.5" cy="6.5" r=".5"/><circle class="c2" cx="17.5" cy="10.5" r=".5"/><circle class="c2" cx="8.5" cy="7.5" r=".5"/><circle class="c2" cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.436-.652-.436-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>theme</a></li>
+          <li><a class="cryz" href="#" aria-label="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="c2" cx="13.5" cy="6.5" r=".5"/><circle class="c2" cx="17.5" cy="10.5" r=".5"/><circle class="c2" cx="8.5" cy="7.5" r=".5"/><circle class="c2" cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.436-.652-.436-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>theme</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main class="detail">
+  <main class="detail about-page">
     <div class="wrap">
 
-      <p class="eyebrow" style="margin-bottom:8px">About · the long version</p>
-      <h1>oyabun</h1>
-      <p class="sub"><b>親分</b> (<i>oyabun</i>): the boss, the patriarch, the one everyone answers to. I picked it as a handle in the early 2000s, when I was a lanky kid with a dial-up modem and no intention of ever managing anybody. Nineteen years later I woke up as a CEO, then a CPO, and the joke had written itself. This is the story of un-becoming the oyabun.</p>
-
-      <div class="stats">
-        <div class="stat"><b>2007</b><span>on X, posting ever since</span></div>
-        <div class="stat"><b>42K</b><span>public posts under the handle</span></div>
-        <div class="stat"><b>8</b><span>talks on Speaker Deck</span></div>
-        <div class="stat"><b>2</b><span>companies founded, both sold or shuttered</span></div>
+      <div class="hero-card about-head">
+        <div class="about-pitch">
+          <p class="eyebrow" style="margin-bottom:8px">About</p>
+          <h1>I design <em>AI-native</em> products, and the way design gets done with AI.</h1>
+          <p class="sub">Javier Alonso. Staff Product Designer at Docker, leading UX and AX (Agentic Experience) for our AI products.</p>
+          <ul class="about-domains" aria-label="Domains">
+            <li>AI agents</li><li>Developer platforms</li><li>Observability</li><li>Security</li><li>Supercomputing</li>
+          </ul>
+        </div>
+        <div class="trace" role="img" aria-label="An agent session reading this page: it calls about_javier and list_work, then asks permission before reading on.">
+          <div class="trace-bar"><i></i><i></i><i></i><span>agent · javieralonso.com</span><em>running</em></div>
+          <div class="trace-body">
+            <div class="t-step" style="--d:0.1s">
+              <p class="t-call"><span class="t-ok">✓</span><b>about_javier</b></p>
+              <p class="t-out">Staff Product Designer at Docker. Leads UX and AX for the AI products.</p>
+            </div>
+            <div class="t-step" style="--d:0.5s">
+              <p class="t-call"><span class="t-ok">✓</span><b>list_work</b></p>
+              <p class="t-out">Two shipped: Gordon and the Docker Desktop CLI Design System.</p>
+            </div>
+            <div class="t-step" style="--d:0.9s">
+              <p class="t-call"><span class="t-wait"></span><b>read_about</b><small>waiting for permission</small></p>
+              <div class="t-ask">
+                <p><strong>Permission needed</strong><span id="trace-q">read_about wants to read the rest of this page.</span></p>
+                <span class="t-btns"><a class="t-allow" href="#story">Allow</a><button type="button" class="t-deny" id="trace-deny">Deny</button></span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <hr class="dash">
+      <div class="about-grid" id="story">
+        <section class="about-card about-wide about-path">
+          <h2>Background</h2>
+          <p>I design for developers. I was a developer before moving into design, and I still prototype in code. I founded my own studio, Liqueed, and later I was CEO of Intexmedia, a company I had joined as a developer. Both taught me the business side of a product decision. Then I chose to go back to the craft. <span class="todo">One sentence on why you went back to hands-on design work.</span> Online I go by <a href="https://x.com/oyabun" data-card="profile" data-card-brand="x" data-card-img="assets/avatar-x.jpg" data-card-title="Javier Alonso" data-card-handle="@oyabun · 親分" data-card-text="A public voice in the Spanish developer community since 2007. Design, agents and sketchnotes." data-card-cta="Open on X" target="_blank" rel="noopener"><i>oyabun</i> (親分)</a>. The full path is on the <a href="resume.html" data-card="profile" data-card-img="assets/memoji.webp" data-card-title="Javier Alonso" data-card-handle="Resume" data-card-text="Staff Product Designer at Docker. Twenty years in developer tools, with every role and date." data-card-cta="Open the resume">resume</a>.</p>
+        </section>
 
-      <section>
-        <h2>Accidental oyabun</h2>
-        <p>I studied computer science, started as a developer, and drifted into design because nobody else was drawing the flows. Then came the boss years. At <b>Intexmedia</b> I went from writing frontend to running the company, with portfolios that sat in Spain&rsquo;s top ten for traffic and served audiences in the US and Latam. CPO at <b>Delis.io</b>, a smart shopping cart that turned recipes into grocery orders, and at <b>Uvalent</b>. Founder at <b>Liqueed Studio</b>. I built teams from zero, launched a product I am still proud of, failed to raise the money that would have kept it alive, and founded and sold companies, all from Extremadura, remote, years before remote was a perk.</p>
-        <p>On paper that is a founder story. <i>Founder, CEO, CPO, exit, failed raise, repeat.</i> Bla, bla, bla. Resume voice. The truth under it is simpler: I am a doer. A crafter. A product builder who kept getting promoted away from the exact thing he was good for. The handle said <em>oyabun</em>, the boss everyone answers to, and for a while I believed the handle.</p>
-        <p>An oyabun is also the person who must take the blame, so I learned that job too: one sold company, one failed raise, enough wreckage to fill LechazoConf&rsquo;s whole format, which is literally <i>un fracaso y un éxito</i>, one failure and one success per talk.</p>
-      </section>
+        <section class="about-card about-wide about-lead">
+          <h2>How I lead</h2>
+          <ul class="lead-tiles">
+            <li><span>01</span><b>End to end</b><p>I take products end to end, from a vague brief to something real. That includes coding alongside the developers and coding proofs of concept to validate ideas.</p></li>
+            <li><span>02</span><b>Systems that save work</b><p>I build systems, not one-off screens. The <a href="portfolio/cli-ds.html">CLI design system</a> I wrote is the base for docker agent, docker ai and the sbx TUI, and other teams reuse the <a href="portfolio/gordon.html">Gordon</a> patterns I designed. Teams adopt them because they save work, not because they are mandated.</p></li>
+            <li><span>03</span><b>Trust before titles</b><p>I don&rsquo;t lean on a title. Engineers trust my calls because I flag risks early, write decisions down, and change my mind when someone has a better idea. I go deep into the technology, I dogfood every product I work on, and I build my own tools along the way to be more productive.</p></li>
+          </ul>
+        </section>
 
-      <section>
-        <h2>Resigning as boss</h2>
-        <p>So I made the weird move: I stepped <em>down</em> from product leadership, on purpose, and went back to being an individual contributor. Lead Product Designer at <b>Rstor/Atrio</b>, then <b>Sysdig</b>, <b>Netdata</b>, <b>Metrist</b> and, since 2023, <b>Docker</b>, where I am now a Staff Product Designer on the principal track, leading AI and agentic UX. Recruiters asked what went wrong. Nothing did. I went back because I missed the craft, and because the industry was about to hand designers the most powerful bench in its history.</p>
-        <p>The bet paid off. Back at the keys, I prototyped Docker&rsquo;s first CLI design system in HTML and shipped Swift for a macOS sandbox app, things no VP of anything would have touched. In agentic products the gap between mockup and reality is exactly where the interesting problems live, and you can only find them with your hands in the code. Hanging up the oyabun coat was the best career decision I ever made.</p>
-      </section>
-
-      <section>
+      <section class="about-card about-wide about-draw">
         <h2>Drawing talks</h2>
-        <p>While I was busy being a boss, I kept a secret practice: I drew conferences. <b><a href="https://web.archive.org/web/20220110120227/https://dibujandocharlas.com/" target="_blank" rel="noopener">dibujandocharlas.com</a></b> (drawing talks) is the banner for two decades of sketchnotes taken live at developer events, visual notes that mix words, arrows, monsters and containers to freeze a talk before it evaporates. TarugoConf calls it <i>congelando charlas</i>, and me <em>el mítico sketchnoter</em>, their official sketchnoter, which is a title nobody has to pay you for and everybody wants anyway.</p>
-        <p>Sketchnoting is the craft I never let rust. It is design research at 1x speed: listening for structure, deciding what to draw, drawing badly and quickly in front of strangers. In April 2020 <b><a href="https://www.vogue.es/belleza/articulos/sketchnoting-apuntes-notas-visuales-mejorar-concentracion-memoria-trabajo" target="_blank" rel="noopener">Vogue España</a></b> turned the practice into a productivity feature, interviewing me as the creator of Dibujando Charlas and publishing my sketchnotes, one of them frozen live at UXSpain. Vogue covering a Spanish techie&rsquo;s Sharpie habit remains the most surreal press a hobby can get.</p>
-        <p>Beyond conferences I have drawn for companies and institutions, from Trivago and TEDx stages to PMI project-management workshops, and I did graphic recording for sessions of the <b>UN World Food Programme</b>, where diplomats and program directors watched a humanitarian agenda appear on paper in real time. <a href="https://lechazoconf.com/2018/index.html" target="_blank" rel="noopener">LechazoConf</a> still points at my live notes from their 2018 edition on their own site, and Webedia&rsquo;s <a href="https://www.thewatmag.com/creatividad/te-presentamos-dibujando-charlas-el-proyecto-de-javier-alonso-que-deberia-cambiar-el-paradigma-de-tomar-apuntes" target="_blank" rel="noopener">WATmag</a> described the project as one of the most didactic around, someone who elevates conferences to the category of art while helping you remember them.</p>
-        <p>The strangest commission came in March 2021: I was the graphic artist for <b>#SciDipNet2021</b>, the final networking meeting of <b>S4D4C</b>, a Horizon 2020 project of the European Commission on science diplomacy, the whole <i>science for diplomacy, diplomacy for science</i> business. For five days, 765 diplomats, scientists and policymakers logged on, and my visual notes were published day by day in the <a href="https://www.s4d4c.eu/day-by-day-review-of-scidipnet2021/" target="_blank" rel="noopener">project&rsquo;s review</a>. Drawing the bridges between science and foreign policy, literally, is about as on-the-nose a job title as a sketchnoter can ask for.</p>
-        <p>I also teach it. The workshops go back to 2015, when the <a href="https://pmi-mad.org/quienes-somos/branches/branch-castilla-y-leon/aprende-a-tomar-notas-visuales" target="_blank" rel="noopener">PMI chapter in Valladolid</a> hired me to teach project managers to think in pictures, followed by Madrid, Barcelona and three-hour online courses for professionals stuck at home during the pandemic. In December 2020 I taught a teenage reading club in Galicia to take visual notes over a video call from Madrid; their <a href="https://bibliotecaiessoutomaior.blogspot.com/2020/12/actividade-de-sketchnoting-no-club-de.html" target="_blank" rel="noopener">librarian wrote</a> that not one of them lifted their head off the paper. The format came full circle at the TarugoConf community days, <i>aprende a dibujar ideas</i>, learn to draw ideas, for adults and kids. Kids are better at it than adults within ten minutes, every single time.</p>
-        <p>The best review did not come from a magazine. Fellow visual practitioner <a href="https://vanesatejada.com/2017/09/03/homenaje-al-dibujo-de-javier-alonso/" target="_blank" rel="noopener">Vanesa Tejada wrote a public tribute</a> after watching me draw every talk of a LechazoConf day, marker vest on, doing what she estimated were three hundred squats between panels. Peers do not write odes to each other lightly.</p>
-      </section>
-
-      <section>
-        <h2>The receipts</h2>
-        <p class="sub">Notes and photos from the stories above, pinned to the wall. Tilted, because flat is for screens.</p>
+        <p>Alongside product work I draw conferences. <a href="https://dibujandocharlas.com" data-card="photo" data-card-img="assets/previews/dibujandocharlas.webp" data-card-title="Dibujandocharlas" data-card-text="Sketchnotes drawn live while someone gives a talk. One notebook per conference." data-card-cta="Visit site" target="_blank" rel="noopener">Dibujando Charlas</a> is two decades of sketchnotes taken live at developer events. <a href="https://www.vogue.es/belleza/articulos/sketchnoting-apuntes-notas-visuales-mejorar-concentracion-memoria-trabajo" data-card="photo" data-card-img="assets/about/vogue-uxspain.webp" data-card-title="Vogue España" data-card-text="A feature on sketchnoting, with my note of a UXSpain 2017 talk." data-card-cta="Read the article" target="_blank" rel="noopener">Vogue España</a> ran a feature on it, I did graphic recording for the <b>UN World Food Programme</b> and for the European Commission&rsquo;s <a href="https://www.s4d4c.eu/day-by-day-review-of-scidipnet2021/" target="_blank" rel="noopener">S4D4C</a> science diplomacy meeting, and I have taught it since 2015 to project managers, professionals and kids.</p>
         <div class="snaps">
           <figure class="snap" style="--tilt:-2.2deg">
-            <a href="https://www.vogue.es/belleza/articulos/sketchnoting-apuntes-notas-visuales-mejorar-concentracion-memoria-trabajo" target="_blank" rel="noopener"><img src="assets/about/vogue-uxspain.jpg" alt="Sketchnote of the UXSpain 2017 talk Al servicio del mal, published in Vogue España" loading="lazy"></a>
+            <a href="https://www.vogue.es/belleza/articulos/sketchnoting-apuntes-notas-visuales-mejorar-concentracion-memoria-trabajo" target="_blank" rel="noopener"><img src="assets/about/vogue-uxspain.webp" alt="Sketchnote of the UXSpain 2017 talk Al servicio del mal, published in Vogue España" loading="lazy"></a>
             <figcaption>Mario Martín&rsquo;s &ldquo;Al servicio del mal&rdquo;, UXSpain 2017. The note <a href="https://www.vogue.es/belleza/articulos/sketchnoting-apuntes-notas-visuales-mejorar-concentracion-memoria-trabajo" target="_blank" rel="noopener">Vogue España</a> published.</figcaption>
           </figure>
           <figure class="snap" style="--tilt:1.8deg">
-            <a href="https://www.s4d4c.eu/day-by-day-review-of-scidipnet2021/" target="_blank" rel="noopener"><img src="assets/about/s4d4c-day1.jpg" alt="Sketchnote of day one of the S4D4C final networking meeting, SciDipNet2021" loading="lazy"></a>
+            <a href="https://www.s4d4c.eu/day-by-day-review-of-scidipnet2021/" target="_blank" rel="noopener"><img src="assets/about/s4d4c-day1.webp" alt="Sketchnote of day one of the S4D4C final networking meeting, SciDipNet2021" loading="lazy"></a>
             <figcaption>#SciDipNet2021, day one. EU science diplomacy, drawn live for <a href="https://www.s4d4c.eu/day-by-day-review-of-scidipnet2021/" target="_blank" rel="noopener">S4D4C</a>.</figcaption>
-          </figure>
-          <figure class="snap" style="--tilt:-1.4deg">
-            <a href="https://www.s4d4c.eu/s4d4c-final-meeting-15-march/" target="_blank" rel="noopener"><img src="assets/about/s4d4c-panel.jpg" alt="Sketchnote of the opening panel of the S4D4C final networking meeting" loading="lazy"></a>
-            <figcaption>Opening panel, same week, 765 diplomats and scientists on the line.</figcaption>
-          </figure>
-          <figure class="snap" style="--tilt:2.4deg">
-            <a href="https://www.thewatmag.com/creatividad/te-presentamos-dibujando-charlas-el-proyecto-de-javier-alonso-que-deberia-cambiar-el-paradigma-de-tomar-apuntes" target="_blank" rel="noopener"><img src="assets/about/watmag-cuaderno.jpg" alt="Sketchnote notebook photographed at Materialfest" loading="lazy"></a>
-            <figcaption>Field kit at Materialfest. <a href="https://www.thewatmag.com/creatividad/te-presentamos-dibujando-charlas-el-proyecto-de-javier-alonso-que-deberia-cambiar-el-paradigma-de-tomar-apuntes" target="_blank" rel="noopener">WATmag</a> called the project &ldquo;uno de los más didácticos&rdquo;.</figcaption>
-          </figure>
-          <figure class="snap" style="--tilt:-2.6deg">
-            <a href="https://vanesatejada.com/2017/09/03/homenaje-al-dibujo-de-javier-alonso/" target="_blank" rel="noopener"><img src="assets/about/vanesa-sketchnote.jpg" alt="Sketchnoter at work with marker vest during a conference" loading="lazy"></a>
-            <figcaption>The marker vest, mid-session. <a href="https://vanesatejada.com/2017/09/03/homenaje-al-dibujo-de-javier-alonso/" target="_blank" rel="noopener">Vanesa</a> counted three hundred squats that day.</figcaption>
-          </figure>
-          <figure class="snap" style="--tilt:1.5deg">
-            <a href="https://vanesatejada.com/2017/09/03/homenaje-al-dibujo-de-javier-alonso/" target="_blank" rel="noopener"><img src="assets/about/vanesa-drawing.jpg" alt="Sketchnote of a LechazoConf talk made as a gift for the speaker" loading="lazy"></a>
-            <figcaption>Posing after a talk, with the drawn page in hand. Every speaker got one.</figcaption>
-          </figure>
-          <figure class="snap" style="--tilt:-1.8deg">
-            <a href="https://pmi-mad.org/quienes-somos/branches/branch-castilla-y-leon/aprende-a-tomar-notas-visuales" target="_blank" rel="noopener"><img src="assets/about/pmi-workshop.jpg" alt="Attendees drawing during the PMI Valladolid sketchnoting workshop" loading="lazy"></a>
-            <figcaption>PMI Valladolid, 2015. Project managers learning to think in pictures, <a href="https://pmi-mad.org/quienes-somos/branches/branch-castilla-y-leon/aprende-a-tomar-notas-visuales" target="_blank" rel="noopener">no drawing skills required</a>.</figcaption>
-          </figure>
-          <figure class="snap" style="--tilt:2.1deg">
-            <a href="https://bibliotecaiessoutomaior.blogspot.com/2020/12/actividade-de-sketchnoting-no-club-de.html" target="_blank" rel="noopener"><img src="assets/about/soutomaior-kids.jpg" alt="Students of the IES Soutomaior reading club drawing visual notes" loading="lazy"></a>
-            <figcaption>IES Soutomaior reading club, Galicia, 2020. Taught by video call from Madrid, <a href="https://bibliotecaiessoutomaior.blogspot.com/2020/12/actividade-de-sketchnoting-no-club-de.html" target="_blank" rel="noopener">heads never left the paper</a>.</figcaption>
-          </figure>
-          <figure class="snap" style="--tilt:-1.6deg">
-            <a href="https://www.youtube.com/watch?v=AV1Gz85olko" target="_blank" rel="noopener"><img src="assets/about/youtube-gran-filtro.jpg" alt="Title slide of the talk El gran filtro at LechazoConf 2026" loading="lazy"></a>
-            <figcaption>&ldquo;El gran filtro&rdquo;, <a href="https://lechazoconf.com/2026/" target="_blank" rel="noopener">LechazoConf 2026</a>. Eight years after drawing everyone else&rsquo;s talks, <a href="https://www.youtube.com/watch?v=AV1Gz85olko" target="_blank" rel="noopener">I finally gave one of my own</a>.</figcaption>
-          </figure>
-          <figure class="snap" style="--tilt:2.3deg">
-            <a href="https://extremaduradigitalday.com/javier-alonso-edd26/" target="_blank" rel="noopener"><img src="assets/about/edd26-card.jpg" alt="Speaker card for Extremadura Digital Day 2026" loading="lazy"></a>
-            <figcaption>Speaker card for <a href="https://extremaduradigitalday.com/javier-alonso-edd26/" target="_blank" rel="noopener">Extremadura Digital Day 2026</a>. The AI that made it threw me a luau I never asked for.</figcaption>
-          </figure>
-          <figure class="snap" style="--tilt:-2.4deg">
-            <a href="https://x.com/oyabun/status/1232668867576713219" target="_blank" rel="noopener"><img src="assets/about/charla-setup-2020.jpg" alt="Streaming rig with cameras, switcher and tablet prepared for an online sketchnoting talk" loading="lazy"></a>
-            <figcaption>The rig behind a 2020 online talk: two cameras, one switcher, <a href="https://x.com/oyabun/status/1232668867576713219" target="_blank" rel="noopener">one tablet begging to be drawn on</a>.</figcaption>
-          </figure>
-          <figure class="snap" style="--tilt:-1.2deg">
-            <a href="https://web.archive.org/web/2022/https://bellotavalley.es/" target="_blank" rel="noopener"><img src="assets/about/bv-logo.png" alt="Bellota Valley acorn logo" loading="lazy"></a>
-            <figcaption>Bellota Valley. The acorn mark of the Extremaduran startup ecosystem I <a href="https://x.com/oyabun/status/628912374834155520" target="_blank" rel="noopener">co-founded</a>, preserved on the <a href="https://web.archive.org/web/2022/https://bellotavalley.es/" target="_blank" rel="noopener">Wayback Machine</a>.</figcaption>
-          </figure>
-          <figure class="snap" style="--tilt:1.6deg">
-            <a href="https://web.archive.org/web/2010/http://www.theevnt.com/" target="_blank" rel="noopener"><img src="assets/about/theevnt-logo.png" alt="theEvnt logo, stylized evt ligature over the wordmark" loading="lazy"></a>
-            <figcaption>theEvnt. The original wordmark of the congress I created, <a href="https://web.archive.org/web/2010/http://www.theevnt.com/" target="_blank" rel="noopener">archived from its 2010 run</a>.</figcaption>
           </figure>
         </div>
       </section>
 
-      <section>
-        <h2>The community circuit</h2>
-        <p>I have been part of the Spanish developer community since the days of MSN rooms and IRC. On <b><a href="https://x.com/oyabun" target="_blank" rel="noopener">X</a></b> since July 2007, 42,000+ posts, plus <b><a href="https://mastodon.social/@oyabun" target="_blank" rel="noopener">Mastodon</a></b>, because leaving a platform is just community tourism. Eight talks live on <b><a href="https://speakerdeck.com/oyabun" target="_blank" rel="noopener">Speaker Deck</a></b>, from Agile UX and low-tech product design to the Scrum war stories.</p>
-        <p>The events I care about are the small, stubborn, non-profit ones:</p>
-        <ul>
-          <li><b><a href="https://www.tarugoconf.com" target="_blank" rel="noopener">TarugoConf</a></b>, <i>la conferencia tecnológica más gallega del mundo</i>, the most Galician tech conference in the world. I am from Extremadura, which is roughly zero percent Galician, and it has never once come up. Official sketchnoter, workshop teacher, and a mecenas since 2022, because conferences survive on people who quietly pay.</li>
-          <li><b>Extremadura Digital Day</b>, my home region&rsquo;s tech day. Speaking there in 2026 about being lazy but effective with AI and Docker Sandboxes, which is the honest version of an AI talk. There is no better venue than the one where half the audience went to school with you.</li>
-          <li><b><a href="https://lechazoconf.com" target="_blank" rel="noopener">LechazoConf</a></b>, Valladolid, run by the Cylicon Valley association. One day, one track, one failure and one success per speaker, lechazo served at 13:45. It is the format I wish the big conferences had invented, and the perfect stage for someone with my particular resume. In 2026 I finally spoke there myself, <a href="https://www.youtube.com/watch?v=AV1Gz85olko" target="_blank" rel="noopener">&ldquo;El gran filtro&rdquo;</a>, eight years after drawing every other talk that day.</li>
+      <section class="about-card about-talks" id="talks">
+        <h2>Talks</h2>
+        <ul class="talks">
+          <li><b><a href="https://extremaduradigitalday.com/javier-alonso-edd26/" target="_blank" rel="noopener">Riding artificial laziness: AI agents and safe AI sandboxes</a></b><span><abbr class="tip" data-tip="Extremadura Digital Day" aria-label="EDD: Extremadura Digital Day" tabindex="0">EDD</abbr> 2026</span></li>
+          <li><b><a href="https://www.youtube.com/watch?v=AV1Gz85olko" target="_blank" rel="noopener">The great filter, and the questions to ask yourself before building “product” in the AI era</a></b><span>LechazoConf 2026</span></li>
+          <li><b>Inference Engines: Running LLMs Locally. Serving local models with Docker Model Runner and Compose</b><span><abbr class="tip" data-tip="Extremadura Digital Day" aria-label="EDD: Extremadura Digital Day" tabindex="0">EDD</abbr> 2025</span></li>
+          <li><b><span>AI Prompt Wars: design and AI on the command line</span></b><span><abbr class="tip" data-tip="Tarugo Conf" aria-label="TRGCON: Tarugo Conf" tabindex="0">TRGCON</abbr> 2025</span></li>
+          <li><b><a href="https://www.aextic.com/evento/desarrollo-de-producto-digital/" target="_blank" rel="noopener">Digital product design for science and technology companies</a></b><span>AEXTIC</span></li>
+          <li><b><a href="https://speakerdeck.com/oyabun/low-tech-para-crear-productos-centrados-en-el-usuario" target="_blank" rel="noopener">Low-tech for building user-centred products</a></b><span>Conferencia Agile Spain</span></li>
+          <li><b><a href="https://speakerdeck.com/oyabun/el-futuro-de-la-tecnologia" target="_blank" rel="noopener">The future of technology</a></b><span>Bellota Valley</span></li>
+          <li><b><span>Tactical interaction design</span></b><span></span></li>
         </ul>
-        <p>And I did not just show up to them, I built them. I created <b><a href="https://web.archive.org/web/2010/http://www.theevnt.com/" target="_blank" rel="noopener">theEvnt</a></b>, a congress and training school that was more philosophy than venue, <a href="https://www.madridemprende.es/noticias/coffee-break-con-javier-alonso-ceo-de-intexmedia-y-organizador-de-theevnt/" target="_blank" rel="noopener">Madrid Emprende</a> even ran a coffee break around it. And I co-founded <b><a href="https://web.archive.org/web/2022/https://bellotavalley.es/" target="_blank" rel="noopener">Bellota Valley</a></b>, the Extremaduran startup ecosystem that went from networking meetings in Cáceres to its own <a href="https://x.com/oyabun/status/628912374834155520" target="_blank" rel="noopener">Startup School</a> (#BVSS), because Silicon Valley had no monopoly on naming a valley after food. Plus meetups, call-for-papers and the awkward logistics behind free conferences that somehow keep happening outside Madrid and Barcelona. Tech in Spain is stronger because of these volunteer-run rooms, and I would rather be holding the gaffer tape than a keynote clicker on most weekends.</p>
       </section>
 
-      <section>
-        <h2>Where that leaves the work</h2>
-        <p>Today the two halves feed each other. Sketchnoting trains the listening I use in research interviews and staff design interviews. Twenty years of community stages is why an AI agent&rsquo;s handoff to a human can feel like a conversation instead of a form. And having once been the oyabun means I know what leadership wants from a designer, which is exactly why being not-a-manager is so much more fun.</p>
-        <p>The seal on the halftone skin of this site is 親, <em>oya</em>, the parent character of the handle. Keep it as a reminder: the title you give yourself ages faster than the craft you keep.</p>
-        <p class="sub" style="margin-top:28px">If you want the compressed version, it is on the <a href="resume.html">resume</a>. The work is <a href="./#work">here</a>, the toys are in the <a href="playground/">playground</a>, and drawing talks are at <a href="https://web.archive.org/web/20220110120227/https://dibujandocharlas.com/" target="_blank" rel="noopener">dibujandocharlas.com</a>.</p>
+      <section class="about-card">
+        <h2>The community circuit</h2>
+        <p>I have been part of the Spanish developer community since the days of IRC, mostly around small, volunteer-run events. I am the official sketchnoter at <a href="https://www.trgcon.com/" target="_blank" rel="noopener">TarugoConf</a>, where I also teach a sketchnoting workshop, and in 2026 I spoke at <a href="https://www.youtube.com/watch?v=AV1Gz85olko" target="_blank" rel="noopener">LechazoConf</a> and at <a href="https://extremaduradigitalday.com/javier-alonso-edd26/" target="_blank" rel="noopener">Extremadura Digital Day</a>. I also created <a href="https://web.archive.org/web/2010/http://www.theevnt.com/" target="_blank" rel="noopener">theEvnt</a>, a congress and training school, and co-founded <a href="https://web.archive.org/web/2022/https://bellotavalley.es/" target="_blank" rel="noopener">Bellota Valley</a>, the Extremaduran startup ecosystem.</p>
+        <p class="about-more">More on the <a href="resume.html">resume</a>, the <a href="./#work">work</a> and the <a href="playground/">playground</a>.</p>
       </section>
+
+      <div class="mini mini-where about-where">
+        <span class="mini-photo-frame"><img class="mini-photo" src="assets/caceres-es.webp" alt="The old town of Cáceres, Spain, at golden hour" loading="lazy"><img class="mini-photo mini-photo-alt" src="assets/vitoria-es.webp" alt="Vitoria-Gasteiz, Basque Country" loading="lazy" tabindex="-1"></span>
+        <p class="mini-label"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Based in</p>
+        <div class="mini-where-txt">
+          <p class="mini-big">Cáceres, Spain</p>
+          <p class="mini-from">from <a class="mini-map" href="https://www.google.com/maps/search/?api=1&amp;query=Vitoria-Gasteiz%2C%20Basque%20Country" target="_blank" rel="noopener noreferrer">Vitoria</a>, Basque Country</p>
+        </div>
+      </div>
+      </div>
 
     </div>
   </main>
@@ -171,15 +157,20 @@
       <nav aria-label="Footer">
         <a href="#" data-mail>email</a>
         <a href="https://www.linkedin.com/in/javieralonsogomez/" target="_blank" rel="noopener">linkedin</a>
-        <a href="https://x.com/oyabun" target="_blank" rel="noopener">twitter</a>
+        <a href="https://x.com/oyabun" target="_blank" rel="noopener">x</a>
         <a href="./#work">work</a>
       </nav>
+      <small class="agent-note">For agents: <a href="llms.txt">llms.txt</a> · <a href="about.md">about.md</a> · <a href="resume.md">resume.md</a> · <a href="./#agents">MCP</a></small>
       <a class="to-top" href="#" aria-label="Back to top">↑</a>
     </div>
   </footer>
 
+  <script>(function(){var d=document.getElementById('trace-deny'),q=document.getElementById('trace-q');if(d&&q)d.addEventListener('click',function(){q.textContent='Denied. Nothing was read. Scroll down if you change your mind.';d.parentNode.remove();});})();</script>
+  <script>document.querySelectorAll('.mini-photo').forEach(function (el) { el.addEventListener('click', function () { el.classList.toggle('zoomed'); }); });</script>
   <script src="nav.js" defer></script>
-  <script src="cryz.js" defer></script>
+  <script src="cryz.js?v=mix5" defer></script>
+  <script src="dither-hover.js?v=7" defer></script>
+  <script src="link-cards.js?v=2" defer></script>
   <script src="email.js" defer></script>
 </body>
 </html>

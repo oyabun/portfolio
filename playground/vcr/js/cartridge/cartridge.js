@@ -136,7 +136,7 @@
   const ppm = () => ZOOMS[zoomIdx] / 1000; // px per ms
   const pad = (n, w = 2) => String(n).padStart(w, '0');
   function fmtClock(ms) { const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return h ? h + ':' + pad(m) + ':' + pad(s % 60) : pad(m) + ':' + pad(s % 60); }
-  function fmtMs(ms) { if (ms == null) return '—'; if (ms < 1000) return Math.round(ms) + 'ms'; if (ms < 60000) return (ms / 1000).toFixed(ms < 10000 ? 1 : 0) + 's'; return Math.floor(ms / 60000) + 'm' + pad(Math.round((ms % 60000) / 1000)) + 's'; }
+  function fmtMs(ms) { if (ms == null) return '-'; if (ms < 1000) return Math.round(ms) + 'ms'; if (ms < 60000) return (ms / 1000).toFixed(ms < 10000 ? 1 : 0) + 's'; return Math.floor(ms / 60000) + 'm' + pad(Math.round((ms % 60000) / 1000)) + 's'; }
   const oneLine = (s) => String(s || '').replace(/\s+/g, ' ').trim();
   function lastLE(arr, t) { let lo = 0, hi = arr.length - 1, ans = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (arr[m].t <= t) { ans = m; lo = m + 1; } else hi = m - 1; } return ans; }
 

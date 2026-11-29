@@ -19,7 +19,7 @@
     const rel = (p) => (R.cwd && p.startsWith(R.cwd + '/') ? p.slice(R.cwd.length + 1) : p);
     const start = new Date(R.start);
     const when = isNaN(start) ? '' : start.toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-    const models = T.models.map(([m]) => m).join(', ') || R.model || '—';
+    const models = T.models.map(([m]) => m).join(', ') || R.model || '-';
     const empty = (what) => '<p class="rp-empty">' + what + '</p>';
     const row = (i, cells, cls) => '<button class="rp-row' + (cls ? ' ' + cls : '') + '" data-i="' + i + '" title="Go to this moment">' + cells + '</button>';
     const maxCalls = Math.max(1, ...R.tools.map((t) => t.calls));

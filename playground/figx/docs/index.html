@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Figx — Open .fig files, the cute way.</title>
+  <title>Figx · Open .fig files, the cute way.</title>
   <link rel="icon" type="image/png" href="assets/fig.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -232,7 +232,7 @@
       <h1 class="hero-title">Open .fig files, the cute way.</h1>
       <p class="hero-sub">
         Figx helps you read and extract layers, components, variables,<br />
-        styles, assets and metadata from your .fig design files — locally, in your browser.
+        styles, assets and metadata from your .fig design files, locally, in your browser.
       </p>
 
       <div class="drop-wrap">
@@ -464,7 +464,7 @@
         <h2>Works over a plain CLI.</h2>
         <p>
           Wire Figx into any agent pipeline with pipes, flags and JSON on
-          stdout. No MCP servers, no plugins — nothing to install in your
+          stdout. No MCP servers, no plugins, nothing to install in your
           editor. If it can run a command, it can read a .fig file.
         </p>
       </div>
@@ -1417,8 +1417,8 @@
         body.innerHTML = '<div class="tp-empty">Click an element on the canvas or in Layers to inspect it.</div>';
         return;
       }
-      body.appendChild(propRow('Name', selectedNode.name || '—'));
-      body.appendChild(propRow('Type', selectedNode.type || '—'));
+      body.appendChild(propRow('Name', selectedNode.name || '-'));
+      body.appendChild(propRow('Type', selectedNode.type || '-'));
       if (selectedBox) {
         const r = (n) => Math.round(n * 10) / 10;
         body.appendChild(propRow('Position', r(selectedBox.x) + ', ' + r(selectedBox.y)));

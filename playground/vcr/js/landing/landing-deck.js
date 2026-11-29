@@ -78,7 +78,7 @@
       card('--c-skill', 'Skills', R.skills.reduce((a, s) => a + s[1], 0), 'skill calls', R.skills.length ? '<p class="inv-chips">' + R.skills.map(([n, c]) => '<span>' + esc(n) + ' ×' + c + '</span>').join('') + '</p>' : none('None in this tape.')),
       card('--c-other', 'MCP calls', R.mcp.reduce((a, m) => a + m.calls, 0), R.mcp.length + ' servers', R.mcp.length ? list(R.mcp.slice(0, 3).map((m) => '<b>' + esc(m.server) + '</b> ×' + m.calls)) : none('None in this tape. Every MCP server and tool it calls shows here.')),
       card('--err', 'Errors', R.errors.length, R.errors.length ? 'failed calls' : 'nothing failed', pager('errors', R.errors, (x) => '<b>' + esc(x.tool) + '</b> <code>' + esc(x.input) + '</code>' + (x.result ? '<em>' + esc(x.result) + '</em>' : ''))),
-      card('--c-edit', 'Slowest calls', R.slow[0] ? dhm(R.slow[0].dur) : '—', 'the longest one', pager('slow', R.slow, (x) => '<b>' + esc(x.tool) + '</b> ' + dhm(x.dur) + ' <code>' + esc(x.input) + '</code>')),
+      card('--c-edit', 'Slowest calls', R.slow[0] ? dhm(R.slow[0].dur) : '-', 'the longest one', pager('slow', R.slow, (x) => '<b>' + esc(x.tool) + '</b> ' + dhm(x.dur) + ' <code>' + esc(x.input) + '</code>')),
       card('--c-cost', 'Tokens &amp; cost', '$' + T.cost.toFixed(2), tokn(T.input) + ' in · ' + tokn(T.out) + ' out', list(['cache hit <b>' + Math.round(T.cacheHit * 100) + '%</b>', 'peak context <b>' + tokn(T.peakContext) + '</b>', T.responses + ' responses from <b>' + esc(T.models.map((m) => m[0]).join(', ') || R.model) + '</b>'])),
       card('--ink-3', 'Time', dhm(R.duration), 'long', list([dhm(R.time.active) + ' working', dhm(R.time.idle) + ' idle' + (R.time.longestIdle.ms ? ', the longest stretch ' + dhm(R.time.longestIdle.ms) : '')])),
     ].join('');

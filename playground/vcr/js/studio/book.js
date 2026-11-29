@@ -120,8 +120,8 @@
         acc('bkExt', 'Skills &amp; MCP', 'nExt') + acc('bkWeb', 'Web', 'nWeb') + acc('bkSlow', 'Slowest call', 'nSlow') +
       '</section>' +
       '<section class="bk-facts">' +
-        '<div><span>Model</span><b>' + esc(TAPE.model || '—') + '</b></div><div><span>Source</span><b title="' + esc(TAPE.source) + '">' + esc(TAPE.source || '—') + '</b></div>' +
-        '<div><span>Started</span><b>' + esc(TAPE.start ? new Date(TAPE.start).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : '—') + '</b></div>' +
+        '<div><span>Model</span><b>' + esc(TAPE.model || '-') + '</b></div><div><span>Source</span><b title="' + esc(TAPE.source) + '">' + esc(TAPE.source || '-') + '</b></div>' +
+        '<div><span>Started</span><b>' + esc(TAPE.start ? new Date(TAPE.start).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : '-') + '</b></div>' +
         '<div><span>Length</span><b>' + fmtClock(DUR) + '</b></div>' +
         '<div><span>Active so far</span><b id="bkActive">—</b></div><div><span>Idle so far</span><b id="bkIdle">—</b></div>' +
         '<div><span>Responses</span><b>' + NR + '</b></div><div><span>Events</span><b>' + EV.length + '</b></div>' +
@@ -225,7 +225,7 @@
     const count = (id, v, bad) => { const el = $(id); el.textContent = v; el.classList.toggle('bad', !!bad); };
     count('nErr', R.errors.length, R.errors.length); count('nCmd', R.commands.count); count('nFiles', R.files.length);
     count('nExt', R.skills.reduce((a, x) => a + x[1], 0) + R.mcp.reduce((a, m) => a + m.calls, 0)); count('nWeb', R.urls.length + R.searches.length);
-    const sl = R.slow[0]; count('nSlow', sl ? fmtDur(sl.dur) : '—');
+    const sl = R.slow[0]; count('nSlow', sl ? fmtDur(sl.dur) : '-');
     $('bkErrList').innerHTML = R.errors.length ? rows(R.errors.slice(-3).reverse().map((e) => '<li><button data-seek="' + e.i + '"><em>' + fmtClock(e.t) + '</em><b>' + esc(e.tool) + '</b> ' + esc(e.input) + '</button></li>')) : none('Nothing has failed.');
     // every command so far, newest first, each a jump to its moment; the program chips filter them (again: all)
     const progs = R.commands.programs.map(([p2]) => p2);

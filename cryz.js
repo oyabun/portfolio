@@ -1,12 +1,14 @@
-/* CRYZ mode — a side panel of style switches. Prefs live in localStorage and
+/* CRYZ mode: a side panel of style switches. Prefs live in localStorage and
    apply as classes/attributes on <html>; every page that loads cryz.js gets the panel. */
 (function () {
   'use strict';
   var KEY = 'cryz-prefs';
-  var SKINS_ENABLED = false; /* Theme (skins) row hidden for now; flip to true to show */
+  var SKINS_ENABLED = true; /* Design row: Bento (original) / Minimal */
   var TOGGLES = [
     { id: 'field', label: 'Dusk field', def: false },
-    { id: 'mono', label: 'Monochrome', def: false }
+    { id: 'lens', label: 'Pixel lens', def: false },
+    { id: 'roles', label: 'Role animation', def: false }, /* the rotating role in the home page headline */
+    { id: 'cards', label: 'Link cards', def: true }       /* the mini cards that appear when hovering some links */ /* the dither lens that follows the pointer over images (dither-hover.js) */
   ];
   var THEMES = [
     { id: 'system', label: 'System', icon: '<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>' },
@@ -22,10 +24,8 @@
     { id: 'violet', label: 'Violet', dot: '#7c5cff' }
   ];
   var SKINS = [
-    { id: 'bento', label: 'Bento (default)', icon: '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/>' },
-    { id: 'os', label: 'OS / Desktop', icon: '<rect x="3" y="4" width="18" height="13" rx="2"/><line x1="9" x2="15" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/><circle cx="6.2" cy="7.2" r="0.9" fill="currentColor" stroke="none"/>' },
-    { id: 'terminal', label: 'Terminal', icon: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6.5 9 3 3-3 3"/><line x1="12" x2="17.5" y1="15" y2="15"/>' },
-    { id: 'halftone', label: 'Halftone', icon: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="8" r="0.8" fill="currentColor" stroke="none"/><circle cx="16" cy="8" r="0.5" fill="currentColor" stroke="none"/><circle cx="8" cy="12" r="0.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="0.8" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="16" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="16" r="0.8" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="0.5" fill="currentColor" stroke="none"/>' }
+    { id: 'bento', label: 'Bento', icon: '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/>' },
+    { id: 'minimal', label: 'Minimal', icon: '<line x1="5" x2="19" y1="7" y2="7"/><line x1="5" x2="19" y1="12" y2="12"/><line x1="5" x2="13" y1="17" y2="17"/>' }
   ];
   var FIELD_DEFAULTS = { pixel: 4, noise: 1, levels: 7, speed: 1, curve: 1.35, top: 1.08, pos: -34, opacity: 0.25, color: 'default' };
   var FIELD_COLORS = [['default', 'Default (accent)'], ['#ea3f8b', 'Hibiscus'], ['#ff6b4a', 'Coral'], ['#f5a623', 'Amber'], ['#6b9b37', 'Moss'], ['#14b8a6', 'Teal'], ['#3b82f6', 'Ocean'], ['#8b5cf6', 'Violet'], ['#8e8e96', 'Mono']];
@@ -60,8 +60,11 @@
 
   function apply() {
     var h = document.documentElement;
-    h.classList.toggle('cryz-mono', !!state.mono);
     h.classList.toggle('cryz-field', state.field);
+    h.classList.toggle('cryz-lens', state.lens === true);
+    h.classList.toggle('cryz-roles', state.roles === true);
+    h.classList.toggle('cryz-no-cards', state.cards === false);
+    document.dispatchEvent(new CustomEvent('cryzprefs'));
     h.classList.toggle('cryz-no-tilt', state.tilt === false);
     h.classList.toggle('cryz-no-hero-bg', state.heroBg === false);
     h.classList.toggle('cryz-no-hero-icons', state.heroIcons === false);
@@ -118,7 +121,7 @@
     sRow.className = 'cryz-seg-row cryz-dd-row';
     var sLab = document.createElement('span');
     sLab.className = 'cryz-seg-label';
-    sLab.textContent = 'Theme';
+    sLab.textContent = 'Design';
     sDD = document.createElement('div');
     sDD.className = 'cryz-dd';
     sDDBtn = document.createElement('button');
@@ -154,12 +157,6 @@
 
     var tuneRow = null;
     TOGGLES.forEach(function (p) {
-      if (p.id === 'mono') {
-        var sep = document.createElement('div');
-        sep.className = 'cryz-sep';
-        sep.setAttribute('role', 'separator');
-        panel.appendChild(sep);
-      }
       var row = document.createElement('label');
       row.className = 'cryz-row';
       var txt = document.createElement('span');
@@ -188,7 +185,7 @@
       }
     });
 
-    /* accent: monochrome + single accent colour, in an icon dropdown */
+    /* accent: single accent colour, in an icon dropdown */
     var aRow = document.createElement('div');
     aRow.className = 'cryz-seg-row cryz-dd-row';
     var aLab = document.createElement('span');

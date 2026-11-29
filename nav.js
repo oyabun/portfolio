@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Mobile hamburger: collapse the primary nav into a toggle below the
-  // hamburger breakpoint. Progressive enhancement — without JS the nav stays
+  // hamburger breakpoint. Progressive enhancement: without JS the nav stays
   // wrapped and visible (no links lost).
   var inner = document.querySelector(".top-inner");
   var nav = inner && inner.querySelector("nav");
@@ -26,7 +26,7 @@
   else inner.appendChild(btn);
 
   // nav before the button in layout order is not required; keep source order:
-  // wordmark (left) — nav (menu) — btn (right) is handled by CSS flex order.
+  // wordmark (left), nav (menu), btn (right) is handled by CSS flex order.
   inner.appendChild(nav);
 
   function close() {

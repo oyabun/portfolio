@@ -355,7 +355,7 @@
         const x = 60 + (i % 3) * 580, y = 176 + Math.floor(i / 3) * 140;
         g.fillStyle = '#7d786f'; g.font = '700 24px "JetBrains Mono"'; g.letterSpacing = '5px'; g.fillText(k, x, y);
         g.letterSpacing = '0px'; g.fillStyle = '#E6E1D6'; g.font = '500 40px "JetBrains Mono"';
-        let val = String(v == null || v === '' ? '—' : v); while (g.measureText(val).width > 540 && val.length > 4) val = val.slice(0, -2);
+        let val = String(v == null || v === '' ? '-' : v); while (g.measureText(val).width > 540 && val.length > 4) val = val.slice(0, -2);
         g.fillText(val, x, y + 50);
       });
       // the barcode: every event of the session where it happened, failed calls in red

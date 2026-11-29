@@ -16,6 +16,14 @@
     }
   }
   document.addEventListener("click", function (e) {
+    var c = e.target && e.target.closest ? e.target.closest("[data-copy-mail]") : null;
+    if (c) {
+      var label = c.innerHTML;
+      var done = function () { c.classList.add("done"); c.textContent = "Copied"; setTimeout(function () { c.classList.remove("done"); c.innerHTML = label; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(done, function () { window.prompt("Email", addr); });
+      else window.prompt("Email", addr);
+      return;
+    }
     var a = e.target && e.target.closest ? e.target.closest("a[data-mail]") : null;
     if (!a) return;
     if (!/^mailto:/.test(a.getAttribute("href") || "")) {

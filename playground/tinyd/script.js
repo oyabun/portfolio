@@ -81,7 +81,7 @@ function buildHeroFrame() {
 
   const rows = [
     { sel: true, dot: dY, name: "focused_jemison", img: "mlinarik/min…",      cpu: "--",    mem: "--",   ports: "19132/udp" },
-    {            dot: dR, name: "infallible_sam…", img: "payments-service",   cpu: "--",    mem: "--",   ports: "—" },
+    {            dot: dR, name: "infallible_sam…", img: "payments-service",   cpu: "--",    mem: "--",   ports: "--" },
     {            dot: dO, name: "user-api-demo",   img: "python:3.12-slim",   cpu: "--",    mem: "--",   ports: "8000→8000" },
     {            dot: dO, name: "redis-demo",      img: "redis:7-alpine",     cpu: "--",    mem: "--",   ports: "6379→6379" },
     {            dot: dG, name: "nginx-proxy",     img: "nginx:latest",       cpu: "2.3%",  mem: "128M", ports: "80→8080" },
@@ -143,7 +143,7 @@ const demoData = {
     align: ["", "l", "l", "r", "r", "l"],
     rows: [
       ["yellow", "focused_jemison", "mlinarik/minecraft-bedrock-server", "--", "--", "19132/udp"],
-      ["red", "infallible_sammet", "payments-service:2.4.1", "--", "--", "—"],
+      ["red", "infallible_sammet", "payments-service:2.4.1", "--", "--", "--"],
       ["hollow", "user-api-demo", "python:3.12-slim", "--", "--", "8000→8000"],
       ["hollow", "redis-demo", "redis:7-alpine", "--", "--", "6379→6379"],
       ["green", "nginx-proxy", "nginx:latest", "2.3%", "128MB", "80→8080, 443→8443"],
@@ -182,7 +182,7 @@ const demoData = {
       ["green", "app-data", "local", "nginx-proxy, api-server", "2d ago"],
       ["green", "postgres-vol", "local", "payments-service", "1w ago"],
       ["green", "redis-cache-data", "local", "redis-demo", "1w ago"],
-      ["hollow", "tmp-backup", "local", "—", "3w ago"],
+      ["hollow", "tmp-backup", "local", "--", "3w ago"],
     ],
     selected: 0,
   },
@@ -192,8 +192,8 @@ const demoData = {
     rows: [
       ["green", "bridge", "bridge", "172.17.0.0/16", "local"],
       ["green", "app-network", "bridge", "172.18.0.0/16", "local"],
-      ["hollow", "host", "host", "—", "local"],
-      ["hollow", "none", "null", "—", "local"],
+      ["hollow", "host", "host", "--", "local"],
+      ["hollow", "none", "null", "--", "local"],
     ],
     selected: 1,
   },

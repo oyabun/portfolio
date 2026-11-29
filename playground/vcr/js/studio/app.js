@@ -48,7 +48,7 @@
     return (h ? h + ':' + pad(Math.floor(s / 60) % 60) : pad(Math.floor(s / 60))) + ':' + pad(s % 60);
   }
   function fmtDur(ms) {
-    if (ms == null || isNaN(ms)) return '—';
+    if (ms == null || isNaN(ms)) return '-';
     if (ms < 1000) return Math.round(ms) + 'ms';
     if (ms < 60000) return (ms / 1000).toFixed(ms < 10000 ? 2 : 1) + 's';
     const m = Math.floor(ms / 60000);
@@ -837,8 +837,8 @@
     const badge = $('#monBadge');
     if (!e) {
       monContent.innerHTML = '<div class="empty-stage"><b>' + esc(TAPE.title || 'Session') + '</b>Press Space to roll tape</div>';
-      lowerThird.innerHTML = ''; badge.textContent = '—'; M.prog = M.el = M.lt = null;
-      $('#monIndex').textContent = '—';
+      lowerThird.innerHTML = ''; badge.textContent = '-'; M.prog = M.el = M.lt = null;
+      $('#monIndex').textContent = '-';
       stage.dataset.kind = '';
       return;
     }
@@ -932,7 +932,7 @@
       (e.kind === 'tool' ? ' · ' + (e.err ? '◆ error' : 'ok') : '') + '</span></summary><div class="meta-grid">' +
       cell('Event', '#' + (idx + 1) + ' / ' + EV.length) + cell('Start', fmtTC(e.t)) + cell('End', fmtTC(e.end)) +
       cell(e.kind === 'tool' ? 'Duration' : 'On screen', span) +
-      cell('Wall clock', isNaN(wall) ? '—' : wall.toLocaleTimeString()) +
+      cell('Wall clock', isNaN(wall) ? '-' : wall.toLocaleTimeString()) +
       (e.kind === 'tool' ? cell('Status', e.err ? '◆ ERROR' : 'OK', e.err ? 'bad' : 'ok') : '') + '</div></details>';
     const r = respFor(e);
     if (r) {
@@ -1212,7 +1212,7 @@
     $('#btnOut').classList.toggle('set', S.loopOut != null);
     $('#btnClearMarks').setAttribute('aria-pressed', String(S.loopOn));
     $('#btnClearMarks').disabled = S.loopIn == null && S.loopOut == null;
-    $('#loopLen').textContent = S.loopIn != null && S.loopOut != null ? fmtDur(S.loopOut - S.loopIn) : '—';
+    $('#loopLen').textContent = S.loopIn != null && S.loopOut != null ? fmtDur(S.loopOut - S.loopIn) : '-';
     $('#loopMod').classList.toggle('on', S.loopOn);
     D.comp = true;
   }

@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  // resume-live.js — hydrates resume.html from data/resume.json at view time,
+  // resume-live.js: hydrates resume.html from data/resume.json at view time,
   // and renders an ATS-safe single-column view when ?format=ats is present.
   // The static markup stays as the no-JS fallback.
 
@@ -44,6 +44,12 @@
     return d.innerHTML;
   }
 
+  // "Metrist.io (Ceased Operations)" -> the name, plus the note as a small quiet tag
+  function company(name) {
+    var m = String(name || "").match(/^(.*?)\s*\((.*)\)\s*$/);
+    return m ? esc(m[1]) + ' <span class="cv-tag">' + esc(m[2]) + '</span>' : esc(name);
+  }
+
   function dates(job) {
     var s = (job.startDate || "").trim(), e = (job.endDate || "").trim();
     if (s && e) return s + " - " + e;
@@ -66,7 +72,7 @@
       data.work.forEach(function (job, i) {
         var cls = "cv-job" + (i === 0 ? " now" : "");
         htmlOut += '<article class="' + cls + '">' +
-          '<div class="cv-job-top"><h3>' + esc(job.name) + '</h3>' +
+          '<div class="cv-job-top"><h3>' + company(job.name) + '</h3>' +
           '<span class="cv-dates">' + esc(dates(job) || job.location || "Remote") + '</span></div>' +
           '<p class="cv-role">' + esc(job.position) + '</p><ul>';
         (job.highlights || []).forEach(function (h) { htmlOut += "<li>" + esc(h) + "</li>"; });
@@ -86,7 +92,9 @@
     out.push("<h1>" + esc(b.name) + "</h1>");
     out.push('<p class="label">' + esc(b.label) + "</p>");
     var contact = [];
-    if (b.email) contact.push('<a href="mailto:' + esc(b.email) + '">' + esc(b.email) + "</a>");
+    /* the address is stored as "name [at] domain [dot] tld" so it is not harvestable from the JSON */
+    var mail = b.email ? String(b.email).replace(' [at] ', '@').replace(' [dot] ', '.') : '';
+    if (mail) contact.push('<a href="mailto:' + esc(mail) + '">' + esc(mail) + "</a>");
     if (b.url) contact.push(esc(b.url));
     (b.profiles || []).forEach(function (p) { contact.push(esc(p.network) + ": " + esc(p.url)); });
     if (b.location) contact.push(esc(b.location));
@@ -110,20 +118,20 @@
     if (data.education && data.education.length) {
       out.push("<h2>Education</h2><div class=\"section\">");
       data.education.forEach(function (e) {
-        out.push('<div class="two-line">' + esc(e.institution) + " — " + esc(e.studyType) + "</div>");
+        out.push('<div class="two-line">' + esc(e.institution) + " · " + esc(e.studyType) + "</div>");
       });
       out.push("</div>");
     }
     if (data.volunteer && data.volunteer.length) {
       out.push("<h2>Community &amp; Speaking</h2><div class=\"section\">");
       data.volunteer.forEach(function (v) {
-        out.push('<div class="two-line"><b>' + esc(v.position) + "</b> — " + esc(v.organization) + "</div>");
+        out.push('<div class="two-line"><b>' + esc(v.position) + "</b> · " + esc(v.organization) + "</div>");
         if (v.summary) out.push('<p class="two-line">' + esc(v.summary) + "</p>");
       });
       out.push("</div>");
     }
 
-    document.title = b.name + " — Resume";
+    document.title = b.name + " · Resume";
     document.body.innerHTML =
       '<style>' + css + "</style>" +
       '<div style="max-width:820px;margin:0 auto">' + out.join("") + "</div>" +

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Javier Alonso · Resume</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* The print sheet behind the PDF download. Same data as resume.html
+       (data/resume.json), laid out for A4 in the Minimal design: one quiet
+       column, no cards, small headings, rows on hairlines. */
+    @page { size: A4; margin: 18mm 22mm 16mm; }
+    :root { --ink: #1c1c1f; --mut: #77777f; --line: #e9e8e5; --acc: #ea3f8b; }
+    * { box-sizing: border-box; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 400 8.6pt/1.6 Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    .sheet { max-width: 166mm; margin: 0 auto; }
+    @media screen { body { background: #f1f1ef; } .sheet { background: #fff; margin: 24px auto; padding: 18mm 22mm; max-width: 210mm; box-shadow: 0 20px 50px -30px #0006; } }
+    a { color: inherit; text-decoration: none; }
+    p, h1, h2, h3, ul { margin: 0; padding: 0; }
+    ul { list-style: none; }
+
+    .who img { width: 42px; height: 42px; border-radius: 50%; }
+    h1 { font-size: 12.5pt; font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; margin-top: 14px; }
+    .label { color: var(--mut); }
+    .summary { margin-top: 12px; color: var(--mut); max-width: 128mm; }
+
+    h2 { font-size: 8.6pt; font-weight: 500; margin: 30px 0 10px; break-after: avoid; }
+    .row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 5px 0; border-top: 1px solid var(--line); }
+    .row:last-child { border-bottom: 1px solid var(--line); }
+    .row b { font-weight: 500; }
+    .row span { color: var(--mut); text-align: right; }
+
+    .job { padding: 10px 0 11px; border-top: 1px solid var(--line); break-inside: avoid; }
+    .job:last-of-type { border-bottom: 1px solid var(--line); }
+    .job header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .job h3 { font-size: 8.6pt; font-weight: 500; }
+    .job h3 small { font-size: 7.4pt; font-weight: 400; color: var(--mut); margin-left: 6px; }
+    .job time { color: var(--mut); font-size: 7.8pt; white-space: nowrap; }
+    .job .role { color: var(--acc); }
+    .job ul { margin-top: 5px; }
+    .job li { position: relative; padding-left: 12px; margin-top: 3px; color: #4a4a51; }
+    .job li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 5px; border-top: 1px solid var(--mut); }
+
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14mm; }
+    .kv li { padding: 6px 0; border-top: 1px solid var(--line); break-inside: avoid; }
+    .kv li:last-child { border-bottom: 1px solid var(--line); }
+    .kv b { font-weight: 500; }
+    .kv span, .kv p { color: var(--mut); }
+
+    footer { display: flex; justify-content: space-between; margin-top: 30px; color: var(--mut); font-size: 7.4pt; }
+  </style>
+</head>
+<body>
+  <div class="sheet" id="sheet"></div>
+  <script>
+    (function () {
+      "use strict";
+      function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
+      function dates(j) {
+        var s = (j.startDate || "").trim(), e = (j.endDate || "").trim();
+        if (s && e) return s + "–" + e;
+        if (s) return s + "–now";
+        return "";
+      }
+      // "Metrist.io (Ceased Operations)" -> name plus a small mono tag
+      function company(n) {
+        var m = String(n || "").match(/^(.*?)\s*\((.*)\)\s*$/);
+        return m ? esc(m[1]) + '<small>' + esc(m[2]) + '</small>' : esc(n);
+      }
+      function bare(u) { return String(u || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""); }
+
+      fetch("data/resume.json", { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(render)
+        .then(function () { return document.fonts && document.fonts.ready; })
+        .then(function () {
+          document.documentElement.setAttribute("data-ready", "1");
+          if (/[?&]print\b/.test(location.search)) window.print();
+        });
+
+      function render(d) {
+        var b = d.basics || {};
+        var mail = b.email ? String(b.email).replace(" [at] ", "@").replace(" [dot] ", ".") : "";
+        var contact = [["Email", mail, "mailto:" + mail], ["Web", bare(b.url), b.url]];
+        (b.profiles || []).forEach(function (p) { contact.push([p.network, bare(p.url), p.url]); });
+        contact.push(["Based", String(b.location || "").split(" · ")[0], ""]);
+
+        var h = "";
+        h += '<div class="who"><img src="assets/memoji.webp" alt=""></div>';
+        h += '<h1>' + esc(b.name) + '</h1><p class="label">' + esc(b.label) + '</p>';
+        h += '<p class="summary">' + esc(b.summary) + '</p>';
+
+        h += '<h2>Contact</h2>' + contact.filter(function (c) { return c[1]; }).map(function (c) {
+          var v = c[2] ? '<a href="' + esc(c[2]) + '">' + esc(c[1]) + '</a>' : esc(c[1]);
+          return '<div class="row"><b>' + esc(c[0]) + '</b><span>' + v + '</span></div>';
+        }).join("");
+
+        h += '<h2>Experience</h2>';
+        (d.work || []).forEach(function (j) {
+          h += '<div class="job"><header><h3>' + company(j.name) + '</h3><time>' + esc(dates(j)) + '</time></header>' +
+               '<p class="role">' + esc(j.position) + '</p>' +
+               (j.summary ? '<p>' + esc(j.summary) + '</p>' : '') +
+               '<ul>' + (j.highlights || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>';
+        });
+
+        h += '<div class="cols"><div><section><h2>Skills</h2><ul class="kv">' +
+             (d.skills || []).map(function (s) { return '<li><b>' + esc(s.name) + '</b><p>' + esc((s.keywords || []).join(" · ")) + '</p></li>'; }).join("") +
+             '</ul></section></div><div><section><h2>Community</h2><ul class="kv">' +
+             (d.volunteer || []).map(function (v) {
+               return '<li><b>' + esc(v.position) + '</b> <span>' + esc(v.organization) + '</span>' + (v.summary ? '<p>' + esc(v.summary) + '</p>' : '') + '</li>';
+             }).join("") +
+             '</ul></section><section><h2>Education</h2><ul class="kv">' +
+             (d.education || []).map(function (e) { return '<li><b>' + esc(e.studyType) + '</b> <span>' + esc(e.institution) + '</span></li>'; }).join("") +
+             '</ul></section></div></div>';
+
+        h += '<footer><span>' + esc(b.name) + ' · oyabun</span><span>' + esc(bare(b.url)) + '</span></footer>';
+        document.getElementById("sheet").innerHTML = h;
+      }
+    })();
+  </script>
+</body>
+</html>

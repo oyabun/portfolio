@@ -23,14 +23,14 @@
       what: 'Replay Claude Code and Codex sessions like a tape: every prompt, tool call, token and dollar on a scrubbable timeline.',
       why: 'We let agents run whole sessions and, honestly, review almost none of it, even outside YOLO mode. When you do want to understand what happened, the raw log is no help.',
       learn: 'Whether a familiar video-editor metaphor can bring light to that complexity: are my skills being used, are those MCPs I added earning their keep, and why did it take so long, navigated in a meaningful way.',
-      learned: 'A timeline you can scrub and a dollar-per-second readout made opaque sessions legible. What felt like a 2-minute run took 4 minutes and $0.83, and the tape showed exactly where.',
+      learned: 'That my sandboxed agents were having problems I was not aware of. VCR is a visibility tool, not an everyday tool: you open it when something feels off. So I also built a specific interface for agents in the CLI, so they read the same information for me, take corrective measures and warn me when something is off. And the tape shows how well you prompt: where a vague request cost you time and tokens.',
       thanks: 'The original idea and the inspiration for VCR belong to <a href="https://www.linkedin.com/in/ivanpedrazas" target="_blank" rel="noopener">Ivan Pedrazas</a>.' },
     { name: 'Figx', type: 'Web', path: 'figx/docs/',
-      desc: '.fig viewer', tags: ['TypeScript', 'reverse engineering', 'SVG rendering'],
+      desc: '.fig viewer', tags: ['TypeScript', 'offline', 'SVG rendering'],
       what: 'An offline .fig viewer that decodes Figma’s binary format and renders the scene graph to SVG, with a token inspector.',
       why: 'Designers are moving toward the terminal because of Claude Code and friends. I wanted to give them a way to explore their own Figma files there, without an account, the cloud, or a plugin in between.',
-      learn: 'How Figma’s proprietary format actually packs layers and tokens, and what good UX looks like for a designer inside a command line.',
-      learned: 'That a binary format is mostly UX decisions made years ago. Decoding .fig taught me which parts of a design file designers actually need, and which are tooling baggage.' },
+      learn: 'Two questions. Can I build a tool that reduces vendor lock-in, so your design files stay readable without the vendor? And can I render rich UIs from the CLI?',
+      learned: 'Yes to both. A .fig file can be opened without an account or the cloud, and I built a browser-based renderer that lets you see Figma files from the command line. Decoding .fig also showed me which parts of a design file designers actually need, and which are tooling baggage.' },
     { name: 'TUI.Studio', type: 'Tool', path: 'tui-studio/',
       desc: 'TUI editor', tags: ['desktop app', 'terminal UX', 'design tooling'],
       what: 'A Figma-like visual editor for terminal UIs, with a neon-glass component kit built for the occasion.',
@@ -41,10 +41,12 @@
       desc: 'container TUI', tags: ['Go', 'TUI', 'Docker'],
       what: 'A tiny TUI for your containers: manage images, containers and volumes straight from the terminal.',
       why: 'I live in the terminal and wanted Docker under control without leaving it or opening a heavy GUI.',
-      learn: 'How much of Docker’s value fits into a fast, keyboard-first CLI that adapts to your light or dark terminal.',
-      learned: 'That terminal tools win on feel, not feature count. The hard part was never the Docker API, it was making keyboard flow and color survive every terminal theme.' },
+      learn: 'How to build a TUI that survives harsh environments. The terminal panel inside JetBrains or VS Code is a small window with very few columns and rows, and that limits which patterns you can use at all.',
+      learned: 'How to be minimal and still keep the basics of good UX and of a good CLI. When space is that tight, every element has to earn its place, and the keyboard flow and the colors still have to hold in any terminal theme.' },
+    { name: 'Dibujandocharlas', type: 'Site', path: '#dibujandocharlas', desc: 'sketchnotes', noPage: true },
     { name: 'Conveyor', type: 'Plugin', path: '#conveyor', desc: 'Figma plugin', noPage: true },
-    { name: 'Crane', type: 'Plugin', path: '#crane', desc: 'Figma plugin', noPage: true }
+    { name: 'Crane', type: 'Plugin', path: '#crane', desc: 'Figma plugin', noPage: true },
+    { name: 'Loom', type: 'Plugin', path: '#loom', desc: 'Figma plugin', noPage: true }
   ];
   var cur = null;
   for (var i = 0; i < DEMOS.length; i++) if (DEMOS[i].name === name) cur = DEMOS[i];
@@ -142,7 +144,8 @@
   ].join('\n');
   document.head.appendChild(style);
 
-  var menu = DEMOS.map(function (d) {
+  /* the menu lists only the projects with a page to preview; the rest are reached from "All playground" */
+  var menu = PAGES.map(function (d) {
     var on = d === cur;
     return '<a class="pgc-item' + (on ? ' cur' : '') + '" role="menuitem" href="' + P + d.path + '"' + (on ? ' aria-current="page"' : '') + '>' + d.name + '<span class="t">' + d.desc + '</span></a>';
   }).join('') + '<a class="pgc-item pgc-all" role="menuitem" href="' + catalog + '">All playground<span class="t">&rarr;</span></a>';

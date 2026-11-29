@@ -1,21 +1,20 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <script>(function(){try{var p=JSON.parse(localStorage.getItem('cryz-prefs'))||{};var e=document.documentElement;e.setAttribute('data-theme',p.theme||'system');e.setAttribute('data-accent',p.accent||'pink');if(p.mono)e.classList.add('cryz-mono');if(p.field)e.classList.add('cryz-field');if(p.tilt===false)e.classList.add('cryz-no-tilt');if(p.heroBg!==true)e.classList.add('cryz-no-hero-bg');if(p.heroIcons!==true)e.classList.add('cryz-no-hero-icons');}catch(_){}})();</script>
-  <script>(function(){try{if(localStorage.getItem('work-unlocked')!=='1')document.documentElement.classList.add('work-locked');}catch(_){document.documentElement.classList.add('work-locked');}})();</script>
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('cryz-prefs'))||{};var e=document.documentElement;e.setAttribute('data-theme',p.theme||'system');e.setAttribute('data-accent',p.accent||'pink');if(p.field)e.classList.add('cryz-field');if(p.tilt===false)e.classList.add('cryz-no-tilt');if(p.heroBg!==true)e.classList.add('cryz-no-hero-bg');if(p.heroIcons!==true)e.classList.add('cryz-no-hero-icons');}catch(_){}})();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="../favicon.ico">
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <meta name="color-scheme" content="light dark">
-  <title>CLI Design System — Javier Alonso</title>
-  <meta name="description" content="Docker CLI Design System (DDS-CLI): Docker's first system for designing CLI experiences, adopted org-wide.">
+  <title>Docker Desktop CLI Design System · Javier Alonso</title>
+  <meta name="description" content="The Docker Desktop CLI Design System, for Docker's command line: the CLI map, three principles, hints, building blocks and TUI guidelines, shipped in docker agent, docker ai and the sbx TUI.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css">
-  <script src="../themes/skin.js"></script>
+  <link rel="stylesheet" href="../style.css?v=mix65">
+  <script src="../themes/skin.js?v=mix19"></script>
 </head>
 <body>
 
@@ -26,121 +25,208 @@
       </a>
       <nav aria-label="Primary">
         <ul>
-          <li><a href="../#work">Work</a></li>
+          <li><a href="../">Home</a></li>
+          <li class="has-sub"><a href="../#work" aria-current="page">Work</a>
+            <ul class="subnav" aria-label="Selected work">
+              <li><a href="../portfolio/gordon.html">Gordon <small>AI agent</small></a></li>
+              <li><a href="../portfolio/cli-ds.html" aria-current="page">Docker CLI <small>design system</small></a></li>
+            </ul>
+          </li>
           <li class="has-sub"><a href="../playground/">Playground</a>
             <ul class="subnav" aria-label="Playground projects">
               <li><a href="../playground/vcr/">VCR <small>AI agent replay</small></a></li>
               <li><a href="../playground/figx/docs/">Figx <small>.fig viewer</small></a></li>
               <li><a href="../playground/tui-studio/">TUI.Studio <small>TUI editor</small></a></li>
               <li><a href="../playground/tinyd/">tinyd <small>container TUI</small></a></li>
+              <li><a href="../playground/#dibujandocharlas">Dibujandocharlas <small>sketchnotes</small></a></li>
               <li><a href="../playground/#conveyor">Conveyor <small>Figma plugin</small></a></li>
               <li><a href="../playground/#crane">Crane <small>Figma plugin</small></a></li>
+              <li><a href="../playground/#loom">Loom <small>Figma plugin</small></a></li>
               <li class="sub-all"><a href="../playground/">All playground <small>→</small></a></li>
             </ul>
           </li>
-          <li><a href="../about.html">About</a></li>
           <li><a href="../resume.html">Resume</a></li>
+          <li><a href="../about.html">About</a></li>
           <li><a href="#" data-mail>Contact</a></li>
-          <li><a class="cryz" href="../cryz.html" aria-label="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="c2" cx="13.5" cy="6.5" r=".5"/><circle class="c2" cx="17.5" cy="10.5" r=".5"/><circle class="c2" cx="8.5" cy="7.5" r=".5"/><circle class="c2" cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.436-.652-.436-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>theme</a></li>
+          <li><a class="cryz" href="#" aria-label="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="c2" cx="13.5" cy="6.5" r=".5"/><circle class="c2" cx="17.5" cy="10.5" r=".5"/><circle class="c2" cx="8.5" cy="7.5" r=".5"/><circle class="c2" cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.436-.652-.436-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>theme</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-    <main class="detail">
+  <main class="detail case">
     <div class="wrap">
 
-      <p class="eyebrow" style="margin-bottom:8px">Case 05 / 06 — Selected Work</p>
-      <h1>CLI Design System</h1>
-      <p class="sub">Docker&rsquo;s first CLI design system, now the organizational standard for terminal surfaces.</p>
+      <p class="eyebrow" style="margin-bottom:8px">Case 02 / 02 · Selected Work</p>
+      <h1>Docker Desktop CLI Design System</h1>
+      <p class="sub">One interface language for the terminal.</p>
 
-      <div class="leader"><b>Docker · Creator &amp; owner</b><i aria-hidden="true"></i><span class="mono">2023–</span></div>
-      <div class="leader"><b>Sam + internal design teams</b><i aria-hidden="true"></i><span class="mono">learnability · consistency</span></div>
 
-      <section aria-label="Context">
-        <h2>Context</h2>
-        <p>Docker&rsquo;s CLI grew organically: inconsistent patterns, styles and terminology across commands, with no shared system for designing terminal experiences. Every team reinvented conventions; users paid in relearning.</p>
-      </section>
-
-      <section aria-label="Research">
-        <h2>Research</h2>
-        <p>The system started with evidence, not taste. DockerCon 2023 research interviewed 10 CLI users and community captains on how they actually read and trust terminal output. In parallel, an audit of Docker's own commands catalogued the drift: inconsistent sectioning, casing, color use, and synonym churn ("service" vs "container" vs "app") across products.</p>
-        <p>The finding: users don't fear the CLI, they fear inconsistency. Every unexpected format is a small trust tax.</p>
-      </section>
-
-      <section aria-label="Conceptualization">
-        <h2>Conceptualization</h2>
-        <p>The first draft (27 Mar 2023) turned the research into a system: command anatomy, section and hierarchy rules, terminology decisions, and a component library for terminal surfaces (tables, key-value blocks, status chips, color semantics for state). The library shipped in Figma (CLI – Design System.fig) so PMs and engineers could reuse patterns instead of inventing them.</p>
-        <p>The core trade-off: codified conventions constrain one-off command creativity. Exceptions are allowed, but they have to be argued for, which is exactly what turns a style guide into a system.</p>
-      </section>
-
-      <section aria-label="Decisions">
-        <h2>Decisions</h2>
-
-        <article class="usecase">
-          <h3>Write down how a Docker command should look</h3>
-          <dl>
-            <dt>Before</dt><dd>Every team made up its own conventions. My audit found different sectioning, casing and color across commands, and the same thing called &ldquo;service&rdquo;, &ldquo;container&rdquo; or &ldquo;app&rdquo; depending on the product.</dd>
-            <dt>What I did</dt><dd>DDS-CLI: command anatomy, hierarchy rules, terminology, and components for terminal output (tables, key-value blocks, status chips, color for state), plus guidance for Bubbletea and Lipgloss, the libraries engineers build with.</dd>
-            <dt>What it cost</dt><dd>Teams lose the freedom to invent one-off formats. Exceptions are allowed, but someone has to argue for them.</dd>
-            <dt>What didn&rsquo;t work</dt><dd class="draft"><span class="todo">A rule that got reverted, or a team that pushed back and why.</span></dd>
-            <dt>How we knew</dt><dd>Docker Build, Docker Compose and cagent adopted it, and Docker Offload builds on it.</dd>
-          </dl>
-          <div class="screens uc-shot draft"><figure class="draft"><div class="ph"><b>Image needed</b>One rule from the system, annotated, next to a real command that follows it. The before/after of <code>docker info</code> below covers the big picture; this one shows the rule.</div><figcaption>Draft caption: one rule, and the command it shaped.</figcaption></figure></div>
-        </article>
-
-        <article class="usecase">
-          <h3>Put the system where PMs and engineers already work</h3>
-          <dl>
-            <dt>Before</dt><dd>Designers, PMs and engineers started every new command from a blank page.</dd>
-            <dt>What I did</dt><dd>A company-wide Figma library with the conventions documented next to the components, so anyone speccing a command starts from a correct pattern.</dd>
-            <dt>What it cost</dt><dd>A library only stays useful if someone keeps it up. I took on that maintenance.</dd>
-            <dt>What didn&rsquo;t work</dt><dd class="draft"><span class="todo">What people misused or ignored in the library.</span></dd>
-            <dt>How we knew</dt><dd>It became Docker&rsquo;s organizational standard for CLI. <span class="todo">How do you know people use it? Library analytics, PRs that link to it, number of commands specced with it.</span></dd>
-          </dl>
-          <div class="screens uc-shot draft"><figure class="draft"><div class="ph"><b>Image needed</b>A page of the Figma library: components with their usage notes visible.</div><figcaption>Draft caption: the library a PM opens before speccing a command.</figcaption></figure></div>
-        </article>
-
-        <article class="usecase">
-          <h3>Settle the names with research</h3>
-          <dl>
-            <dt>Before</dt><dd>The same concepts had different names across products, and each team defended its own.</dd>
-            <dt>What I did</dt><dd>Interviewed 10 CLI users and Docker community captains about how they read and trust terminal output, and used it to settle naming and structure.</dd>
-            <dt>What it cost</dt><dd>Naming by research and consensus is slower than one team deciding.</dd>
-            <dt>What didn&rsquo;t work</dt><dd class="draft"><span class="todo">A name you were sure about that the interviews killed.</span></dd>
-            <dt>How we knew</dt><dd class="draft"><span class="todo">Check the dates: the page puts the research at DockerCon 2023 (held in October) and the first draft on 27 March 2023. Which came first? Then add what changed because of the interviews.</span></dd>
-          </dl>
-          <div class="screens uc-shot draft"><figure class="draft"><div class="ph"><b>Image needed</b>The terminology table: old names, chosen name, the reason. A sanitized research note works if the table is internal.</div><figcaption>Draft caption: one name per concept, and why.</figcaption></figure></div>
-        </article>
-      </section>
-
-      <section aria-label="Measurement">
-        Adoption is the metric for a design system: it became Docker's organizational standard for CLI surfaces, products like Docker Offload build on it, and the before/after of docker info is the artifact reviewers point to. Leverage-shaped impact resists single-number attribution, so it's measured in reuse, not clicks.
-        <div class="stats"><div class="stat"><b>Org-wide</b><span>adoption; Docker Offload builds on it</span></div><div class="stat"><b>Standard</b><span>&ldquo;Docker&rsquo;s Organizational Standard&rdquo; for CLI</span></div><div class="stat"><b>10</b><span>captains/attendees interviewed (DockerCon research)</span></div><div class="stat"><b>2023</b><span>first draft · Figma library · roadmap</span></div></div>
-        <p class="caveat" style="margin-top:24px">Impact is leverage-shaped: it changed how other teams design, which is hard to attribute to a single metric. Sources: Notion DDS-CLI pages, Drive .fig, Slack.</p>
-      </section>
-
-      <section aria-label="Reflection">
-        <h2>Reflection</h2>
-        <p>A design system is only alive if someone owns it. The maintenance role is the deliverable; the Figma file is just its current snapshot.</p>
-      </section>
-
-      <section aria-label="Design screens">
-        <h2>Design screens</h2>
-        <p>Exported from the original Figma files with figx.</p>
-        <div class="screens">
-        <figure><img src="../assets/ux/cli-ds/info-before.png" alt="Before: unstructured docker info output" loading="lazy"><figcaption>Before: unstructured docker info output</figcaption></figure>
-        <figure><img src="../assets/ux/cli-ds/info-after.png" alt="After: systematized output with clear hierarchy and semantics" loading="lazy"><figcaption>After: systematized output with clear hierarchy and semantics</figcaption></figure>
-        <figure><img src="../assets/ux/cli-ds/patterns.png" alt="Pattern library: reusable terminal components" loading="lazy"><figcaption>Pattern library: reusable terminal components</figcaption></figure>
-        <figure><img src="../assets/ux/cli-ds/steps.png" alt="Step and flow patterns for guided CLI interactions" loading="lazy"><figcaption>Step and flow patterns for guided CLI interactions</figcaption></figure>
+      <section aria-label="Overview" style="margin-top:48px">
+        <div class="case-meta">
+          <div class="leader"><b>Docker · Author of the system</b><i aria-hidden="true"></i><span class="mono">principles · patterns · blocks</span></div>
+          <div class="leader"><b>docker agent · docker ai · sbx</b><i aria-hidden="true"></i><span class="mono">where it shipped</span></div>
         </div>
+        <p>The Docker Desktop CLI Design System is the design system I wrote for Docker&rsquo;s command line, first for people and then for agents. I wrote all of it: the principles, the patterns and the blocks. The concepts shipped, and you can experience them in <a href="https://docs.docker.com/ai/docker-agent/" target="_blank" rel="noopener"><code>docker agent</code></a>, <a href="https://docs.docker.com/ai/gordon/" target="_blank" rel="noopener"><code>docker ai</code></a> and the <code>sbx</code> TUI. The interaction I&rsquo;ll focus on is the simplest one: stopping a container.</p>
+        <div class="gallery">
+          <figure><img src="../assets/ux/cli-ds/tree.webp" alt="The tree layout in the Docker CLI: docker images --format=tree lists each image with its platforms nested under it, then a summary line and a 'What's next?' hint" width="1394" height="1008"><figcaption><code>--tree</code></figcaption></figure>
+          <figure><img src="../assets/ux/cli-ds/hints.webp" alt="Hints in the Docker CLI: after docker pull mysql, a 'What's next?' block suggests docker run mysql:latest" width="2800" height="1256"><figcaption>Hints</figcaption></figure>
+        </div>
+        <div class="screens draft">
+          <figure class="wide draft"><div class="ph"><b>Image needed</b>The structure of the Docker Desktop CLI Design System (<code>structure.png</code> on the Notion page).</div><figcaption>Draft caption: how the system is organized.</figcaption></figure>
+        </div>
+      </section>
+
+      <section aria-label="The problem">
+        <h2>A person wants to stop a container. Where do they start?</h2>
+        <p>The Docker CLI was built for scripts and programs first. Humans use it too, but they have to hold the logic in their head. To stop one container, they run <code>docker ps</code>, copy the id of the container, and then run <code>docker container stop {id}</code>. Without visuals, people rely on the structure of the commands to find their way, so every inconsistency costs them.</p>
+      </section>
+
+      <section aria-label="Mapping the CLI">
+        <h2>I started by mapping the CLI</h2>
+        <p>Before writing any rule, I mapped every command, subcommand and flag of the Docker CLI. The map made the structure visible, and with it the duplicates and the inconsistencies that nobody sees when they look at one command at a time. It is where the system starts.</p>
+        <div class="gallery crop" data-full="../assets/ux/cli-ds/docker-cli-map.png">
+          <figure><img src="../assets/ux/cli-ds/docker-cli-map-preview.webp" alt="A section of the map of every command, subcommand and flag of the Docker CLI" loading="lazy" width="1400" height="788"><figcaption>A section of the Docker CLI map. <a href="../assets/ux/cli-ds/docker-cli-map.png" target="_blank" rel="noopener">Open the full map</a> to read the flags, or <a href="../assets/ux/cli-ds/docker-cli-map.pdf" target="_blank" rel="noopener">download the PDF</a>.</figcaption></figure>
+        </div>
+        <p class="draft"><span class="todo">Name one or two inconsistencies the map showed. The map has a note, &ldquo;No --format?&rdquo;, that could be one.</span></p>
+      </section>
+
+      <section aria-label="Principles">
+        <h2>From one command to a consistent system</h2>
+        <p>Three principles shaped the system.</p>
+        <ol>
+          <li><b>Consistency provides discoverability.</b> Better be consistent than cool. The same structure and the same options work across all the commands, so people can infer the logic and make tangential jumps (<code>docker image ls</code> → <code>docker container ls</code>).</li>
+          <li><b>Be logically invisible.</b> Everything should look logical and simple, because the CLI removes friction and gives context, so people keep their momentum. I split commands by their audience, commands for scripts and commands for humans, and added the human layer without breaking the scripts.</li>
+          <li><b>We don&rsquo;t just advance.</b> Improvements must not break what people already built. Instead of changing the current output, I enrich it with additions such as hints and the <code>--format</code> flag (progressive enhancement).</li>
+        </ol>
+        <div class="screens draft">
+          <figure class="wide draft"><div class="ph"><b>Image needed</b>The example of progressive enhancement inside the CLI (<code>Explanation.png</code> on the Notion page).</div><figcaption>Draft caption: example of the progressive enhancement inside the CLI.</figcaption></figure>
+        </div>
+      </section>
+
+      <section aria-label="Hints">
+        <h2>Teaching the chain of commands</h2>
+        <p>Learning the CLI is mostly learning sequences. People run <code>docker ps</code> to find the id of a container, and then an action that needs that id: <code>docker stop</code>, <code>docker rm</code>, and so on. Nothing in the output tells a newcomer that this is the next step.</p>
+        <p>I introduced hints to teach that sequence while people work. A command ends with a short &ldquo;What&rsquo;s next?&rdquo; block with up to two example commands. They are written for the current context, so the person can copy and paste the command without filling in a placeholder like <code>{id}</code>. Hints are on by default, and anyone can turn them off with <code>DOCKER_CLI_HINTS=false</code> or with the Show CLI hints setting in Docker Desktop.</p>
+        <p>The design answers the chain from the start of this page: after <code>docker ps</code>, a hint can suggest the action that needs the id, with the real id from the output filled in.</p>
+        <p>Five rules guide them:</p>
+        <ul>
+          <li><b>Go along with the person.</b> Never leave them alone after a command. Help them with an assisted chain of commands.</li>
+          <li><b>Reduce cognitive load.</b> Remember the next logical command for them.</li>
+          <li><b>Be expressive.</b> Be context-based, and offer a command that is directly actionable.</li>
+          <li><b>Use active voice.</b> Offer an action with a verb.</li>
+          <li><b>Provide value.</b> Hints are not ads.</li>
+        </ul>
+        <p>A hint only appears when it helps: when the command is part of a chain, like <code>docker pull</code> → <code>docker run</code>, and the next step matters to someone new to Docker. Hints can point to other Docker products, for example <code>docker scout quickview</code> after <code>docker pull</code>, but only when the product is close to what the person is doing. If it is too far from the usage or from the chain of commands, there is no hint.</p>
+        <div class="screens draft">
+          <figure class="wide draft"><div class="ph"><b>Image needed</b>A hint after <code>docker run</code> (<code>Example in context - Docker run.png</code> on the Notion page).</div><figcaption>Draft caption: a hint after <code>docker run</code>.</figcaption></figure>
+        </div>
+      </section>
+
+      <section aria-label="Building blocks">
+        <h2>Building blocks people recognize</h2>
+        <p>A command line is an interface like any other. An interface is just an interaction point between two elements where information should flow between them, and in every one we have UX regarding learnability, discoverability, readability, and ease of use. That is why it needs a design system.</p>
+        <ul>
+          <li><b>Foundations:</b> philosophy, spacing, icons, commands and subcommands, colors (with light and dark theming), errors and warnings, help, hints, options and environment variables, retro-compatibility, and output.</li>
+          <li><b>Blocks:</b> progress bars, tree and table layouts, a row format, and object identifiers.</li>
+          <li><b>Interaction patterns:</b> tabs and TUI guidelines.</li>
+          <li><b>Checklist:</b> a checklist for new commands, so a new command follows the same patterns without reading the whole document.</li>
+          <li><b>Tools:</b> Bubbletea and Lipgloss for building the TUIs.</li>
+        </ul>
+        <div class="gallery">
+          <figure><img src="../assets/ux/cli-ds/progress-bar.png" alt="A progress bar in the CLI, built from braille characters, with the downloaded size, the percentage and a spinner" loading="lazy" width="1276" height="859"><figcaption>Progress bar</figcaption></figure>
+          <figure><img src="../assets/ux/cli-ds/color-usage.webp" alt="How color is used in the CLI: icons and colors for questions, prompts, success, warnings, errors and information, next to the text styles" loading="lazy" width="787" height="779"><figcaption>Color usage</figcaption></figure>
+          <figure><img src="../assets/ux/cli-ds/wizard.webp" alt="A wizard in the CLI: docker init asks the person to select an item with the arrow keys and Enter, then ends with a 'What's next?' hint" loading="lazy" width="1393" height="564"><figcaption>Wizard</figcaption></figure>
+        </div>
+      </section>
+
+      <section aria-label="Respecting the terminal">
+        <h2>Respecting each person&rsquo;s terminal</h2>
+        <p>On the web the designer picks the palette, the font and the size. In a terminal the person already picked them, and the tool is a guest. The Docker CLI also has to work on Linux, macOS and Windows; in bash, zsh, fish and PowerShell; and with nobody watching, inside CI/CD. So every rule in the system is a balance between making something that looks cool and respecting the audience.</p>
+
+        <article class="usecase">
+          <h3>Follow the conventions people already know</h3>
+          <dl>
+            <dt>The constraint</dt><dd>Commands are typed by people, but they are also run by scripts and pipelines, in four shells and three operating systems.</dd>
+            <dt>What I decided</dt><dd>Follow POSIX conventions for arguments, streams and exit codes. Results go to <code>stdout</code>; errors, warnings and progress go to <code>stderr</code>; success is exit code <code>0</code>. A pipe like <code>docker ps | grep</code> never gets a progress bar in the middle of it.</dd>
+            <dt>What it cost</dt><dd>No clever syntax. A command that would read better with its own grammar still uses the one everybody expects.</dd>
+          </dl>
+        </article>
+
+        <article class="usecase">
+          <h3>Use the person&rsquo;s colors, not mine</h3>
+          <dl>
+            <dt>The constraint</dt><dd>Every terminal has its own theme. A color that reads well on my dark background can be invisible on someone else&rsquo;s light one.</dd>
+            <dt>What I decided</dt><dd>Only the 16 ANSI colors, used by role: success, warning, error, secondary text. Each terminal maps them to its own theme, so the output works in light and dark without the CLI shipping themes. Color is never the only signal: an error also has an icon and a word. Color and animation turn off when the output is not a terminal, with <code>NO_COLOR</code>, and with <code>TERM=dumb</code>.</dd>
+            <dt>What it cost</dt><dd>No brand colors and no gradients. The CLI looks different on every machine, on purpose.</dd>
+          </dl>
+        </article>
+
+        <article class="usecase">
+          <h3>Unicode glyphs, not emoji</h3>
+          <dl>
+            <dt>The constraint</dt><dd>Emoji look friendly, but each system draws them with its own color font. They ignore the theme, their width changes between terminals and breaks the alignment of a table, and some environments do not draw them at all. There is also a cultural collision. The same emoji is drawn differently on each platform, and people do not agree on what it means: a face or a gesture that reads as friendly in one culture can read as something else in another. The Docker CLI is used all over the world, and a status line should not depend on that.</dd>
+            <dt>What I decided</dt><dd>Basic Unicode glyphs for icons, such as <code>✓</code>, <code>×</code> and <code>→</code>. They take the color of the theme and keep the columns aligned. Each one has an ASCII fallback for terminals that cannot draw it.</dd>
+            <dt>What it cost</dt><dd>Less personality at first sight. It is the clearest case of choosing the audience over what looks cool.</dd>
+          </dl>
+        </article>
+
+        <article class="usecase">
+          <h3>The output is a contract</h3>
+          <dl>
+            <dt>The constraint</dt><dd>People have scripts that read the output of the CLI, even output that was never meant to be read by a program. Changing a column or a word breaks automation written by people we will never hear from. Keeping it working is how we respect our users.</dd>
+            <dt>What I decided</dt><dd>Improve by adding, never by changing the default. New layouts arrive as options (<code>--format</code>, <code>--tree</code>), hints go at the end, and the richer layer only appears in an interactive terminal. Machines get a stable format; people get the human one.</dd>
+            <dt>What it cost</dt><dd>The default output cannot simply be redesigned, and the old and the new live side by side for a long time.</dd>
+          </dl>
+        </article>
+
+        <h3>References</h3>
+        <ul class="refs">
+          <li><b>Standards.</b> <a href="https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap12.html" target="_blank" rel="noopener">POSIX Utility Conventions</a> (The Open Group), for arguments and options. <a href="https://ecma-international.org/publications-and-standards/standards/ecma-48/" target="_blank" rel="noopener">ECMA-48</a>, the standard behind ANSI escape sequences.</li>
+          <li><b>Community conventions.</b> <a href="https://no-color.org/" target="_blank" rel="noopener">NO_COLOR</a>, for turning color off. <a href="https://clig.dev/" target="_blank" rel="noopener">Command Line Interface Guidelines</a>, an open guide to human-first CLIs.</li>
+          <li><b>Width and rendering.</b> <a href="https://www.unicode.org/reports/tr11/" target="_blank" rel="noopener">UAX #11: East Asian Width</a> and <a href="https://www.unicode.org/reports/tr51/" target="_blank" rel="noopener">UTS #51: Unicode Emoji</a> (Unicode Consortium), on why some characters take one column, some take two, and emoji vary.</li>
+          <li><b>Emoji and meaning.</b> Miller et al., <a href="https://doi.org/10.1609/icwsm.v10i1.14757" target="_blank" rel="noopener">&ldquo;Blissfully Happy&rdquo; or &ldquo;Ready to Fight&rdquo;: Varying Interpretations of Emoji</a> (ICWSM 2016). Barbieri et al., <a href="https://doi.org/10.1145/2964284.2967278" target="_blank" rel="noopener">How Cosmopolitan Are Emojis?</a> (ACM Multimedia 2016). Guntuku et al., <a href="https://arxiv.org/abs/1904.02671" target="_blank" rel="noopener">Studying Cultural Differences in Emoji Usage across the East and the West</a> (2019).</li>
+        </ul>
+      </section>
+
+      <section aria-label="TUIs">
+        <h2>Keyboard first: designing TUIs</h2>
+        <p>A TUI should keep the benefits of the CLI. The guidelines say to be simple, predictable, brutally functional, effective rather than cool, invisible, and native. Everything is keyboard first, with mnemonic hotkeys (for example <code>[S]</code> to start or stop containers, <code>[I]</code> to inspect, <code>[L]</code> for logs and <code>[T]</code> for a terminal). Modifier keys protect critical operations like stop, restart and delete, and the baseline is 80 columns by 25 rows, so it also works in an editor&rsquo;s terminal. Mouse support is there too, as another layer of interaction, but it never replaces the keyboard: everything you can click, you can also reach with a key.</p>
+        <p>Beyond basic CLI output, TUIs can provide richer interactions. That is evident today with the CLI agent harnesses (Claude Code, Codex, …). I was pushing these concepts inside the company well before TUIs became popular again: the TUI guidelines in this system are from early 2024, and with my designs I led the modernization of the command line interface at Docker.</p>
+        <div class="gallery">
+          <figure><img src="../assets/ux/cli-ds/sbx-tui-home.webp" alt="Home screen of the sbx TUI: three live sessions as cards, a list of recent sessions and the upcoming scheduled ones" loading="lazy" width="1732" height="1432"><figcaption><code>sbx</code> TUI: home</figcaption></figure>
+          <figure><img src="../assets/ux/cli-ds/sbx-tui-session.webp" alt="A session in the sbx TUI: the list of sessions and project artifacts on the left, the agent's work on the right, and a project switcher" loading="lazy" width="1732" height="1432"><figcaption><code>sbx</code> TUI: session</figcaption></figure>
+          <figure><img src="../assets/ux/cli-ds/sbx-tui-sessions.webp" alt="Sessions in the sbx TUI: sessions grouped by project on the left, and the live session on the right with tabs for artifacts, the session tree and TODOs" loading="lazy" width="1732" height="1432"><figcaption><code>sbx</code> TUI: sessions</figcaption></figure>
+        </div>
+      </section>
+
+      <section aria-label="Agents">
+        <h2>Giving people control over agents</h2>
+        <p>Agent sessions add things the first version did not cover: approvals before commands run, sessions that run side by side, and sharing an agent. You can see how the system handles them in <code>docker ai</code>, the <code>sbx</code> TUI and <code>docker agent</code>. The <code>docker ai</code> screens below are concepts; the shipped version may differ.</p>
+        <div class="gallery">
+          <figure><img src="../assets/ux/cli-ds/docker-ai-start.webp" alt="The start screen of docker ai: a welcome from Gordon, three suggested prompts with their shortcuts, the connected tools, the session state and the context used" loading="lazy" width="1700" height="1264"><figcaption><code>docker ai</code>: start (concept)</figcaption></figure>
+          <figure><img src="../assets/ux/cli-ds/docker-ai-modal.webp" alt="A modal in docker ai: the command palette, with actions, configuration and the keys to navigate, search and close" loading="lazy" width="1724" height="1264"><figcaption><code>docker ai</code>: modal (concept)</figcaption></figure>
+          <figure><img src="../assets/ux/cli-ds/docker-ai-sharing-agent.webp" alt="Sharing an agent in docker ai: a list of agents with their provider and model, and a Share Session shortcut in the footer" loading="lazy" width="1700" height="1446"><figcaption><code>docker ai</code>: sharing an agent (concept)</figcaption></figure>
+        </div>
+      </section>
+
+      <section aria-label="Where it shipped">
+        <h2>Where it shipped</h2>
+        <p>The Docker Desktop CLI Design System is the foundation for <a href="https://docs.docker.com/ai/docker-agent/" target="_blank" rel="noopener"><code>docker agent</code></a>, <a href="https://docs.docker.com/ai/gordon/" target="_blank" rel="noopener"><code>docker ai</code></a> and the <code>sbx</code> TUI for <a href="https://docs.docker.com/ai/sandboxes/" target="_blank" rel="noopener">Docker Sandboxes</a>. Where to see each concept:</p>
+        <ul>
+          <li><b>Approvals before commands run:</b> <code>docker ai</code> (<a href="https://docs.docker.com/ai/gordon/" target="_blank" rel="noopener">docs</a>) and <code>docker agent</code> (<a href="https://docs.docker.com/ai/docker-agent/configuration/permissions/" target="_blank" rel="noopener">permissions</a>).</li>
+          <li><b>A dashboard of sessions:</b> the <code>sbx</code> TUI, opened with <code>sbx tui</code> (<a href="https://docs.docker.com/reference/cli/sbx/tui/" target="_blank" rel="noopener">sbx reference</a>).</li>
+          <li><b>Sessions and the terminal UI:</b> <code>docker agent</code> (<a href="https://docs.docker.com/ai/docker-agent/features/sessions/" target="_blank" rel="noopener">sessions</a>, <a href="https://docs.docker.com/ai/docker-agent/features/tui/" target="_blank" rel="noopener">Terminal UI</a>).</li>
+          <li><b>Sharing an agent:</b> <code>docker ai</code>, and <code>docker agent share</code> (<a href="https://docs.docker.com/ai/docker-agent/#share-agent-teams" target="_blank" rel="noopener">share agent teams</a>).</li>
+        </ul>
+        <p class="draft"><span class="todo">Say what changed for the people using them, and what you learned.</span></p>
       </section>
 
       <hr class="dash">
 
       <nav class="back-nav" aria-label="Project navigation">
-        <a href="cagent.html">← Previous: Agentic Platform &amp; cagent</a>
-        <a href="agents.html">Next: Agents by Docker →</a>
+        <a href="gordon.html">← Previous: Gordon</a>
+        <a href="../#work">Back to work →</a>
       </nav>
 
     </div>
@@ -151,15 +237,17 @@
       <nav aria-label="Footer">
         <a href="#" data-mail>email</a>
         <a href="https://www.linkedin.com/in/javieralonsogomez/" target="_blank" rel="noopener">linkedin</a>
-        <a href="https://x.com/oyabun" target="_blank" rel="noopener">twitter</a>
+        <a href="https://x.com/oyabun" target="_blank" rel="noopener">x</a>
         <a href="../#work">work</a>
       </nav>
+      <small class="agent-note">For agents: <a href="../llms.txt">llms.txt</a> · <a href="../about.md">about.md</a> · <a href="../resume.md">resume.md</a> · <a href="../#agents">MCP</a></small>
       <a class="to-top" href="#">↑</a>
     </div>
   </footer>
 
-  <script src="../cryz.js" defer></script>
+  <script src="../cryz.js?v=mix5" defer></script>
+  <script src="../gallery.js?v=5" defer></script>
+  <script src="../dither-hover.js?v=7" defer></script>
   <script src="../email.js" defer></script>
-  <script src="../work-gate.js" defer></script>
 </body>
 </html>

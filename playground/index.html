@@ -1,20 +1,20 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <script>(function(){try{var p=JSON.parse(localStorage.getItem('cryz-prefs'))||{};var e=document.documentElement;e.setAttribute('data-theme',p.theme||'system');e.setAttribute('data-accent',p.accent||'pink');if(p.mono)e.classList.add('cryz-mono');if(p.field)e.classList.add('cryz-field');if(p.tilt===false)e.classList.add('cryz-no-tilt');if(p.heroBg!==true)e.classList.add('cryz-no-hero-bg');if(p.heroIcons!==true)e.classList.add('cryz-no-hero-icons');}catch(_){}})();</script>
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('cryz-prefs'))||{};var e=document.documentElement;e.setAttribute('data-theme',p.theme||'system');e.setAttribute('data-accent',p.accent||'pink');if(p.field)e.classList.add('cryz-field');if(p.tilt===false)e.classList.add('cryz-no-tilt');if(p.heroBg!==true)e.classList.add('cryz-no-hero-bg');if(p.heroIcons!==true)e.classList.add('cryz-no-hero-icons');}catch(_){}})();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="../favicon.ico">
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <meta name="color-scheme" content="light dark">
-  <title>Playground — Javier Alonso</title>
-  <meta name="description" content="Case studies and live demos: VCR, Figx, TUI.Studio, tinyd and the Figma plugins.">
+  <title>Playground · Javier Alonso</title>
+  <meta name="description" content="Case studies and live demos: VCR, Figx, TUI.Studio, tinyd, Dibujandocharlas and the Figma plugins.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css">
-  <script src="../themes/skin.js"></script>
+  <link rel="stylesheet" href="../style.css?v=mix65">
+  <script src="../themes/skin.js?v=mix19"></script>
 </head>
 <body>
 
@@ -25,7 +25,13 @@
       </a>
       <nav aria-label="Primary">
         <ul>
-          <li><a href="../#work">Work</a></li>
+          <li><a href="../">Home</a></li>
+          <li class="has-sub"><a href="../#work">Work</a>
+            <ul class="subnav" aria-label="Selected work">
+              <li><a href="../portfolio/gordon.html">Gordon <small>AI agent</small></a></li>
+              <li><a href="../portfolio/cli-ds.html">Docker CLI <small>design system</small></a></li>
+            </ul>
+          </li>
           <li class="has-sub"><a href="./" aria-current="page">Playground</a>
             <ul class="subnav" aria-label="Playground projects">
               <li><a href="vcr/">VCR <small>AI agent replay</small></a></li>
@@ -34,13 +40,14 @@
               <li><a href="tinyd/">tinyd <small>container TUI</small></a></li>
               <li><a href="#conveyor">Conveyor <small>Figma plugin</small></a></li>
               <li><a href="#crane">Crane <small>Figma plugin</small></a></li>
+              <li><a href="#loom">Loom <small>Figma plugin</small></a></li>
               <li class="sub-all"><a href="./">All playground <small>→</small></a></li>
             </ul>
           </li>
-          <li><a href="../about.html">About</a></li>
           <li><a href="../resume.html">Resume</a></li>
+          <li><a href="../about.html">About</a></li>
           <li><a href="#" data-mail>Contact</a></li>
-          <li><a class="cryz" href="../cryz.html" aria-label="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="c2" cx="13.5" cy="6.5" r=".5"/><circle class="c2" cx="17.5" cy="10.5" r=".5"/><circle class="c2" cx="8.5" cy="7.5" r=".5"/><circle class="c2" cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.436-.652-.436-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>theme</a></li>
+          <li><a class="cryz" href="#" aria-label="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="c2" cx="13.5" cy="6.5" r=".5"/><circle class="c2" cx="17.5" cy="10.5" r=".5"/><circle class="c2" cx="8.5" cy="7.5" r=".5"/><circle class="c2" cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.436-.652-.436-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>theme</a></li>
         </ul>
       </nav>
     </div>
@@ -52,7 +59,7 @@
       <div class="hero-card xp-head">
         <p class="eyebrow" style="margin-bottom:12px">Playground</p>
         <h1>Experiments, prototypes and shipped tools.</h1>
-        <p class="sub">Shipped apps, session tools, Figma plugins and terminal toys — the prototyping habit, taken to production.</p>
+        <p class="sub">Shipped apps, session tools, Figma plugins and terminal toys: the prototyping habit, taken to production.</p>
       </div>
 
       <div class="xp-grid">
@@ -62,7 +69,7 @@
           <img class="xp-shot" src="../assets/previews/vcr-landing.webp" alt="VCR replaying a session" loading="lazy">
           <div class="xp-body">
             <div class="xp-top"><h3>VCR</h3></div>
-            <p class="xp-blurb">A VCR for your Claude Code and Codex sessions. Drop in the session log and replay the whole run like a tape — every prompt, response and tool call on a video-editor timeline, with cost and token analytics on the side. 1× to 60× transport, shuttle, dead-air skip. Parsed entirely in your browser: no server, nothing uploaded.</p>
+            <p class="xp-blurb">A VCR for your Claude Code and Codex sessions. Drop in the session log and replay the whole run like a tape: every prompt, response and tool call on a video-editor timeline, with cost and token analytics on the side. 1× to 60× transport, shuttle, dead-air skip. Parsed entirely in your browser: no server, nothing uploaded.</p>
             <ul class="hero-skills xp-tags"><li>Vanilla JS</li><li>Three.js</li><li>session analytics</li><li>privacy-first</li></ul>
             <div class="xp-links">
               <a class="pill pill-dark" href="vcr/"><svg class="pill-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Preview <span class="arrow" aria-hidden="true">→</span></a>
@@ -75,8 +82,8 @@
           <img class="xp-shot" src="../assets/previews/figx-landing.webp" alt="Figx viewer" loading="lazy">
           <div class="xp-body">
             <div class="xp-top"><h3>Figx</h3></div>
-            <p class="xp-blurb">A personal, offline .fig file viewer — decodes Figma's proprietary binary format (Kiwi schema, Zstandard) and renders the scene graph to SVG. Pan/zoom, a Pages/Layers sidebar and a design-token inspector. No account, no cloud, no plugin.</p>
-            <ul class="hero-skills xp-tags"><li>TypeScript</li><li>reverse engineering</li><li>SVG rendering</li></ul>
+            <p class="xp-blurb">A personal, offline .fig file viewer that reads Figma files and renders the scene graph to SVG. Pan/zoom, a Pages/Layers sidebar and a design-token inspector. No account, no cloud, no plugin.</p>
+            <ul class="hero-skills xp-tags"><li>TypeScript</li><li>offline</li><li>SVG rendering</li></ul>
             <div class="xp-links">
               <a class="pill pill-dark" href="figx/docs/"><svg class="pill-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Preview <span class="arrow" aria-hidden="true">→</span></a>
             </div>
@@ -87,7 +94,7 @@
           <img class="xp-shot" src="../assets/previews/tui-landing.webp" alt="TUI Studio landing page" loading="lazy">
           <div class="xp-body">
             <div class="xp-top"><h3>TUI.Studio</h3></div>
-            <p class="xp-blurb">A Figma-like visual editor for Terminal UI applications — design, preview and ship TUI apps with a neon-glass component kit built for the occasion.</p>
+            <p class="xp-blurb">A Figma-like visual editor for Terminal UI applications: design, preview and ship TUI apps with a neon-glass component kit built for the occasion.</p>
             <ul class="hero-skills xp-tags"><li>desktop app</li><li>terminal UX</li><li>design tooling</li></ul>
             <div class="xp-links">
               <a class="pill pill-dark" href="tui-studio/"><svg class="pill-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Preview <span class="arrow" aria-hidden="true">→</span></a>
@@ -102,7 +109,7 @@
           <div class="xp-shot xp-shot-live"><iframe src="tinyd/index.html?bare=1" title="tinyd landing page" loading="lazy" tabindex="-1"></iframe></div>
           <div class="xp-body">
             <div class="xp-top"><h3>tinyd</h3></div>
-            <p class="xp-blurb">A tiny TUI for your containers — the daily container loop without leaving the prompt, with a landing page whose hero is an animated terminal.</p>
+            <p class="xp-blurb">A tiny TUI for your containers: the daily container loop without leaving the prompt, with a landing page whose hero is an animated terminal.</p>
             <ul class="hero-skills xp-tags"><li>Go</li><li>TUI</li><li>Docker</li></ul>
             <div class="xp-links">
               <a class="pill pill-dark" href="tinyd/"><svg class="pill-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Preview <span class="arrow" aria-hidden="true">→</span></a>
@@ -110,13 +117,26 @@
           </div>
         </article>
 
+        <article class="xp-card" id="dibujandocharlas">
+          <img class="xp-shot" src="../assets/previews/dibujandocharlas.webp" alt="Dibujandocharlas: a shelf of sketchnote notebooks, one per conference" loading="lazy">
+          <div class="xp-body">
+            <div class="xp-top"><h3>Dibujandocharlas</h3><span class="xp-domain mono">dibujandocharlas.com</span></div>
+            <p class="xp-blurb">My sketchnotes: drawings made live while someone gives a talk, with no preparation and no post-production. One notebook per conference, one page per talk.</p>
+            <ul class="hero-skills xp-tags"><li>sketchnotes</li><li>conferences</li><li>drawing</li></ul>
+            <div class="xp-links">
+              <a class="pill pill-dark" href="https://dibujandocharlas.com" target="_blank" rel="noopener">Visit site <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
         <article class="xp-card" id="conveyor">
           <img class="xp-shot" src="../assets/previews/conveyor.webp" alt="Conveyor plugin" loading="lazy">
           <div class="xp-body">
             <div class="xp-top"><h3>Conveyor</h3><span class="xp-domain mono">Figma plugin</span></div>
             <p class="xp-blurb">CSV in, component instances out. Batch-generate design variations from real data: drop a CSV, columns auto-map to component properties by name, instances land in a smart layout with a live preview before anything is written.</p>
             <ul class="hero-skills xp-tags"><li>Figma API</li><li>batch generation</li><li>design ops</li></ul>
-            <div class="xp-links"></div>
+            <div class="xp-links">
+              <a class="pill pill-dark" href="https://www.figma.com/community/plugin/1565512553751187067/conveyor" target="_blank" rel="noopener">Open in Figma <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
           </div>
         </article>
 
@@ -124,21 +144,26 @@
           <img class="xp-shot" src="../assets/previews/crane.webp" alt="Crane plugin" loading="lazy">
           <div class="xp-body">
             <div class="xp-top"><h3>Crane</h3><span class="xp-domain mono">Figma plugin</span></div>
-            <p class="xp-blurb">Page scaffolding for Figma files — generate structured, emoji-labelled page layouts in one action, with a custom layout editor, duplicate detection and JSON import/export so whole teams scaffold the same way.</p>
+            <p class="xp-blurb">Page scaffolding for Figma files: generate structured, emoji-labelled page layouts in one action, with a custom layout editor, duplicate detection and JSON import/export so whole teams scaffold the same way.</p>
             <ul class="hero-skills xp-tags"><li>Figma API</li><li>workflow</li><li>templates</li></ul>
-            <div class="xp-links"></div>
+            <div class="xp-links">
+              <a class="pill pill-dark" href="https://www.figma.com/community/plugin/1532165468590908495/crane" target="_blank" rel="noopener">Open in Figma <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="xp-card" id="loom">
+          <img class="xp-shot" src="../assets/previews/loom.webp" alt="Loom plugin" loading="lazy">
+          <div class="xp-body">
+            <div class="xp-top"><h3>Loom</h3><span class="xp-domain mono">Figma plugin</span></div>
+            <p class="xp-blurb">Replace multiple text elements with lines from a text input.</p>
+            <ul class="hero-skills xp-tags"><li>Figma API</li><li>text</li></ul>
+            <div class="xp-links">
+              <a class="pill pill-dark" href="https://www.figma.com/community/plugin/1607014651330757534/loom-simple-text-replacer" target="_blank" rel="noopener">Open in Figma <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
           </div>
         </article>
 
       </div>
-
-      <hr class="dash">
-
-      <nav class="back-nav" aria-label="Page navigation">
-        <a href="../resume.html">← Back to resume</a>
-        <a href="../#contact">Next: contact →</a>
-      </nav>
-
     </div>
   </main>
 
@@ -149,11 +174,13 @@
         <a href="https://www.linkedin.com/in/javieralonsogomez" target="_blank" rel="noopener">linkedin</a>
         <a href="../#work">work</a>
       </nav>
+      <small class="agent-note">For agents: <a href="../llms.txt">llms.txt</a> · <a href="../about.md">about.md</a> · <a href="../resume.md">resume.md</a> · <a href="../#agents">MCP</a></small>
       <a class="to-top" href="#">↑</a>
     </div>
   </footer>
 
-  <script src="../cryz.js" defer></script>
+  <script src="../cryz.js?v=mix5" defer></script>
+  <script src="../dither-hover.js?v=7" defer></script>
   <script src="../email.js" defer></script>
 </body>
 </html>

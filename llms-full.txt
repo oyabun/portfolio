@@ -1,0 +1,207 @@
+# Javier Alonso
+
+> Staff Product Designer at Docker, leading AI and agentic UX. Designs the agents developers run on their own machines, and the part that asks permission first. Twenty years in developer tools, infrastructure and security. Based in Cáceres, Spain; remote, Europe and US hours.
+
+## For agents
+
+This site has a remote MCP server (Streamable HTTP). Add `https://mcp.javieralonso.com/mcp` as a connector in Claude, Cursor or any MCP client, or follow [/prompt.md](/prompt.md) to install it yourself:
+
+- `about_javier`: short bio and links.
+- `list_work`: the two case studies, with a one-line outcome, years and URL each.
+- `read_resume`: roles, dates, skills.
+- `contact`: how to reach Javier; does not send anything.
+
+Without MCP, read the Markdown: [/about.md](/about.md) and [/resume.md](/resume.md), or the structured [/data/resume.json](/data/resume.json).
+
+## Selected work (Docker, 2023–2026)
+
+- [Gordon, Docker's AI assistant](/portfolio/gordon.html): Troubleshooting where Docker problems happen. When a container fails, deterministic checks detect it, Gordon is offered where the problem is, and it opens with the context already loaded; the developer decides before it acts. Lead product designer from the first idea to launch, across Desktop, Hub, Docs and the CLI.
+- [Docker Desktop CLI Design System](/portfolio/cli-ds.html): One interface language for the terminal, first for people and then for agents: the CLI map, three principles, hints, building blocks and TUI guidelines. Shipped in docker agent, docker ai and the sbx TUI.
+
+Usage and business figures for these products are Docker's and stay internal; Javier walks through them in conversation.
+
+## Playground
+
+- [VCR](/playground/vcr/): replay Claude Code and Codex sessions like a tape.
+- [Figx](/playground/figx/docs/): preview Figma files offline, in the browser or the terminal.
+- [TUI.Studio](/playground/tui-studio/): a visual editor for terminal UI apps.
+- [tinyd](/playground/tinyd/): a tiny TUI for your containers.
+- [Conveyor](https://www.figma.com/community/plugin/1565512553751187067/conveyor): Figma plugin; CSV in, component instances out.
+- [Crane](https://www.figma.com/community/plugin/1532165468590908495/crane): Figma plugin; page scaffolding for Figma files.
+- [Loom](https://www.figma.com/community/plugin/1607014651330757534/loom-simple-text-replacer): Figma plugin; replace multiple text elements with lines from a text input.
+- [All projects](/playground/)
+
+## Talks
+
+- Riding artificial laziness: AI agents and safe AI sandboxes, Extremadura Digital Day 2026
+- The great filter, and the questions to ask yourself before building "product" in the AI era, LechazoConf 2026
+- Inference Engines: Running LLMs Locally. Serving local models with Docker Model Runner and Compose, Extremadura Digital Day 2025
+- AI Prompt Wars: design and AI on the command line, TRGCON 2025
+
+## Background
+
+- Staff Product Designer at Docker since 2023, leading AI and agentic UX.
+- Before: Lead Product Designer at Metrist, Sysdig, Netdata and Rstor/Atrio.
+- Earlier: twelve years founding and running digital product companies (CEO of Intexmedia, CPO of Delis.io and Uvalent, founder of Liqueed Studio).
+- Also: sketchnoter (Dibujando Charlas), speaker, mentor. Based in Cáceres, Spain; from Vitoria-Gasteiz.
+
+## Playground, in detail
+
+- **VCR** (/playground/vcr/): a VCR for Claude Code and Codex sessions. Drop in the session log and replay the whole run like a tape: every prompt, response and tool call on a video-editor timeline, with cost and token analytics. 1× to 60× transport. Parsed entirely in the browser; nothing uploaded.
+- **Figx** (/playground/figx/docs/): a personal, offline .fig file viewer that renders the scene graph to SVG. Pan/zoom, a Pages/Layers sidebar and a design-token inspector. No account, no cloud, no plugin.
+- **TUI.Studio** (/playground/tui-studio/): a Figma-like visual editor for terminal UI applications: design, preview and ship TUI apps.
+- **tinyd** (/playground/tinyd/): a tiny TUI for your containers; the daily container loop without leaving the prompt.
+- **Conveyor** (Figma plugin): CSV in, component instances out. Columns auto-map to component properties by name, with a live preview before anything is written.
+- **Crane** (Figma plugin): page scaffolding for Figma files, with a custom layout editor, duplicate detection and JSON import/export.
+
+## About
+
+### Background
+
+I design for developers. I was a developer before moving into design, and I still prototype in code. I founded my own studio, Liqueed, and later I was CEO of Intexmedia, a company I had joined as a developer. Both taught me the business side of a product decision. Then I chose to go back to the craft. Online I go by [*oyabun* (親分)](https://x.com/oyabun). The full path is on the [resume](/resume.md).
+
+### How I lead
+
+- **End to end.** I take products end to end, from a vague brief to something real. That includes coding alongside the developers and coding proofs of concept to validate ideas.
+- **Systems that save work.** I build systems, not one-off screens. The [CLI design system](/portfolio/cli-ds.html) I wrote is the base for docker agent, docker ai and the sbx TUI, and other teams reuse the [Gordon](/portfolio/gordon.html) patterns I designed. Teams adopt them because they save work, not because they are mandated.
+- **Trust before titles.** I don't lean on a title. Engineers trust my calls because I flag risks early, write decisions down, and change my mind when someone has a better idea. I go deep into the technology, I dogfood every product I work on, and I build my own tools along the way to be more productive.
+
+### Drawing talks
+
+Alongside product work I draw conferences. [Dibujando Charlas](https://dibujandocharlas.com) is two decades of sketchnotes taken live at developer events. [Vogue España](https://www.vogue.es/belleza/articulos/sketchnoting-apuntes-notas-visuales-mejorar-concentracion-memoria-trabajo) ran a feature on it, I did graphic recording for the UN World Food Programme and for the European Commission's [S4D4C](https://www.s4d4c.eu/day-by-day-review-of-scidipnet2021/) science diplomacy meeting, and I have taught it since 2015 to project managers, professionals and kids.
+
+### Talks
+
+- [Riding artificial laziness: AI agents and safe AI sandboxes](https://extremaduradigitalday.com/javier-alonso-edd26/), Extremadura Digital Day 2026
+- [The great filter, and the questions to ask yourself before building “product” in the AI era](https://www.youtube.com/watch?v=AV1Gz85olko), LechazoConf 2026
+- Inference Engines: Running LLMs Locally. Serving local models with Docker Model Runner and Compose, Extremadura Digital Day 2025
+- AI Prompt Wars: design and AI on the command line, TRGCON 2025
+- [Digital product design for science and technology companies](https://www.aextic.com/evento/desarrollo-de-producto-digital/), AEXTIC
+- [Low-tech for building user-centred products](https://speakerdeck.com/oyabun/low-tech-para-crear-productos-centrados-en-el-usuario), Conferencia Agile Spain
+- [The future of technology](https://speakerdeck.com/oyabun/el-futuro-de-la-tecnologia), Bellota Valley
+- Tactical interaction design
+
+### Community
+
+I have been part of the Spanish developer community since the days of IRC, mostly around small, volunteer-run events. I am the official sketchnoter at [TarugoConf](https://www.trgcon.com/), where I also teach a sketchnoting workshop, and in 2026 I spoke at LechazoConf and at Extremadura Digital Day. I also created [theEvnt](https://web.archive.org/web/2010/http://www.theevnt.com/), a congress and training school, and co-founded [Bellota Valley](https://web.archive.org/web/2022/https://bellotavalley.es/), the Extremaduran startup ecosystem.
+
+### Where
+
+Based in Cáceres, Spain. From Vitoria-Gasteiz (Basque Country, Spain). Remote, Europe and US hours.
+
+## Resume
+
+Staff Product Designer / AI and Agentic Flows UX Lead
+
+- Caceres, Spain · 100% remote / EU
+- hello [at] javieralonso [dot] com
+- https://javieralonso.com
+- LinkedIn: http://www.linkedin.com/in/javieralonsogomez
+- X: https://x.com/oyabun
+- GitHub: https://github.com/jalonsogo
+
+### Summary
+
+Staff Product Designer with 20+ years in digital products, the last decade on monitoring, security and developer tools at Netdata, Sysdig, Rstor/Atrio and Docker. I take products from a vague brief to shipped, prototype in code, and work side by side with engineers.
+
+### Experience
+
+#### Docker.com · Staff Product Designer / AI and Agentic Flows UX Lead
+*2023 - Present · Remote*
+
+- Designed and owned Docker AI features (Model Runner, MCP Toolkit, Docker AI Agent) from early concept to shipped product; scaled MCP adoption from 0 to tens of thousands of developers within the first quarter after launch and grew the AI agent from 0 to thousands of daily active users. Improved upgrade UX (upgrade flows and in-product prompts), driving a ~19% lift in Basic → paid plan upgrades.
+- Redesigned Docker CLI to improve usability for millions of developers, simplifying onboarding and everyday workflows; improved CLI OAuth flows by 17%.
+- Served as interim PM across CLI/GUI/AI, shaping the roadmap and prioritizing UX delivery; defined the foundations of the Docker TUI (Text-based UI) and led cross-product integration of TUI features, taking it from concept to active implementation.
+- Built functional proof-of-concepts (beyond prototypes) combining LLM tools (Claude, v0, Lovable) with the CLI and developer workflows, accelerating validation and driving adoption in beta programs.
+- Worked side by side with engineers every day: defined features, not only designed them, and coded prototypes in the product codebase to settle open questions before they reached the roadmap.
+
+#### Metrist.io (Ceased Operations) · Lead Product Designer
+*2021 - 2022 · Remote*
+
+- Zero to one design lead at an early-stage metrics startup: built the brand identity, design system (Petal UI Kit), and first product interfaces.
+- Partnered with engineers (Elixir, HTML, CSS) to deliver fast iterations.
+- Ran customer research sessions with design partners to validate product direction.
+
+#### Sysdig · Lead Product Designer & Design System Lead
+*2020 - 2021 · Remote*
+
+- Led the design of the Sysdig Secure feature for providing security and compliance monitoring for containers across the development and production lifecycle.
+- Migrated team from Sketch → Figma; built a scalable design system integrated with Git/Slack.
+- Created custom research framework with Dovetail & advanced analytics.
+- Trained team on research methods, increasing autonomy in testing and instrumentation.
+
+#### Netdata.cloud · Lead Product Designer
+*2019 - 2020 · Remote*
+
+- Owned the UX and design for both open-source and cloud products, tackling real-time data visualization at massive scale.
+- Defined and delivered flows that enabled developers to monitor and troubleshoot performance issues faster.
+- Partnered with engineering teams to ensure complex technical concepts were translated into intuitive user experiences.
+
+#### Rstor / Atrio.io (spinoff, acquired by AMD) · Lead Product Designer
+*2016 - 2019 · Remote*
+
+- Owned end-to-end design for all Atrio products, focused on supercomputing and HPC environments.
+- Designed interfaces and flows to simplify complex, large-scale infrastructure management.
+- Built and maintained a multi-product design system, enabling consistency and faster delivery across multiple engineering teams.
+- Partnered closely with RStor's technical teams in California to ensure alignment between cutting-edge HPC capabilities and usable product experiences.
+
+#### Delis.io (intrapreneurship, Ceased Operations) · CPO
+*2012 - 2016*
+
+- A smart shopping cart in the cloud, pitched as “the Fintonic of the grocery cart”: recipes became basket orders on any device, with cheapest-supermarket comparison, allergen warnings and a revenue-share model for food publishers.
+- Intrapreneurship project inside Intexmedia: owned the full product specification from concept to MVP.
+- Raised the pre-seed round; the project closed when the follow-on round didn't land.
+
+#### Uvalent (Ceased Operations) · CPO
+*2011 - 2012*
+
+- Led product as CPO for an HRM startup backed by Intexmedia (cash + tech-angel sweat equity) while the company acted as its tech provider.
+
+#### Intexmedia · Developer → UX Designer → CSO → CEO
+*2009 - 2016*
+
+- Hired and scaled cross-functional teams (including CTO); grew a portfolio of 44 sites to Top-10 traffic in Spain, Mexico & Argentina.
+- Scaled the business and recurring revenue, launching multiple SaaS MVPs aligning UX with business models.
+
+#### Liqueed Studio (Ceased Operations) · Founder
+*2004 - 2009*
+
+- Led UX & R&D projects, including Demiko (social geolocation for Opera/Nokia) and Zentipede (project management tool) for the University of Extremadura.
+
+### Skills
+
+- Design Craft: Figma, Custom Plugins, Advanced Prototypes
+- Design Systems: Tokens/Variables, Git Integration, Slack Integration, Scaling
+- Research & Feedback: Customer Interviews, Usability Testing, Insight Synthesis
+- Data & Analytics: Dovetail, Maze, FullStory, A/B Testing
+- Technical Fluency: HTML, CSS, JavaScript, Ruby, Go, GitHub, GitHub Actions, PHP, CLI, Linux
+- Advanced Prototyping: Figma, Claude Code, MCPs, Pencil, Lovable, v0, Bolt, Origami
+- AI/LLM Tooling: Inference Engines, MCPs, LLM Evaluation, Skills, Agents
+
+### Education
+
+- Tramontana Institute · Design Graduate
+- Universitat Oberta de Catalunya · Multimedia Degree
+- University of Extremadura · Computer Engineering
+- Egibide Gasteiz · Specialist Professional Technician in Business Computing
+- UX Learn · Usability Evaluation Methods
+- ONCE · Web Accessibility
+- WSAB · Bootcamp in Web Analytics
+
+### Community
+
+- BV Startup School / theEvnt Foundation · Founder
+- Trivago, EY, Project Management Institute, United Nations World Food Program, Government of Spain · Visual Storytelling Collaborator
+- Open Future Startup Program, Extremadura Startup School, INCIBE Cybersecurity Accelerator · Mentor
+- University of Extremadura & NeoCK Entrepreneur School · Lecturer
+Delivered courses on UX, product design, research and data visualization.
+
+- Industry events · Speaker
+Talks on Guerrilla UX Research, Inference Engines for LLMs, UX for Developers, Designing AI and CLI products, and Nocode Product Development.
+
+## Contact
+
+- Email: hello [at] javieralonso [dot] com
+- LinkedIn: https://www.linkedin.com/in/javieralonsogomez/
+- GitHub: https://github.com/jalonsogo
+- X: https://x.com/oyabun

@@ -1,0 +1,57 @@
+# Javier Alonso
+
+> Staff Product Designer at Docker, leading AI and agentic UX. Designs the agents developers run on their own machines, and the part that asks permission first. Twenty years in developer tools, infrastructure and security. Based in Cáceres, Spain; remote, Europe and US hours.
+
+## For agents
+
+This site has a remote MCP server (Streamable HTTP). Add `https://mcp.javieralonso.com/mcp` as a connector in Claude, Cursor or any MCP client, or follow [/prompt.md](/prompt.md) to install it yourself:
+
+- `about_javier`: short bio and links.
+- `list_work`: the two case studies, with a one-line outcome, years and URL each.
+- `read_resume`: roles, dates, skills.
+- `contact`: how to reach Javier; does not send anything.
+
+Without MCP, read the Markdown: [/about.md](/about.md) and [/resume.md](/resume.md), or the structured [/data/resume.json](/data/resume.json).
+
+## Selected work (Docker, 2023–2026)
+
+- [Gordon, Docker's AI assistant](/portfolio/gordon.html): Troubleshooting where Docker problems happen. When a container fails, deterministic checks detect it, Gordon is offered where the problem is, and it opens with the context already loaded; the developer decides before it acts. Lead product designer from the first idea to launch, across Desktop, Hub, Docs and the CLI.
+- [Docker Desktop CLI Design System](/portfolio/cli-ds.html): One interface language for the terminal, first for people and then for agents: the CLI map, three principles, hints, building blocks and TUI guidelines. Shipped in docker agent, docker ai and the sbx TUI.
+
+Usage and business figures for these products are Docker's and stay internal; Javier walks through them in conversation.
+
+## Playground
+
+- [VCR](/playground/vcr/): replay Claude Code and Codex sessions like a tape.
+- [Figx](/playground/figx/docs/): preview Figma files offline, in the browser or the terminal.
+- [TUI.Studio](/playground/tui-studio/): a visual editor for terminal UI apps.
+- [tinyd](/playground/tinyd/): a tiny TUI for your containers.
+- [Conveyor](https://www.figma.com/community/plugin/1565512553751187067/conveyor): Figma plugin; CSV in, component instances out.
+- [Crane](https://www.figma.com/community/plugin/1532165468590908495/crane): Figma plugin; page scaffolding for Figma files.
+- [Loom](https://www.figma.com/community/plugin/1607014651330757534/loom-simple-text-replacer): Figma plugin; replace multiple text elements with lines from a text input.
+- [All projects](/playground/)
+
+## Talks
+
+- Riding artificial laziness: AI agents and safe AI sandboxes, Extremadura Digital Day 2026
+- The great filter, and the questions to ask yourself before building "product" in the AI era, LechazoConf 2026
+- Inference Engines: Running LLMs Locally. Serving local models with Docker Model Runner and Compose, Extremadura Digital Day 2025
+- AI Prompt Wars: design and AI on the command line, TRGCON 2025
+- [Full list](/about.md): ten talks, plus sketchnoting workshops.
+
+## Background
+
+- Staff Product Designer at Docker since 2023, leading AI and agentic UX.
+- Before: Lead Product Designer at Metrist, Sysdig, Netdata and Rstor/Atrio.
+- Earlier: twelve years founding and running digital product companies (CEO of Intexmedia, CPO of Delis.io and Uvalent, founder of Liqueed Studio).
+- Also: sketchnoter (Dibujando Charlas), speaker, mentor. Based in Cáceres, Spain; from Vitoria-Gasteiz.
+
+## More
+
+- [Everything in one file](/llms-full.txt): this index plus the full About and Resume.
+- [Resume](/resume.md): full resume in Markdown ([HTML](/resume.html), [PDF](/assets/javier-alonso-resume.pdf), [JSON](/data/resume.json)).
+- [About](/about.md): background, how I lead, talks, sketchnoting and community, in Markdown ([HTML](/about.html)).
+- LinkedIn: https://www.linkedin.com/in/javieralonsogomez/
+- GitHub: https://github.com/jalonsogo
+- X: https://x.com/oyabun
+- Email: hello [at] javieralonso [dot] com

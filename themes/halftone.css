@@ -1,4 +1,4 @@
-/* ————— skin: Halftone Press —————
+/* ----- skin: Halftone Press -----
    from examples/05-halftone: near-black print field, cream paper cards
    with coarse halftone dot texture, vermillion accents, serif display. */
 
@@ -141,7 +141,7 @@
 :root[data-skin="halftone"] .bento .tile .mini-cta,
 :root[data-skin="halftone"] .mini-cta { color: var(--verm); }
 
-/* ————— layout: hairline press nav + single-column index ————— */
+/* ----- layout: hairline press nav + single-column index ----- */
 :root[data-skin="halftone"] .top {
   position: sticky;
   top: 0;

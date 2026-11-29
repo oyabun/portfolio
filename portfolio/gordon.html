@@ -1,21 +1,20 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <script>(function(){try{var p=JSON.parse(localStorage.getItem('cryz-prefs'))||{};var e=document.documentElement;e.setAttribute('data-theme',p.theme||'system');e.setAttribute('data-accent',p.accent||'pink');if(p.mono)e.classList.add('cryz-mono');if(p.field)e.classList.add('cryz-field');if(p.tilt===false)e.classList.add('cryz-no-tilt');if(p.heroBg!==true)e.classList.add('cryz-no-hero-bg');if(p.heroIcons!==true)e.classList.add('cryz-no-hero-icons');}catch(_){}})();</script>
-  <script>(function(){try{if(localStorage.getItem('work-unlocked')!=='1')document.documentElement.classList.add('work-locked');}catch(_){document.documentElement.classList.add('work-locked');}})();</script>
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('cryz-prefs'))||{};var e=document.documentElement;e.setAttribute('data-theme',p.theme||'system');e.setAttribute('data-accent',p.accent||'pink');if(p.field)e.classList.add('cryz-field');if(p.tilt===false)e.classList.add('cryz-no-tilt');if(p.heroBg!==true)e.classList.add('cryz-no-hero-bg');if(p.heroIcons!==true)e.classList.add('cryz-no-hero-icons');}catch(_){}})();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="../favicon.ico">
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <meta name="color-scheme" content="light dark">
-  <title>Gordon: Designing Docker&rsquo;s AI Agent — Javier Alonso</title>
-  <meta name="description" content="Gordon, Docker's AI agent: from an early 2023 concept to a GA product across four surfaces. Interaction model, trust and permissions, the terminal experience, and first hands-on MCP experience.">
+  <title>Gordon: Troubleshooting where Docker problems happen · Javier Alonso</title>
+  <meta name="description" content="Gordon, Docker's AI assistant: how a failed container in Docker Desktop becomes a troubleshooting session, with context-based prompts, control over commands and one voice across surfaces.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css">
-  <script src="../themes/skin.js"></script>
+  <link rel="stylesheet" href="../style.css?v=mix65">
+  <script src="../themes/skin.js?v=mix19"></script>
 </head>
 <body>
 
@@ -26,209 +25,157 @@
       </a>
       <nav aria-label="Primary">
         <ul>
-          <li><a href="../#work">Work</a></li>
+          <li><a href="../">Home</a></li>
+          <li class="has-sub"><a href="../#work" aria-current="page">Work</a>
+            <ul class="subnav" aria-label="Selected work">
+              <li><a href="../portfolio/gordon.html" aria-current="page">Gordon <small>AI agent</small></a></li>
+              <li><a href="../portfolio/cli-ds.html">Docker CLI <small>design system</small></a></li>
+            </ul>
+          </li>
           <li class="has-sub"><a href="../playground/">Playground</a>
             <ul class="subnav" aria-label="Playground projects">
               <li><a href="../playground/vcr/">VCR <small>AI agent replay</small></a></li>
               <li><a href="../playground/figx/docs/">Figx <small>.fig viewer</small></a></li>
               <li><a href="../playground/tui-studio/">TUI.Studio <small>TUI editor</small></a></li>
               <li><a href="../playground/tinyd/">tinyd <small>container TUI</small></a></li>
+              <li><a href="../playground/#dibujandocharlas">Dibujandocharlas <small>sketchnotes</small></a></li>
               <li><a href="../playground/#conveyor">Conveyor <small>Figma plugin</small></a></li>
               <li><a href="../playground/#crane">Crane <small>Figma plugin</small></a></li>
+              <li><a href="../playground/#loom">Loom <small>Figma plugin</small></a></li>
               <li class="sub-all"><a href="../playground/">All playground <small>→</small></a></li>
             </ul>
           </li>
-          <li><a href="../about.html">About</a></li>
           <li><a href="../resume.html">Resume</a></li>
+          <li><a href="../about.html">About</a></li>
           <li><a href="#" data-mail>Contact</a></li>
-          <li><a class="cryz" href="../cryz.html" aria-label="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="c2" cx="13.5" cy="6.5" r=".5"/><circle class="c2" cx="17.5" cy="10.5" r=".5"/><circle class="c2" cx="8.5" cy="7.5" r=".5"/><circle class="c2" cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.436-.652-.436-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>theme</a></li>
+          <li><a class="cryz" href="#" aria-label="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="c2" cx="13.5" cy="6.5" r=".5"/><circle class="c2" cx="17.5" cy="10.5" r=".5"/><circle class="c2" cx="8.5" cy="7.5" r=".5"/><circle class="c2" cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.436-.652-.436-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>theme</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main class="detail">
+  <main class="detail case">
     <div class="wrap">
 
-      <p class="eyebrow" style="margin-bottom:8px">Case 01 / 06 — Selected Work</p>
+      <p class="eyebrow" style="margin-bottom:8px">Case 01 / 02 · Selected Work</p>
       <h1>Gordon</h1>
-      <p class="sub">Designing Docker&rsquo;s AI agent. From an early concept to a shipped product with free and paid plans.</p>
+      <p class="sub">Troubleshooting where Docker problems happen.</p>
 
-      <div class="leader"><b>Docker Labs / GenAI · Sole design owner</b><i aria-hidden="true"></i><span class="mono">2023–2026</span></div>
-      <div class="leader"><b>CLI / TUI · Desktop · Hub · Docs</b><i aria-hidden="true"></i><span class="mono">one agent, four surfaces</span></div>
 
-      <div class="screens" style="margin-bottom:32px">
-        <figure style="grid-column:1/-1"><img src="gordon/gordon-cover.png" alt="Gordon as a first-class tab in Docker Desktop beside the robot mascot, over the prompt 'What should I build, check, or explain?'" loading="lazy"><figcaption>One agent, designed for where developers already work.</figcaption></figure>
-        <figure class="wide draft"><div class="ph"><b>Video needed</b>30–60 s, no audio: one real task in Desktop or the terminal, from the question to an approved action. Add a poster frame and a one-line text summary for people who don&rsquo;t play it.</div><figcaption>Draft caption: Gordon fixing a failed container, start to finish.</figcaption></figure>
-      </div>
-
-      <section aria-label="At a glance">
-        <h2>At a glance</h2>
-        <ul>
-          <li><b>Part of the origin story.</b> In 2023 I was in the team that created an early concept around an assistant for Docker; it helped make the case for building an agent. Its interaction model carried into Gordon: intent in, command proposed, developer reviews before it runs.</li>
-          <li><b>Owned design end to end.</b> The only designer on Gordon from first concept to general availability with free and paid plans.</li>
-          <li><b>Set the direction with evidence.</b> Organized and led field research, combined it with CLI usage data, and focused the product on three workflows.</li>
-          <li><b>Designed the system, not only the feature.</b> I created and own DDS-CLI, Docker&rsquo;s CLI design system, still used by Docker Build, Docker Compose and cagent. The CLI / TUI I designed became the base for Gordon in the terminal and for cagent, now docker-agent.</li>
-          <li><b>Defined the trust model.</b> Designed how developers review, approve and control an agent that can change their environment.</li>
-          <li><b>Extended into the business.</b> Gordon became its own SKU with real paying users. I designed the upgrade path, usage visibility and MCP onboarding, which made Gordon the first place Docker users could test MCP servers.</li>
-        </ul>
+      <section aria-label="Overview" style="margin-top:48px">
+        <div class="case-meta">
+          <div class="leader"><b>Docker · Lead product designer</b><i aria-hidden="true"></i><span class="mono">first idea → launch → month 20</span></div>
+          <div class="leader"><b>Desktop · Hub · Docs · CLI</b><i aria-hidden="true"></i><span class="mono">one assistant, four surfaces</span></div>
+        </div>
+        <p>Gordon is Docker&rsquo;s AI assistant. I was the lead product designer, from the first idea to launch: ideation, UX design, POCs and prototypes in code, and Gordon&rsquo;s voice. It works across Docker Desktop, Docker Hub, Docker Docs and the command line. Here I focus on one interaction: a container that fails in Docker Desktop.</p>
+        <div class="stats" style="margin-top:24px">
+          <div class="stat"><b>Product</b><span>An AI assistant built into Docker Desktop, also available in the terminal with <code>docker ai</code></span></div>
+          <div class="stat"><b>My role</b><span>Product designer and lead: UX, prototypes in code, design-system contributions and Gordon&rsquo;s voice</span></div>
+          <div class="stat"><b>~2 years</b><span>from one month before launch to month 20</span></div>
+          <div class="stat"><b>4 surfaces</b><span>Docker Desktop, Docker Hub, Docker Docs and the command line</span></div>
+        </div>
+        <div class="gallery">
+          <figure><img src="../assets/ux/gordon/desktop-home.webp" alt="Gordon as a tab in Docker Desktop: the robot mascot above the prompt 'What should I build, check, or explain?', with controls for the kit, 'Ask before acting' and effort" width="2850" height="1732"><figcaption>Gordon, the assistant inside the desktop app for developers.</figcaption></figure>
+          <figure><img src="../assets/ux/gordon/gordon-cli.webp" alt="Gordon in the command line: a welcome screen with three suggested prompts, the connected tools and the session state" loading="lazy" width="1700" height="1264"><figcaption>The same Gordon in the command line, with <code>docker ai</code> (concept; the shipped version may differ).</figcaption></figure>
+          <figure><img src="../assets/ux/gordon/gordon-cli-session.webp" alt="A Gordon session in the terminal: the agent answers a request to scan running containers, lists each tool call with its result, and a side panel shows the session, the agents and the connected tools" loading="lazy" width="1701" height="1447"><figcaption>A Gordon session in the terminal: each tool call and its result, with the session, agents and tools at the side (concept).</figcaption></figure>
+        </div>
       </section>
 
       <section aria-label="The problem">
-        <h2>The problem: Docker knowledge arrives in steps</h2>
-        <p>Running one container is easy. Then come builds, dependencies, networking, volumes, Compose, security and optimization. Each step works until the next layer demands expertise the developer doesn&rsquo;t have yet.</p>
-        <p>Documentation answers general questions. It can&rsquo;t see the developer&rsquo;s container, project or error. The opportunity was help at the moment of friction, grounded in the developer&rsquo;s actual situation.</p>
-        <p><b>The question I framed for the team:</b> how do developers make progress without first mastering every Docker concept?</p>
-      </section>
-
-      <section aria-label="Origin">
-        <h2>Origin: an early concept that became the interaction model</h2>
-        <p>In 2023 I was in the team that created one concept around an assistant for Docker. It made the case for building an agent, and that is why I was brought in to design it.</p>
-        <p>Three ideas from that concept survived into the shipped product:</p>
-        <ul>
-          <li><b>Intent in, command out.</b> The developer states a goal (&ldquo;stop all my containers&rdquo;), and the agent proposes the exact Docker command.</li>
-          <li><b>Review before run.</b> Nothing executes until the developer sees and accepts it. This became the trust model.</li>
-          <li><b>Environment as context.</b> A question about a container is tied to that container and its state, not a blank chat.</li>
-        </ul>
-        <p>I then evolved the concept through Docker Ask and Docker WTF / WhaleTF, testing each live with developers.</p>
-        <div class="screens">
-          <figure><img src="gordon/gordon.png" alt="Gordon's robot mascot, a chrome head with two glowing blue eyes and an antenna" loading="lazy"><figcaption>Gordon, the robot the concept grew into.</figcaption></figure>
-          <figure class="draft"><div class="ph"><b>Image needed</b>The early concepts, dated: the 2023 assistant concept, Docker Ask, Docker WTF / WhaleTF. Label each as a prototype.</div><figcaption>Draft caption: three concepts before Gordon, and what each one taught us.</figcaption></figure>
-        </div>
-        <p class="draft"><span class="todo">One line per concept on what testing it with developers changed. That&rsquo;s the evidence that the concepts were tested, not just made.</span></p>
-      </section>
-
-      <section aria-label="Research">
-        <h2>Research: choosing where an agent earns its place</h2>
-        <p>A general assistant that answers anything would have been easy to ship and hard to trust. I pushed for focus: find the workflows where help matters most, and design deeply for those.</p>
-        <p>I organized and led field research with developers and tested early concepts live. I combined it with CLI usage data: the data showed <em>what</em> developers did; the sessions showed <em>why</em> they got stuck. Three workflows earned their place, with optimization alongside them as a follow-on task:</p>
-        <ul>
-          <li><b>Debug and troubleshoot.</b> Understand why something failed. Design focus: connect the failure to logs, state and a next step.</li>
-          <li><b>Build and containerize.</b> Get an app running in Docker. Design focus: make generated configuration understandable and reviewable.</li>
-          <li><b>Execute and manage.</b> Complete a Docker operation. Design focus: turn intent into a visible operation the developer can assess.</li>
-        </ul>
-      </section>
-
-      <section aria-label="Situational awareness">
-        <h2>Situational awareness: context as design material</h2>
-        <p>The core design principle I defined for Gordon was <em>agentic situational awareness</em>: the agent should understand the developer&rsquo;s situation before they explain it.</p>
-        <p>Where a request starts tells the agent most of what it needs. &ldquo;Explain this image&rdquo; from an image view, &ldquo;Why did this container exit?&rdquo; from a failed container, and &ldquo;Containerize this project&rdquo; from a working directory are different tasks. Each entry point carries the right context so the developer types less and gets a specific answer. I designed around five layers of context: <b>intent</b>, <b>surface and resource</b>, <b>project scope</b>, <b>runtime state and errors</b>, and <b>Docker knowledge</b>.</p>
-        <article class="usecase">
-          <h3>Put Gordon next to the problem instead of in a chat box</h3>
-          <dl>
-            <dt>Options</dt><dd>A chat, like most assistants, or entry points placed where problems happen.</dd>
-            <dt>What I decided</dt><dd>Entry points next to failed containers, images and other resources, with their context attached automatically.</dd>
-            <dt>Why</dt><dd>People are often vague about what they want, and a chat box puts all the work of explaining on them. Starting from the resource lets the agent fill in what the developer didn&rsquo;t say.</dd>
-            <dt>What it cost</dt><dd>More engineering for every surface, and less of the discoverability a single global chat gets for free.</dd>
-            <dt>What didn&rsquo;t work</dt><dd class="draft"><span class="todo">An entry point you placed that people ignored or that annoyed them, and what you did about it.</span></dd>
-          </dl>
-          <div class="screens uc-shot draft"><figure class="draft"><div class="ph"><b>Image needed</b>A failed container in Desktop with the Gordon entry point, then the answer that already knows which container and which error. If you have the early chat-only exploration, put it first.</div><figcaption>Draft caption: asking about a failure from the failure itself.</figcaption></figure></div>
-        </article>
-      </section>
-
-      <section aria-label="The terminal">
-        <h2>The terminal experience</h2>
-        <p>I did the full UI and UX of the CLI / TUI: a compelling way to work with multiple agents and multiple model providers from the command line. That design was reused in two places: Gordon in the terminal, and cagent (now docker-agent), Docker&rsquo;s framework for building and running agents. The patterns had to work for Gordon and for agents other teams and developers would build.</p>
-        <p>The core challenge was translating rich GUI interactions into a terminal without losing clarity. Many agents and providers in one stream; a keyboard model that doesn&rsquo;t claim every key and fight the developer&rsquo;s terminal habits; reviewing changes inline; and it all had to work on any OS and any theme, using only the ANSI color palette and basic Unicode for icons.</p>
-        <p>I didn&rsquo;t solve those constraints from scratch. Before Gordon, I led UX for Docker&rsquo;s CLI and created <b>DDS-CLI</b>, the Docker Design System for the command line. Its premise: any point where people and software exchange information is an interface, so the terminal deserves the same care for learnability, discoverability, readability and ease of use as a GUI. Foundations, blocks, interaction patterns and adoption tools, including guidance for Bubbletea and Lipgloss, the libraries engineers build with. DDS-CLI was adopted by Docker Build, Docker Compose and cagent, and is still in use. When Gordon needed a terminal experience, the foundations were already in place.</p>
-        <p>As of October 2026, docker-agent has about 4,400 GitHub stars and 500 forks, and ships preinstalled in Docker Desktop. The TUI is one of its core features.</p>
-        <div class="screens">
-          <figure><img src="../assets/ux/gordon/agent-flow.png" alt="Ask Gordon with tools panel and agent flow canvas (exploration)" loading="lazy"><figcaption>Ask Gordon with the tools panel and agent flow canvas (exploration).</figcaption></figure>
+        <h2>A container fails. Where do you start?</h2>
+        <p>Docker Desktop runs in the background. Developers are in their editor or terminal, not in front of our product. So when a container fails, they have to notice it, find the container, figure out what happened and then solve it. That is hardest for junior and mid-level developers, who are still learning Docker.</p>
+        <p>I looked at how people ask Gordon for help, and they rarely ask precise questions. They type &ldquo;redis&rdquo; or &ldquo;why is this failing&rdquo;. A developer looking at a failed container already knows what &ldquo;this&rdquo; refers to. Gordon needs that context too.</p>
+        <p>An empty text box does not help here. It hides what an assistant can do, and it asks people to know what to ask before they ask. So I designed from the objects people work with, not from a chat box.</p>
+        <div class="gallery">
+          <figure><img src="../assets/ux/gordon/desktop-images-panel.webp" alt="Docker Desktop's Images list with Gordon open in a side panel, suggesting 'Optimize my images', 'Fix the security issues' and 'Build a new image'" loading="lazy" width="1425" height="900"><figcaption>The same assistant with context: Gordon beside the Images list, with suggestions for the object on screen.</figcaption></figure>
         </div>
       </section>
 
-      <section aria-label="Four surfaces">
-        <h2>One agent, four surfaces</h2>
-        <p>I designed Gordon as one system across four surfaces, not four separate features. Each surface supplies different context and allows different actions, and the experience is honest about those limits.</p>
-        <ul>
-          <li><b>CLI / TUI.</b> Context: working directory, permitted environment access. Gordon can ask, propose and run actions after approval.</li>
-          <li><b>Docker Desktop.</b> Context: project scope, containers, images. Visual assistance and reviewed operations.</li>
-          <li><b>Docker Hub.</b> Context: repository, images, tags, metadata. Answers questions; hands off to Desktop to act.</li>
-          <li><b>Docker Docs.</b> Context: the page being read. Explains concepts.</li>
-        </ul>
-        <p><b>Hub hands off instead of acting.</b> Hub has no access to the local environment, so it answers questions and sends the developer to Desktop for anything that changes their setup. Other teams integrated Gordon into their own products, including Hub and Support; I set the patterns they built on and partnered with the Hub designers to fit them into Hub&rsquo;s format.</p>
+      <section aria-label="From error to session">
+        <h2>From a container error to a troubleshooting session</h2>
+        <p>Based on the status and type of the object, we offer different default prompts. If a container has an error, we show ready-to-use error-solving prompts. This shipped, and it was my design and idea.</p>
+        <div class="gallery">
+          <figure><img src="../assets/ux/gordon/ask-gordon-prompts.webp" alt="The Ask Gordon field on a container row, with four suggested questions about that container's entrypoint, environment variables, run time and security settings" loading="lazy" width="733" height="379"><figcaption>Suggested prompts for a container.</figcaption></figure>
+        </div>
+        <ol style="margin-top:24px">
+          <li><b>Docker detects the error.</b> Deterministic tools, plain code with no LLM, watch the system: container status, health, errors in logs. When a check fires, it emits an event. Being proactive does not mean letting a model decide when to speak. I proposed this approach to the engineers and they implemented it.</li>
+          <li><b>The developer sees an action where the problem is.</b> Instead of just notifying the user, we offer a clear call to action to use an LLM for exploring and fixing, with the prompt that fits that error.</li>
+          <li><b>Gordon opens with the context.</b> When it opens, Gordon grabs the immediate context of the object using deterministic tools. The person has nothing to explain, and there is no copying and pasting into another assistant.</li>
+        </ol>
         <div class="screens draft">
-          <figure class="wide draft"><div class="ph"><b>Image needed</b>The four surfaces side by side, with the same short label on each: what context it has, what it can do, what it can&rsquo;t. Date or version each screenshot.</div><figcaption>Draft caption: one agent, four surfaces, four sets of limits.</figcaption></figure>
+          <figure class="draft"><div class="ph"><b>Image needed · step 1</b>The error being detected: a container that is unhealthy or stopped unexpectedly.</div><figcaption>Draft caption: Docker notices the failure, with no model involved.</figcaption></figure>
+          <figure class="draft"><div class="ph"><b>Image needed · step 3</b>Gordon opening with the context of the failed container already loaded.</div><figcaption>Draft caption: Gordon starts from the container, not from a blank chat.</figcaption></figure>
         </div>
-        <h3>One task, end to end: containerizing an app</h3>
-        <p>Gordon inspects the project, generates a Dockerfile and Compose file for review, then builds and runs with approval.</p>
-        <div class="screens draft">
-          <figure class="draft"><div class="ph"><b>Image needed · 1/4</b>Pick the project directory and ask Gordon to containerize it.</div><figcaption>Draft caption: the request, with the directory as context.</figcaption></figure>
-          <figure class="draft"><div class="ph"><b>Image needed · 2/4</b>Gordon reports what it found in the project (language, framework, ports).</div><figcaption>Draft caption: what Gordon read before writing anything.</figcaption></figure>
-          <figure class="draft"><div class="ph"><b>Image needed · 3/4</b>Generated Dockerfile and Compose file in review, before anything is written to disk.</div><figcaption>Draft caption: the files, shown for review first.</figcaption></figure>
-          <figure class="draft"><div class="ph"><b>Image needed · 4/4</b>Approval to build and run, then the running container.</div><figcaption>Draft caption: one approval, then a running app.</figcaption></figure>
+        <p class="draft"><span class="todo">Add one example prompt for a specific error.</span></p>
+        <div class="gallery">
+          <figure><img src="../assets/ux/gordon/context-actions.webp" alt="The Containers list in Docker Desktop with a notice, '2 containers need your attention: 1 container unhealthy, 1 stopped unexpectedly', and the actions 'Ask Gordon' and 'View'" loading="lazy" width="2850" height="1732"><figcaption>Context-based actions, triggering Gordon when it can be applied.</figcaption></figure>
         </div>
-        <p class="draft"><span class="todo">Mark where context is used and where approval is asked. Say which version these screens are from.</span></p>
+        <p style="margin-top:24px">Gordon shows up where the problem is. The same idea is in search and in contextual menus. Other teams adopted the reusable Gordon patterns I designed, for example in Docker Docs and Docker Hub.</p>
+        <h3>Promoting Gordon only where it makes sense</h3>
+        <p>The same rule applies in the command line. When a build fails, the &ldquo;What&rsquo;s next?&rdquo; hint at the end of the output suggests debugging it with <code>docker ai</code>. It follows the hint rules of the CLI design system: it appears only when it helps with what the person is doing, and hints are not ads. A build that works does not mention Gordon.</p>
+        <div class="gallery">
+          <figure><img src="../assets/ux/gordon/cli-hint-docker-ai.webp" alt="A failed docker build in the terminal. After the error, a 'What's next?' block says: Build failed? Debug your build with Docker Agent, docker ai" loading="lazy" width="1760" height="1019"><figcaption>After a failed <code>docker build</code>, the hint offers <code>docker ai</code>.</figcaption></figure>
+        </div>
+        <p class="draft"><span class="todo">Name the patterns that other teams adopted.</span></p>
+
+        <h3>Two entries, one loop: a question or an event, and the person decides</h3>
+        <p>People reach Gordon in two ways. A person asks a vague question, such as &ldquo;redis&rdquo; or &ldquo;why is this failing?&rdquo;, in the app or with <code>docker ai</code> in a terminal. Or the monitors raise an event: plain code, no LLM, watching container status, health and logs. Both follow the same path.</p>
+        <ol class="path">
+          <li><span>1 · Read</span><b>Gordon resolves and reads the situation</b><small>It walks the knowledge graph from the named objects to what they were built from and what they use. It knows the page, the containers that are running or failing, and the policies in force.</small></li>
+          <li><span>2 · Propose</span><b>It proposes an action</b><small>It shows the plan first, with a one-click action.</small></li>
+          <li class="now"><span>3 · Decide</span><b>The person decides</b><small>Approve, adjust or reject. The person sets the autonomy.</small></li>
+          <li><span>4 · Act</span><b>It acts and leaves a trail</b><small>Undo when the risk is low, and an audit of what happened.</small></li>
+        </ol>
+        <p>The detection and the context are deterministic code, with no LLM. The decision is the person&rsquo;s. Anything irreversible waits for approval.</p>
       </section>
 
-      <section aria-label="Trust">
-        <h2>Trust: designing for an agent that can delete things</h2>
-        <p>Gordon can run <code>docker rm</code>, rewrite a Dockerfile, or prune volumes. A wrong action can destroy a developer&rsquo;s work. I designed the trust model that decides when Gordon acts, when it asks, and what the developer sees before saying yes. The principle: <b>an approval must be a real decision, not a reflex.</b> Every review shows what will run, which resource it affects, and whether it can be undone.</p>
-        <p>The model has three levels of control: <b>ask every time</b> (the default), <b>session approval</b>, and <b>auto-approve</b> for developers who want speed and accept the risk. Destructive operations get extra safeguards through command classification by danger, so routine reads pass quietly and risky operations demand a deliberate decision.</p>
-        <article class="usecase">
-          <h3>Stop asking about every command</h3>
-          <dl>
-            <dt>Before</dt><dd>The first version asked for approval on every command, from a harmless <code>docker ps</code> to <code>docker system prune</code>. When everything asks, developers stop reading and click yes, which defeats the point of asking.</dd>
-            <dt>What we changed</dt><dd>We shipped a command classifier with several risk levels. Read-only commands run without interrupting. Approval is kept for commands that change or delete something. <span class="todo">Which part was yours (the levels, the prompt design, pushing for it) and which was engineering&rsquo;s?</span></dd>
-            <dt>What it cost</dt><dd class="draft"><span class="todo">A command the classifier got wrong, or an edge case where &ldquo;safe&rdquo; wasn&rsquo;t.</span></dd>
-            <dt>How we knew</dt><dd>Fewer complaints and a higher NPS. The figures are under NDA. <span class="todo">Say where the signal came from (feedback pipeline, support, NPS survey) even if the numbers stay private.</span></dd>
-          </dl>
-          <div class="screens uc-shot draft"><figure class="draft"><div class="ph"><b>Image needed</b>Two short sessions doing the same task: before, five approval prompts in a row; after, one prompt on the destructive step. A recording reads better than stills.</div><figcaption>Draft caption: the same task, before and after the classifier.</figcaption></figure></div>
-        </article>
-        <div class="screens">
-          <figure><img src="../assets/ux/gordon/permission-read.png" alt="Permission flow: temporary read grant" loading="lazy"><figcaption>Permission flow: temporary read grant, quiet by design.</figcaption></figure>
-          <figure><img src="../assets/ux/gordon/permission-write.png" alt="Permission flow: confirmation before replacing the Dockerfile" loading="lazy"><figcaption>Permission flow: the operation, the affected resource and the decision, before anything is replaced.</figcaption></figure>
-        </div>
-      </section>
-
-      <section aria-label="Beyond the interaction">
-        <h2>Beyond the interaction: product, business, research ops</h2>
-        <p><b>Docker&rsquo;s first hands-on MCP experience.</b> Gordon was the first experience where Docker users could test an MCP server. It was designed as a first-class MCP client, so developers could try their servers inside a real agent before relying on them. Add an MCP server in Docker Desktop, click once, and it&rsquo;s available in Gordon: no configuration files to edit, and a first-class UI for exploring servers. I designed the onboarding that removes the setup entirely. The broader catalog story lives in <a href="mcp.html">the MCP Toolkit case</a>.</p>
-        <p><b>Its own product, with paying users.</b> Gordon was sold as its own SKU, with free and paid plans and real paying customers. That made the experience around usage and value a design problem, not just a billing one. I designed usage and budget visibility and the upgrade path, so developers understood their remaining capacity and their next step before hitting a wall.</p>
-        <p><b>Research as an ongoing system.</b> Beyond the early field sessions, I built a Qualtrics feedback pipeline and authored a continuous research plan. The team kept learning after launch instead of relying on one round of research.</p>
-        <div class="screens">
-          <figure><img src="../assets/ux/gordon/new-chat.png" alt="New chat empty state with suggestions (shipped onboarding)" loading="lazy"><figcaption>New chat empty state with suggestions, the shipped onboarding.</figcaption></figure>
+      <section aria-label="Control">
+        <h2>Giving developers control over commands</h2>
+        <p>Acting raises the stakes, so control is a design element, not a setting. I designed a system to classify the impact of the commands. It tells the developer what a command may change before they decide whether to proceed. This shipped.</p>
+        <p class="draft"><span class="todo">Add the levels, one example, and a screenshot of the approval UI. Say what you designed versus what the team built.</span></p>
+        <p>I also prototyped permissions modals and custom rules, and a prompt-first prototype where people set the agent&rsquo;s autonomy and control its effort. The idea is to match control to risk: hard-to-reverse actions need approval, and low-risk ones can run and be reviewed afterwards.</p>
+        <div class="gallery">
+          <figure><img src="../assets/ux/gordon/prototype-flows.webp" alt="An overview of the Gordon prototype: connected screens grouped as Gordon, Gordon: Context, Notifications, Reset Thread, Knowledge and Gordon CLI" loading="lazy" width="1097" height="1065"><figcaption>The prototype flows: Ask Gordon, context, notifications and the CLI.</figcaption></figure>
         </div>
       </section>
 
-      <section class="draft" aria-label="How I used AI">
-        <h2>How I used AI on this project</h2>
-        <p class="draft"><span class="todo">Write this one yourself, about one concrete moment. Skip the tool list. Answer four things: what you used it for (research synthesis, prototyping the TUI, writing copy for prompts?); what exactly you tried (a prompt you refined, rules you gave it, a Figma MCP flow); what went wrong and where you stopped and did it by hand; and which part of the result is yours and why you chose it. Then connect it to an outcome: if it made you faster, what did you do with the time?</span></p>
-        <div class="screens draft">
-          <figure class="wide draft"><div class="ph"><b>Image or video needed</b>A short silent screen recording of that moment works better than screenshots.</div><figcaption>Draft caption: to write once the text exists.</figcaption></figure>
-        </div>
+      <section aria-label="What we saw">
+        <h2>What we saw</h2>
+        <p>People who start from an in-context entry point come back more than people who do not, in both cohorts I checked. We also ran evals on the default prompts that change with the status of the object, to check the quality of the answers based on scenarios.</p>
+        <p class="draft"><span class="todo">Say what the evals showed, in words, and what the two cohorts are.</span></p>
       </section>
 
-      <section aria-label="Impact">
-        <h2>Impact</h2>
-        <div class="stats">
-          <div class="stat"><b>Pilot → GA</b><span>Nov 2024 → Jun 2026</span></div>
-          <div class="stat"><b>~13×</b><span>step-up at the Ask Gordon launch</span></div>
-          <div class="stat"><b>~22×</b><span>monthly request growth</span></div>
-          <div class="stat"><b>~4,400</b><span>GitHub stars on docker-agent</span></div>
-        </div>
-        <ul style="margin-top:24px">
-          <li><b>Concept to commercial product.</b> From an early internal concept to a GA agent across four surfaces, sold as its own SKU with paying users.</li>
-          <li><b>Beyond one product.</b> DDS-CLI is still used by Docker Build, Compose and cagent; the CLI / TUI design became the base for docker-agent, preinstalled in Docker Desktop; Gordon was Docker&rsquo;s first hands-on MCP experience, and other teams integrated it into their products.</li>
-          <li><b>A research-led product strategy.</b> Field research and usage data focused Gordon on debugging, containerization and operations instead of a general chat.</li>
-          <li><b>A trust model for agentic actions.</b> The multi-level command classifier ended permission fatigue; the permission pattern became the reference for other agent dialogs across Docker.</li>
-          <li><b>Continuous learning built in.</b> A feedback pipeline and research plan that outlived the launch.</li>
+      <section aria-label="Results">
+        <h2>Results</h2>
+        <ul>
+          <li><b>Gordon stayed reachable.</b> When Docker Desktop was rebuilt, the redesign prototype kept the global action that opens Gordon.</li>
+          <li><b>Gordon became part of the system.</b> Its component gaps are tickets in the shared backlog of the design system.</li>
+          <li><b>Gordon&rsquo;s needs became requirements.</b> The lead of the redesign asked me to shape Gordon&rsquo;s part of the new architecture, with usage data guiding the decisions.</li>
         </ul>
-        <p class="caveat">Growth reflects many contributors; design was a necessary enabler. &ldquo;Requests&rdquo; include background agentic calls. Figures approximate, current to Jul 2026.</p>
-        <p class="draft"><span class="todo">The homepage tile says 69 → 119,739 monthly active users, but this page doesn&rsquo;t. Either add it here or take it off the tile.</span></p>
+        <p>The data does not show that my work changed usage, and I do not claim the growth.</p>
       </section>
 
-      <section aria-label="Reflection">
-        <h2>Reflection</h2>
-        <p>Designing an agent is designing a relationship of trust. The interface is only part of it. The rest is deciding what the agent knows, when it acts, and how the developer stays in control.</p>
-        <p class="draft"><span class="todo">Add one decision you&rsquo;d revisit and what you saw that makes you think so. The paragraph above is a belief; this would be a lesson.</span></p>
+      <section aria-label="Proposal">
+        <h2>Following the problem across objects: my proposal</h2>
+        <p>Everything is built from or belongs to something else. A container is created from an image, the image is built from a Dockerfile, and the container may belong to a Compose project. A container also has networks, volumes and bind mounts. The cause often sits on a different node from the symptom.</p>
+        <div class="screens draft">
+          <figure class="wide draft"><div class="ph"><b>Image needed</b>A diagram of the objects and how they relate, or a screenshot of a POC.</div><figcaption>Draft caption: the primitives and how they relate.</figcaption></figure>
+        </div>
+        <p>I proposed a knowledge graph so that, from the object in context, Gordon would walk the edges in either direction: up to what it was made from, down to what it uses. A failing container may point back to the image that produced it, or across to a volume it mounts. For a prompt like &ldquo;redis&rdquo;, Gordon would find the images, containers and Compose services around that name and ask, &ldquo;Do you mean the container or the image?&rdquo;</p>
+        <p>I built basic proofs of concept. They showed a deterministic way to grab the actual status of the system for the context, and also how to grab the knowledge graph from an object. It is still a proposal.</p>
+      </section>
+
+      <section aria-label="Voice">
+        <h2>One voice across surfaces</h2>
+        <p>I was asked to define Gordon&rsquo;s voice and personality. A second assistant in another product was being rebranded as Gordon, and engineers proposed a shared base prompt so Gordon sounds like Gordon wherever it appears. I worked on the voice for the app, the command line and the web. Voice, not values: it defines how Gordon sounds and behaves, and it stays separate from Gordon&rsquo;s tools, knowledge and safety rules.</p>
+        <p class="draft"><span class="todo">Say what you decided and whether it shipped, without sharing the soul itself.</span></p>
       </section>
 
       <hr class="dash">
 
       <nav class="back-nav" aria-label="Project navigation">
         <a href="../#work">← Back to work</a>
-        <a href="mcp.html">Next: MCP Toolkit &amp; Catalog →</a>
+        <a href="cli-ds.html">Next: Docker Desktop CLI Design System →</a>
       </nav>
 
     </div>
@@ -239,15 +186,17 @@
       <nav aria-label="Footer">
         <a href="#" data-mail>email</a>
         <a href="https://www.linkedin.com/in/javieralonsogomez/" target="_blank" rel="noopener">linkedin</a>
-        <a href="https://x.com/oyabun" target="_blank" rel="noopener">twitter</a>
+        <a href="https://x.com/oyabun" target="_blank" rel="noopener">x</a>
         <a href="../#work">work</a>
       </nav>
+      <small class="agent-note">For agents: <a href="../llms.txt">llms.txt</a> · <a href="../about.md">about.md</a> · <a href="../resume.md">resume.md</a> · <a href="../#agents">MCP</a></small>
       <a class="to-top" href="#">↑</a>
     </div>
   </footer>
 
-  <script src="../cryz.js" defer></script>
+  <script src="../cryz.js?v=mix5" defer></script>
+  <script src="../gallery.js?v=5" defer></script>
+  <script src="../dither-hover.js?v=7" defer></script>
   <script src="../email.js" defer></script>
-  <script src="../work-gate.js" defer></script>
 </body>
 </html>
