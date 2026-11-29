@@ -24,7 +24,7 @@ Staff Product Designer with 20+ years in digital products, the last decade on mo
 - Built functional proof-of-concepts (beyond prototypes) combining LLM tools (Claude, v0, Lovable) with the CLI and developer workflows, accelerating validation and driving adoption in beta programs.
 - Worked side by side with engineers every day: defined features, not only designed them, and coded prototypes in the product codebase to settle open questions before they reached the roadmap.
 
-### Metrist.io (Ceased Operations) · Lead Product Designer
+### Metrist.io (Ceased Operations) · Founding Product Designer
 *2021 - 2022 · Remote*
 
 - Zero to one design lead at an early-stage metrics startup: built the brand identity, design system (Petal UI Kit), and first product interfaces.
@@ -54,14 +54,14 @@ Staff Product Designer with 20+ years in digital products, the last decade on mo
 - Built and maintained a multi-product design system, enabling consistency and faster delivery across multiple engineering teams.
 - Partnered closely with RStor's technical teams in California to ensure alignment between cutting-edge HPC capabilities and usable product experiences.
 
-### Delis.io (intrapreneurship, Ceased Operations) · CPO
+### Delis.io (Ceased Operations) · Founder / CEO
 *2012 - 2016*
 
 - A smart shopping cart in the cloud, pitched as “the Fintonic of the grocery cart”: recipes became basket orders on any device, with cheapest-supermarket comparison, allergen warnings and a revenue-share model for food publishers.
-- Intrapreneurship project inside Intexmedia: owned the full product specification from concept to MVP.
+- Started it as a project inside Intexmedia, built the team and owned the full product specification from concept to MVP.
 - Raised the pre-seed round; the project closed when the follow-on round didn't land.
 
-### Uvalent (Ceased Operations) · CPO
+### Uvalent (Ceased Operations) · Co-Founder / CPO
 *2011 - 2012*
 
 - Led product as CPO for an HRM startup backed by Intexmedia (cash + tech-angel sweat equity) while the company acted as its tech provider.

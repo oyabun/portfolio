@@ -43,8 +43,8 @@ Usage and business figures for these products are Docker's and stay internal; Ja
 ## Background
 
 - Staff Product Designer at Docker since 2023, leading AI and agentic UX.
-- Before: Lead Product Designer at Metrist, Sysdig, Netdata and Rstor/Atrio.
-- Earlier: twelve years founding and running digital product companies (CEO of Intexmedia, CPO of Delis.io and Uvalent, founder of Liqueed Studio).
+- Before: Founding Product Designer at Metrist, and Lead Product Designer at Sysdig, Netdata and Rstor/Atrio.
+- Earlier: twelve years founding and running digital product companies (CEO of Intexmedia, founder and CEO of Delis.io, co-founder and CPO of Uvalent, founder of Liqueed Studio).
 - Also: sketchnoter (Dibujando Charlas), speaker, mentor. Based in Cáceres, Spain; from Vitoria-Gasteiz.
 
 ## More
