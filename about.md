@@ -14,6 +14,17 @@ I design for developers. I was a developer before moving into design, and I stil
 - **Systems that save work.** I build systems, not one-off screens. The [CLI design system](/portfolio/cli-ds.html) I wrote is the base for docker agent, docker ai and the sbx TUI, and other teams reuse the [Gordon](/portfolio/gordon.html) patterns I designed. Teams adopt them because they save work, not because they are mandated.
 - **Trust before titles.** I don't lean on a title. Engineers trust my calls because I flag risks early, write decisions down, and change my mind when someone has a better idea. I go deep into the technology, I dogfood every product I work on, and I build my own tools along the way to be more productive.
 
+## How I work with AI
+
+- **Agents in Docker Sandboxes.** I use [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) extensively for work. My agents run there, and I talk to them through a GUI I built for myself.
+- **Context first.** I work quite hard at the beginning of each session, crafting the context with references, before I ask for anything.
+- **My own skills and MCPs.** I code my own skills, and even MCP servers, to help with my tools.
+- **Lazy on purpose.** I like to be lazy. That does not mean not working. It means that when a task repeats, I find a workaround to make it easy.
+- **Design in code.** I design in code a lot. Sometimes I use Figma for fine-tuning, through the Figma MCP.
+- **In parallel, then consolidate.** Most of the time I explore multiple flows in parallel. Then I consolidate them based on data, feedback and taste.
+
+What I use: Claude, OpenCode with Qwen 3.8, two Hermes agents, Agentation, Playwright and the Figma MCP.
+
 ## Drawing talks
 
 Alongside product work I draw conferences. [Dibujando Charlas](https://dibujandocharlas.com) is two decades of sketchnotes taken live at developer events. [Vogue España](https://www.vogue.es/belleza/articulos/sketchnoting-apuntes-notas-visuales-mejorar-concentracion-memoria-trabajo) ran a feature on it, I did graphic recording for the UN World Food Programme and for the European Commission's [S4D4C](https://www.s4d4c.eu/day-by-day-review-of-scidipnet2021/) science diplomacy meeting, and I have taught it since 2015 to project managers, professionals and kids.

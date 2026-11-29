@@ -27,7 +27,7 @@
     { id: 'bento', label: 'Bento', icon: '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/>' },
     { id: 'minimal', label: 'Minimal', icon: '<line x1="5" x2="19" y1="7" y2="7"/><line x1="5" x2="19" y1="12" y2="12"/><line x1="5" x2="13" y1="17" y2="17"/>' }
   ];
-  var FIELD_DEFAULTS = { pixel: 4, noise: 1, levels: 7, speed: 1, curve: 1.35, top: 1.08, pos: -34, opacity: 0.25, color: 'default' };
+  var FIELD_DEFAULTS = { pixel: 4, noise: 1, levels: 7, speed: 1, curve: 1.35, top: 1.08, pos: -32, opacity: 0.2, color: 'default' };
   var FIELD_COLORS = [['default', 'Default (accent)'], ['#ea3f8b', 'Hibiscus'], ['#ff6b4a', 'Coral'], ['#f5a623', 'Amber'], ['#6b9b37', 'Moss'], ['#14b8a6', 'Teal'], ['#3b82f6', 'Ocean'], ['#8b5cf6', 'Violet'], ['#8e8e96', 'Mono']];
   var FIELD_SLIDERS = [
     { key: 'pixel', label: 'Pixel size', min: 1, max: 12, step: 1 },

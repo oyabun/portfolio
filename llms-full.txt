@@ -1,13 +1,13 @@
 # Javier Alonso
 
-> Staff Product Designer at Docker, leading AI and agentic UX. Designs the agents developers run on their own machines, and the part that asks permission first. Twenty years in developer tools, infrastructure and security. Based in Cáceres, Spain; remote, Europe and US hours.
+> Staff Product Designer at Docker, leading AI and agentic UX. Designs the agents developers run on their own machines, and the part that asks permission first. Twenty years in digital products, the last decade in developer tools, infrastructure and security. Based in Cáceres, Spain; remote, Europe and US hours.
 
 ## For agents
 
 This site has a remote MCP server (Streamable HTTP). Add `https://mcp.javieralonso.com/mcp` as a connector in Claude, Cursor or any MCP client, or follow [/prompt.md](/prompt.md) to install it yourself:
 
 - `about_javier`: short bio and links.
-- `list_work`: the two case studies, with a one-line outcome, years and URL each.
+- `list_work`: the three case studies, with a one-line outcome, years and URL each.
 - `read_resume`: roles, dates, skills.
 - `contact`: how to reach Javier; does not send anything.
 
@@ -17,7 +17,7 @@ Without MCP, read the Markdown: [/about.md](/about.md) and [/resume.md](/resume.
 
 - [Gordon, Docker's AI assistant](/portfolio/gordon.html): Troubleshooting where Docker problems happen. When a container fails, deterministic checks detect it, Gordon is offered where the problem is, and it opens with the context already loaded; the developer decides before it acts. Lead product designer from the first idea to launch, across Desktop, Hub, Docs and the CLI.
 - [Docker Desktop CLI Design System](/portfolio/cli-ds.html): One interface language for the terminal, first for people and then for agents: the CLI map, three principles, hints, building blocks and TUI guidelines. Shipped in docker agent, docker ai and the sbx TUI.
-- [Model Runner & MCP Toolkit](/portfolio/model-runner-mcp.html): Docker Model Runner and the Docker MCP Toolkit, tools for developers using and exploring AI, built to work like images: a catalog, a card to decide from, one step to get it, and a home in Docker Desktop. Design lead for two teams at the same time.
+- [Model Runner & MCP Toolkit](/portfolio/model-runner-mcp.html): Docker Model Runner and the Docker MCP Toolkit, tools for developers using and exploring AI, built to work like images: a catalog, a card to decide from, one step to get it, and a home in Docker Desktop. Lead product designer for two teams at the same time.
 
 Usage and business figures for these products are Docker's and stay internal; Javier walks through them in conversation.
 
@@ -66,6 +66,17 @@ I design for developers. I was a developer before moving into design, and I stil
 - **End to end.** I take products end to end, from a vague brief to something real. That includes coding alongside the developers and coding proofs of concept to validate ideas.
 - **Systems that save work.** I build systems, not one-off screens. The [CLI design system](/portfolio/cli-ds.html) I wrote is the base for docker agent, docker ai and the sbx TUI, and other teams reuse the [Gordon](/portfolio/gordon.html) patterns I designed. Teams adopt them because they save work, not because they are mandated.
 - **Trust before titles.** I don't lean on a title. Engineers trust my calls because I flag risks early, write decisions down, and change my mind when someone has a better idea. I go deep into the technology, I dogfood every product I work on, and I build my own tools along the way to be more productive.
+
+### How I work with AI
+
+- **Agents in Docker Sandboxes.** I use [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) extensively for work. My agents run there, and I talk to them through a GUI I built for myself.
+- **Context first.** I work quite hard at the beginning of each session, crafting the context with references, before I ask for anything.
+- **My own skills and MCPs.** I code my own skills, and even MCP servers, to help with my tools.
+- **Lazy on purpose.** I like to be lazy. That does not mean not working. It means that when a task repeats, I find a workaround to make it easy.
+- **Design in code.** I design in code a lot. Sometimes I use Figma for fine-tuning, through the Figma MCP.
+- **In parallel, then consolidate.** Most of the time I explore multiple flows in parallel. Then I consolidate them based on data, feedback and taste.
+
+What I use: Claude, OpenCode with Qwen 3.8, two Hermes agents, Agentation, Playwright and the Figma MCP.
 
 ### Drawing talks
 

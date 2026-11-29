@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=mix82">
-  <script src="../themes/skin.js?v=mix20"></script>
+  <link rel="stylesheet" href="../style.css?v=mix88">
+  <script src="../themes/skin.js?v=mix22"></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="1f46b7c4-a2a7-4c7a-b74c-7883e0dd9a79"></script>
 </head>
 <body>
@@ -65,11 +65,11 @@
 
       <section aria-label="Overview" style="margin-top:48px">
         <div class="case-meta">
-          <div class="leader"><b>Docker · Design lead</b><i aria-hidden="true"></i><span class="mono">plus front-end on the model cards</span></div>
+          <div class="leader"><b>Docker · Lead product designer</b><i aria-hidden="true"></i><span class="mono">plus front-end on the model cards</span></div>
           <div class="leader"><b>Two teams</b><i aria-hidden="true"></i><span class="mono">4 to 6 developers each, plus EM and PM</span></div>
           <div class="leader"><b>Desktop · CLI · Hub</b><i aria-hidden="true"></i><span class="mono">two teams at once, one idea</span></div>
         </div>
-        <p>When Docker moved into AI, two new things landed on developers&rsquo; machines at once: local inference with models, and containerized MCP servers. I led the design of both at the same time, for two different teams: <a href="https://docs.docker.com/ai/model-runner/" target="_blank" rel="noopener">Docker Model Runner</a> and the <a href="https://docs.docker.com/ai/mcp-catalog-and-toolkit/toolkit/" target="_blank" rel="noopener">Docker MCP Toolkit</a> with its catalog, across Docker Desktop, the CLI and Docker Hub, from the first concept to shipped product. One gives a developer a model to talk to. The other gives that model, or any assistant, tools to act with. Everything shown on this page shipped.</p>
+        <p>When Docker moved into AI, two new things landed on developers&rsquo; machines at once: local inference with models, and containerized MCP servers. I led the design of both at the same time, for two different teams: <a href="https://docs.docker.com/ai/model-runner/" target="_blank" rel="noopener">Docker Model Runner</a> and the <a href="https://docs.docker.com/ai/mcp-catalog-and-toolkit/toolkit/" target="_blank" rel="noopener">Docker MCP Toolkit</a> with its catalog, across Docker Desktop, the CLI and Docker Hub, from the first concept to shipped product. One gives a developer a model to talk to. The other gives that model, or any assistant, tools to act with. Everything shown on this page shipped, except one proposal that is marked as such.</p>
         <p>Most developers were still exploring: trying a model to see what it can do, giving an assistant one tool to see if it helps. I solved both with the same idea: make the new thing behave like something developers already know how to use, a Docker image.</p>
         <p>Each team had four to six developers, an engineering manager and a product manager. I kept both unblocked with a regular cadence: regular syncs, mockups shared for async review, and patterns reused from other designers so nothing was invented twice. I followed the issues and pull requests of both teams, so I knew what was changing before it reached me.</p>
         <div class="gallery">
@@ -96,28 +96,6 @@
           <li class="now"><span>3 · Get</span><b>One step</b><small><code>docker model pull</code>, add a server and connect a client, or <code>docker compose up</code> for everything at once.</small></li>
           <li><span>4 · Use</span><b>A home in Desktop</b><small>Models and servers listed next to containers and images.</small></li>
         </ol>
-        <h3>One file, one line: the whole setup with Compose</h3>
-        <p>Because models and MCP servers behave like images, they fit in the file developers already use to describe an application. A <a href="https://docs.docker.com/ai/compose/models-and-compose/" target="_blank" rel="noopener">Compose file</a> can declare the services, the AI models they use, and the <a href="https://docs.docker.com/ai/mcp-catalog-and-toolkit/mcp-gateway/" target="_blank" rel="noopener">MCP gateway</a> with its servers. One line, <code>docker compose up</code>, brings up the whole thing, and a teammate gets the same setup from the same file.</p>
-        <figure class="codefile">
-          <figcaption><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>compose.yaml</span></figcaption>
-          <pre><code><span class="k">services</span><span class="p">:</span>
-  <span class="k">app</span><span class="p">:</span>
-    <span class="k">build</span><span class="p">:</span><span class="s"> .</span>
-    <span class="k">depends_on</span><span class="p">:</span>
-      <span class="p">- </span><span class="s">mcp-gateway</span>
-    <span class="k">models</span><span class="p">:</span>
-      <span class="p">- </span><span class="s">llm                   </span><span class="c"># the app gets the model's endpoint and name</span>
-
-  <span class="k">mcp-gateway</span><span class="p">:</span>
-    <span class="k">image</span><span class="p">:</span><span class="s"> docker/mcp-gateway:latest</span>
-    <span class="k">command</span><span class="p">:</span>
-      <span class="p">- </span><span class="s">--transport=sse</span>
-      <span class="p">- </span><span class="s">--servers=duckduckgo  </span><span class="c"># the MCP servers this app can use</span>
-
-<span class="k">models</span><span class="p">:</span>
-  <span class="k">llm</span><span class="p">:</span>
-    <span class="k">model</span><span class="p">:</span><span class="s"> ai/gemma3</span></code></pre>
-        </figure>
         <p>The cost of the idea is that neither is really an image. VRAM and context length do not fit that mental model, and neither do credentials or trust. Those are the places where the design had to add something new.</p>
       </section>
 
@@ -134,9 +112,8 @@
         <ul>
           <li><b>In the CLI,</b> <code>docker model search</code>, <code>docker model pull</code> and <code>docker model run</code> follow the loop developers already use for images, and <code>docker model info</code> carries what the image model cannot: whether this model fits your hardware.</li>
           <li><b>In Desktop,</b> a Models view sits next to containers and images. You pull a model from the Docker Hub tab, and from the Local tab you open a chat with it in one click, the fastest way to find out if a model is any good for your task.</li>
-          <li><b>For people who do not know which model they need,</b> I designed a task-first flow, which shipped: a few questions that narrow the catalog to a shortlist.</li>
         </ul>
-        <p>The trade-off was density: someone who just wants &ldquo;a coding model&rdquo; sees more numbers than they need. The card serves people who know what they want, and the flow serves people who do not.</p>
+        <p>The trade-off was density: someone who just wants &ldquo;a coding model&rdquo; sees more numbers than they need. The card serves people who already know what they are looking for.</p>
         <div class="gallery">
           <figure><img src="../assets/ux/model-runner/dmr-cli-info.webp" alt="docker model info in the terminal: model details, then a compatibility block with the VRAM of the machine, the VRAM needed, and a highlighted answer to Runnable: slow inference" loading="lazy" width="1632" height="1200"><figcaption><code>docker model info</code> answers &ldquo;will it run here?&rdquo; before the download: this machine has 8 GB, the model needs more than 10 GB.</figcaption></figure>
           <figure><img src="../assets/ux/model-runner/dmr-cli-search.webp" alt="docker model search in the terminal: a table of models with architecture, parameters, quantization and description, and a hint with the next command" loading="lazy" width="1609" height="709"><figcaption><code>docker model search</code>: compare from the terminal, with the next step as a hint.</figcaption></figure>
@@ -147,6 +124,13 @@
           <figure><img src="../assets/ux/model-runner/dmr-requests.webp" alt="The Requests tab of a model: each request with its prompt, tools, status, context usage and duration" loading="lazy" width="1400" height="900"><figcaption>Requests: every call to the model, with its status and how much of the context window it used. The failed one went over the context limit.</figcaption></figure>
           <figure><img src="../assets/ux/model-runner/dmr-request-overview.webp" alt="Inspect request, overview: response metadata, token usage, the prompt and the response with processing time and speed" loading="lazy" width="1400" height="900"><figcaption>Inspecting one request: tokens, context usage, timing and speed.</figcaption></figure>
         </div>
+      </section>
+
+      <section aria-label="Proposal">
+        <h2>Not shipped: choosing a model by task</h2>
+        <p>The card works for people who know what a quantization is. Many developers do not, and they should not need to. So I designed a task-first flow: a few questions about what you want to do and the machine you have, which narrow the catalog to a shortlist, each with the reason it was picked.</p>
+        <p>It did not ship. <span class="todo">One sentence on why: priorities, timing, or what replaced it.</span> I keep it here because it is the part of this work I would push for next: turning technical requirements into a decision a less expert person can make.</p>
+        <p class="draft"><span class="todo">Three images of the flow: the question the person gets, how the answer changes the options, and the recommendation with its explanation.</span></p>
       </section>
 
       <section aria-label="MCP">
@@ -173,15 +157,44 @@
         <p>Gordon was the first place Docker users could try an MCP server: add one in Docker Desktop, click once, and it is available to the agent, with no configuration file to edit.</p>
       </section>
 
+      <section aria-label="Compose">
+        <h2>One file, one line</h2>
+        <p>Because models and MCP servers behave like images, they fit in the file developers already use to describe an application. A <a href="https://docs.docker.com/ai/compose/models-and-compose/" target="_blank" rel="noopener">Compose file</a> can declare the services, the AI models they use, and the <a href="https://docs.docker.com/ai/mcp-catalog-and-toolkit/mcp-gateway/" target="_blank" rel="noopener">MCP gateway</a> with its servers. One line, <code>docker compose up</code>, brings up the whole thing, and a teammate gets the same setup from the same file.</p>
+        <details class="more">
+          <summary>See an example Compose file</summary>
+        <figure class="codefile">
+          <figcaption><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>compose.yaml</span></figcaption>
+          <pre><code><span class="k">services</span><span class="p">:</span>
+  <span class="k">app</span><span class="p">:</span>
+    <span class="k">build</span><span class="p">:</span><span class="s"> .</span>
+    <span class="k">depends_on</span><span class="p">:</span>
+      <span class="p">- </span><span class="s">mcp-gateway</span>
+    <span class="k">models</span><span class="p">:</span>
+      <span class="p">- </span><span class="s">llm                   </span><span class="c"># the app gets the model's endpoint and name</span>
+
+  <span class="k">mcp-gateway</span><span class="p">:</span>
+    <span class="k">image</span><span class="p">:</span><span class="s"> docker/mcp-gateway:latest</span>
+    <span class="k">command</span><span class="p">:</span>
+      <span class="p">- </span><span class="s">--transport=sse</span>
+      <span class="p">- </span><span class="s">--servers=duckduckgo  </span><span class="c"># the MCP servers this app can use</span>
+
+<span class="k">models</span><span class="p">:</span>
+  <span class="k">llm</span><span class="p">:</span>
+    <span class="k">model</span><span class="p">:</span><span class="s"> ai/gemma3</span></code></pre>
+        </figure>
+        </details>
+      </section>
+
       <section aria-label="What happened">
         <h2>What happened</h2>
         <p>These are public facts about the two products. They are the result of two teams&rsquo; work, not of the design alone.</p>
         <ul>
           <li><b>Model Runner went from beta to general availability in five months.</b> It gave developers an integrated, polished way to run models locally: find a model, check that it fits the machine, pull it, chat with it and inspect its requests, all inside the tool they already had open. No separate app and no new account. Beta came in Docker Desktop 4.40 (March 2025) and general availability in 4.45 (August 2025), per the <a href="https://docs.docker.com/desktop/release-notes/" target="_blank" rel="noopener">release notes</a>.</li>
           <li><b>The MCP Catalog passed one million pulls in weeks.</b> Giving an assistant a tool went from editing a JSON file by hand to one click on a server you can trust, and developers took it up fast. Docker announced the catalog in April 2025 with <a href="https://www.docker.com/press-release/docker-extends-ai-momentum-with-mcp-tools-built-for-developers/" target="_blank" rel="noopener">100+ servers</a>. On 1 July it wrote: <a href="https://www.docker.com/blog/docker-mcp-catalog-secure-way-to-discover-and-run-mcp-servers/" target="_blank" rel="noopener">&ldquo;In just weeks, our Docker MCP Catalog has surpassed 1 million pulls&rdquo;</a>. It now lists <a href="https://docs.docker.com/ai/mcp-catalog-and-toolkit/" target="_blank" rel="noopener">300+ verified servers</a>.</li>
-          <li><b>People choose for their task, not a default.</b> That was the goal of the catalog and the card, and the public pull counts show it. Use is spread across many models and servers instead of piling onto one: on 29 November 2026, <a href="https://hub.docker.com/r/ai/gemma3" target="_blank" rel="noopener"><code>ai/gemma3</code></a> had 1.17 million pulls and <a href="https://hub.docker.com/r/mcp/playwright" target="_blank" rel="noopener"><code>mcp/playwright</code></a> had 3.0 million, with several others close behind.</li>
+          <li><b>Both catalogs are in use.</b> On Docker Hub, on 29 November 2026, <a href="https://hub.docker.com/r/ai/gemma3" target="_blank" rel="noopener"><code>ai/gemma3</code></a> had 1.17 million pulls and <a href="https://hub.docker.com/r/mcp/playwright" target="_blank" rel="noopener"><code>mcp/playwright</code></a> had 3.0 million. These numbers show adoption. They do not show why people chose them, or whether the card helped.</li>
           <li><b>The model card became the standard.</b> The card I designed and coded is now the reference layout for model metadata across Docker Hub.</li>
         </ul>
+        <p>What would show the effect of the design itself is different data: watching people choose a model, how many pulls end in a failed run for lack of memory, and how many people who open the catalog reach a first successful tool call.</p>
         <p class="caveat">Funnel and usage figures inside the product are Docker&rsquo;s and stay internal. I am happy to walk through them in conversation.</p>
       </section>
 
@@ -203,7 +216,7 @@
           <li><b>Compose.</b> <a href="https://docs.docker.com/ai/compose/models-and-compose/" target="_blank" rel="noopener">Define AI models in Docker Compose</a>, and <a href="https://github.com/docker/compose-for-agents" target="_blank" rel="noopener">docker/compose-for-agents</a>, example projects that declare an agent, its models and its MCP servers in one file.</li>
           <li><b>Docker MCP Toolkit.</b> <a href="https://docs.docker.com/ai/mcp-catalog-and-toolkit/toolkit/" target="_blank" rel="noopener">Product documentation</a>: the catalog, profiles, the gateway, the supported clients, and the security defaults.</li>
         </ul>
-        <p class="caveat">Every feature on this page shipped. The screens are from my design files, so names and details may differ from the released product, which keeps changing. The product descriptions follow Docker&rsquo;s public documentation.</p>
+        <p class="caveat">Every feature on this page shipped, except the task-first flow, which is marked as a proposal. The screens are from my design files, so names and details may differ from the released product, which keeps changing. The product descriptions follow Docker&rsquo;s public documentation.</p>
       </section>
 
       <hr class="dash">
@@ -230,7 +243,7 @@
     </div>
   </footer>
 
-  <script src="../cryz.js?v=mix6" defer></script>
+  <script src="../cryz.js?v=mix7" defer></script>
   <script src="../gallery.js?v=7" defer></script>
   <script src="../dither-hover.js?v=7" defer></script>
   <script src="../email.js" defer></script>

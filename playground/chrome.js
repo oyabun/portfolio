@@ -137,10 +137,21 @@
     '.pgc-note a{color:inherit;text-decoration:underline;text-underline-offset:2px}',
     '.pgc-spacer{height:' + H + 'px}',
     '@media (max-width:1000px){.pgc-tags{display:none}}',
+    /* on a phone the project comes first: the notes are a sheet that slides up from the
+       bottom when asked for, and a small pill at the bottom says they are there */
+    '.pgc-peek,.pgc-shade{display:none}',
     '@media (max-width:640px){.pgc-wm,.pgc-bs,.pgc-desc,.pgc-dot{display:none}' +
-      '.pgc-note{width:calc(100vw - 24px);left:12px;bottom:12px}' +
-      '.pgc-note-close{left:calc(100vw - 52px)}' +
-      'html.pgc-note-open body{padding-left:0}html.pgc-note-open .pgc-side{left:0 !important}}'
+      '.pgc-note{top:auto;left:0;right:0;bottom:0;width:auto;max-height:78vh;border-radius:20px 20px 0 0;border-bottom:0;padding:30px 22px calc(28px + env(safe-area-inset-bottom));transform:translateY(100%)}' +
+      '.pgc-note::before{content:"";position:absolute;top:10px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--line)}' +
+      '.pgc-note-close{position:absolute;top:18px;right:14px;left:auto}' +
+      'html.pgc-note-open body{padding-left:0}html.pgc-note-open .pgc-side{left:0 !important}' +
+      '.pgc-shade{display:block;position:fixed;inset:0;z-index:2147482998;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s ease}' +
+      'html.pgc-note-open .pgc-shade{opacity:1;pointer-events:auto}' +
+      '.pgc-peek{display:flex;align-items:center;gap:10px;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147482997;padding:11px 14px;border:1px solid var(--menuline);border-radius:14px;background:var(--menu);color:var(--fg);box-shadow:var(--shadow);font:500 13.5px/1.35 var(--sans);text-align:left;cursor:pointer;transition:transform .3s var(--spring),opacity .2s ease}' +
+      '.pgc-peek b{font-weight:700;flex:none}' +
+      '.pgc-peek span{flex:1;min-width:0;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '.pgc-peek i{flex:none;font-style:normal;font-weight:600}' +
+      'html.pgc-note-open .pgc-peek{transform:translateY(140%);opacity:0;pointer-events:none}}'
   ].join('\n');
   document.head.appendChild(style);
 
@@ -155,7 +166,9 @@
   var noteHtml = hasNote
     ? '<div class="pgc-note open"><div class="pgc-note-head"><span class="ttl">' + cur.name + '</span>' + (cur.type ? '<span class="role">' + cur.type + ' experiment</span>' : '') + '</div>' +
       sec('What it is', cur.what) + sec('Why I built it', cur.why) + sec('What I wanted to learn', cur.learn) + sec('What I finally learned', cur.learned) + sec('Shoutout', cur.thanks) +
-      '<button class="pgc-note-close" aria-label="Close notes">&#10005;</button></div>'
+      '<button class="pgc-note-close" aria-label="Close notes">&#10005;</button></div>' +
+      '<div class="pgc-shade" aria-hidden="true"></div>' +
+      '<button class="pgc-peek" type="button" aria-label="About ' + cur.name + ': open the notes"><b>' + cur.name + '</b><span>' + (cur.desc || '') + '</span><i>Notes &#8593;</i></button>'
     : '';
 
   var rootEl = document.createElement('div');
@@ -197,7 +210,12 @@
       note.classList.toggle('open', noteBtn.checked);
       document.documentElement.classList.toggle('pgc-note-open', noteBtn.checked);
     }
+    /* on a phone the notes start closed, so the project is what you see first */
+    if (window.matchMedia('(max-width:640px)').matches) noteBtn.checked = false;
     noteBtn.addEventListener('change', syncNote);
+    var peek = rootEl.querySelector('.pgc-peek'), shade = rootEl.querySelector('.pgc-shade');
+    if (peek) peek.addEventListener('click', function () { noteBtn.checked = true; syncNote(); });
+    if (shade) shade.addEventListener('click', function () { noteBtn.checked = false; syncNote(); });
     var closeBtn = rootEl.querySelector('.pgc-note-close');
     if (closeBtn) closeBtn.addEventListener('click', function () { noteBtn.checked = false; syncNote(); });
     syncNote();
