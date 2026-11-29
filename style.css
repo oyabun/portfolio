@@ -1084,7 +1084,8 @@ a.tile:hover .study .arrow { transform: translateX(4px); }
 /* the two half tiles: picture on top, then the same type sizes as the playground cards */
 :root:not([data-skin="minimal"]) #work .t-half { padding: 32px; }
 :root:not([data-skin="minimal"]) #work .t-half .tile-art { aspect-ratio: 2 / 1; margin-top: 20px; }
-:root:not([data-skin="minimal"]) #work .t-half .tile-art .shot { width: 66%; }
+:root:not([data-skin="minimal"]) #work .t-half .tile-art .shot { width: 54%; } /* the screenshot floats inside its frame, with air above and below */
+:root:not([data-skin="minimal"]) #work .bento > .t-gordon .tile-art .shot { width: 58%; }
 :root:not([data-skin="minimal"]) #work .t-half h3 { margin-top: 24px; }
 :root:not([data-skin="minimal"]) #work .t-half .blurb { max-width: 52ch; }
 /* the lead tile keeps a larger title, one step above the cards instead of nearly double */
