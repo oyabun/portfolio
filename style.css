@@ -1079,8 +1079,17 @@ a.tile:hover .study .arrow { transform: translateX(4px); }
 :root:not([data-skin="minimal"]) #work .bento { grid-auto-rows: auto; }
 :root:not([data-skin="minimal"]) #work .bento > .t-gordon { grid-column: 1 / -1; grid-row: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: auto auto auto 1fr auto; column-gap: 40px; padding: 40px; }
 :root:not([data-skin="minimal"]) #work .bento > .t-gordon > * { grid-column: 1; }
-:root:not([data-skin="minimal"]) #work .bento > .t-gordon > .tile-art { grid-column: 2; grid-row: 1 / -1; margin: 0; aspect-ratio: auto; min-height: 360px; align-self: stretch; }
+:root:not([data-skin="minimal"]) #work .bento > .t-gordon > .tile-art { grid-column: 2; grid-row: 1 / -1; margin: 0; aspect-ratio: auto; min-height: 300px; align-self: stretch; }
 :root:not([data-skin="minimal"]) #work .bento > .tile:not(.t-gordon) { grid-column: span 2; }
+/* the two half tiles: picture on top, then the same type sizes as the playground cards */
+:root:not([data-skin="minimal"]) #work .t-half { padding: 32px; }
+:root:not([data-skin="minimal"]) #work .t-half .tile-art { aspect-ratio: 2 / 1; margin-top: 20px; }
+:root:not([data-skin="minimal"]) #work .t-half .tile-art .shot { width: 66%; }
+:root:not([data-skin="minimal"]) #work .t-half h3 { margin-top: 24px; }
+:root:not([data-skin="minimal"]) #work .t-half .blurb { max-width: 52ch; }
+/* the lead tile keeps a larger title, one step above the cards instead of nearly double */
+:root:not([data-skin="minimal"]) #work .t-gordon h3 { font-size: 28px; line-height: 1.25; margin-top: 20px; }
+:root:not([data-skin="minimal"]) #work .t-gordon .blurb { font-size: 15px; }
 @media (max-width: 900px) {
   :root:not([data-skin="minimal"]) #work .bento > .t-gordon { display: flex; padding: 32px; }
   :root:not([data-skin="minimal"]) #work .bento > .t-gordon > .tile-art { aspect-ratio: 16 / 9; min-height: 0; margin-top: 20px; }

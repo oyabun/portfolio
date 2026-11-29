@@ -5,7 +5,7 @@
   var KEY = 'cryz-prefs';
   var SKINS_ENABLED = true; /* Design row: Bento (original) / Minimal */
   var TOGGLES = [
-    { id: 'field', label: 'Dusk field', def: false },
+    { id: 'field', label: 'Dusk field', def: true },
     { id: 'lens', label: 'Pixel lens', def: false },
     { id: 'roles', label: 'Role animation', def: false }, /* the rotating role in the home page headline */
     { id: 'cards', label: 'Link cards', def: true }       /* the mini cards that appear when hovering some links */ /* the dither lens that follows the pointer over images (dither-hover.js) */

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <script>(function(){try{var p=JSON.parse(localStorage.getItem('cryz-prefs'))||{};var e=document.documentElement;e.setAttribute('data-theme',p.theme||'system');e.setAttribute('data-accent',p.accent||'pink');if(p.field)e.classList.add('cryz-field');if(p.tilt===false)e.classList.add('cryz-no-tilt');if(p.heroBg!==true)e.classList.add('cryz-no-hero-bg');if(p.heroIcons!==true)e.classList.add('cryz-no-hero-icons');}catch(_){}})();</script>
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('cryz-prefs'))||{};var e=document.documentElement;e.setAttribute('data-theme',p.theme||'system');e.setAttribute('data-accent',p.accent||'pink');if(p.field!==false)e.classList.add('cryz-field');if(p.tilt===false)e.classList.add('cryz-no-tilt');if(p.heroBg!==true)e.classList.add('cryz-no-hero-bg');if(p.heroIcons!==true)e.classList.add('cryz-no-hero-icons');}catch(_){}})();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="favicon.ico">
@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400&family=Jost:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=mix80">
-  <script src="themes/skin.js?v=mix19"></script>
+  <link rel="stylesheet" href="style.css?v=mix82">
+  <script src="themes/skin.js?v=mix20"></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="1f46b7c4-a2a7-4c7a-b74c-7883e0dd9a79"></script>
 </head>
 <body>
@@ -142,7 +142,7 @@
             </div>
           </a>
 
-          <a class="tile t-gordon" href="portfolio/cli-ds.html" aria-label="Docker Desktop CLI Design System: one interface language for the terminal.">
+          <a class="tile t-half" href="portfolio/cli-ds.html" aria-label="Docker Desktop CLI Design System: one interface language for the terminal.">
             <div class="tile-top">
               <span class="tile-index">02 / 03 · Docker Desktop CLI Design System</span>
               <span class="tile-icon" aria-hidden="true">
@@ -161,7 +161,7 @@
             </div>
           </a>
 
-          <a class="tile t-gordon" href="portfolio/model-runner-mcp.html" aria-label="Model Runner and MCP Toolkit: tools for developers using and exploring AI.">
+          <a class="tile t-half" href="portfolio/model-runner-mcp.html" aria-label="Model Runner and MCP Toolkit: tools for developers using and exploring AI.">
             <div class="tile-top">
               <span class="tile-index">03 / 03 · Model Runner &amp; MCP Toolkit</span>
               <span class="tile-icon" aria-hidden="true">
@@ -723,7 +723,7 @@ void main(){
   </script>
 
   <script src="nav.js" defer></script>
-  <script src="cryz.js?v=mix5" defer></script>
+  <script src="cryz.js?v=mix6" defer></script>
   <script>
   /* Role lens: choosing a role in the headline changes what is shown first.
      0 AI Product Designer (the default page) · 1 Product Builder · 2 Speaker · 3 Sketchnoter.

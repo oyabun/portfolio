@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <script>(function(){try{var p=JSON.parse(localStorage.getItem('cryz-prefs'))||{};var e=document.documentElement;e.setAttribute('data-theme',p.theme||'system');e.setAttribute('data-accent',p.accent||'pink');if(p.field)e.classList.add('cryz-field');if(p.tilt===false)e.classList.add('cryz-no-tilt');if(p.heroBg!==true)e.classList.add('cryz-no-hero-bg');if(p.heroIcons!==true)e.classList.add('cryz-no-hero-icons');}catch(_){}})();</script>
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('cryz-prefs'))||{};var e=document.documentElement;e.setAttribute('data-theme',p.theme||'system');e.setAttribute('data-accent',p.accent||'pink');if(p.field!==false)e.classList.add('cryz-field');if(p.tilt===false)e.classList.add('cryz-no-tilt');if(p.heroBg!==true)e.classList.add('cryz-no-hero-bg');if(p.heroIcons!==true)e.classList.add('cryz-no-hero-icons');}catch(_){}})();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="../favicon.ico">
@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=mix80">
-  <script src="../themes/skin.js?v=mix19"></script>
+  <link rel="stylesheet" href="../style.css?v=mix82">
+  <script src="../themes/skin.js?v=mix20"></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="1f46b7c4-a2a7-4c7a-b74c-7883e0dd9a79"></script>
 </head>
 <body>
@@ -177,10 +177,10 @@
         <h2>What happened</h2>
         <p>These are public facts about the two products. They are the result of two teams&rsquo; work, not of the design alone.</p>
         <ul>
-          <li><b>Model Runner went from beta to general availability in five months.</b> Beta in Docker Desktop 4.40 (31 March 2025), generally available in 4.45 (28 August 2025). The request inspector shipped in 4.44, three weeks before. Source: <a href="https://docs.docker.com/desktop/release-notes/" target="_blank" rel="noopener">Docker Desktop release notes</a>.</li>
-          <li><b>The MCP Catalog passed one million pulls in weeks.</b> It was announced in April 2025 with <a href="https://www.docker.com/press-release/docker-extends-ai-momentum-with-mcp-tools-built-for-developers/" target="_blank" rel="noopener">100+ servers</a>, and the Toolkit became part of Docker Desktop in 4.42 (4 June 2025). On 1 July 2025 Docker wrote: <a href="https://www.docker.com/blog/docker-mcp-catalog-secure-way-to-discover-and-run-mcp-servers/" target="_blank" rel="noopener">&ldquo;In just weeks, our Docker MCP Catalog has surpassed 1 million pulls&rdquo;</a>. The catalog now lists <a href="https://docs.docker.com/ai/mcp-catalog-and-toolkit/" target="_blank" rel="noopener">300+ verified servers</a>.</li>
-          <li><b>People pull many different things.</b> On Docker Hub, on 29 November 2026, <a href="https://hub.docker.com/r/ai/gemma3" target="_blank" rel="noopener"><code>ai/gemma3</code></a> had 1.17 million pulls and <a href="https://hub.docker.com/r/mcp/playwright" target="_blank" rel="noopener"><code>mcp/playwright</code></a> had 3.0 million, with several other models and servers close behind.</li>
-          <li><b>The card outlived the launch.</b> It became the reference layout for model metadata across Hub.</li>
+          <li><b>Model Runner went from beta to general availability in five months.</b> It gave developers an integrated, polished way to run models locally: find a model, check that it fits the machine, pull it, chat with it and inspect its requests, all inside the tool they already had open. No separate app and no new account. Beta came in Docker Desktop 4.40 (March 2025) and general availability in 4.45 (August 2025), per the <a href="https://docs.docker.com/desktop/release-notes/" target="_blank" rel="noopener">release notes</a>.</li>
+          <li><b>The MCP Catalog passed one million pulls in weeks.</b> Giving an assistant a tool went from editing a JSON file by hand to one click on a server you can trust, and developers took it up fast. Docker announced the catalog in April 2025 with <a href="https://www.docker.com/press-release/docker-extends-ai-momentum-with-mcp-tools-built-for-developers/" target="_blank" rel="noopener">100+ servers</a>. On 1 July it wrote: <a href="https://www.docker.com/blog/docker-mcp-catalog-secure-way-to-discover-and-run-mcp-servers/" target="_blank" rel="noopener">&ldquo;In just weeks, our Docker MCP Catalog has surpassed 1 million pulls&rdquo;</a>. It now lists <a href="https://docs.docker.com/ai/mcp-catalog-and-toolkit/" target="_blank" rel="noopener">300+ verified servers</a>.</li>
+          <li><b>People choose for their task, not a default.</b> That was the goal of the catalog and the card, and the public pull counts show it. Use is spread across many models and servers instead of piling onto one: on 29 November 2026, <a href="https://hub.docker.com/r/ai/gemma3" target="_blank" rel="noopener"><code>ai/gemma3</code></a> had 1.17 million pulls and <a href="https://hub.docker.com/r/mcp/playwright" target="_blank" rel="noopener"><code>mcp/playwright</code></a> had 3.0 million, with several others close behind.</li>
+          <li><b>The model card became the standard.</b> The card I designed and coded is now the reference layout for model metadata across Docker Hub.</li>
         </ul>
         <p class="caveat">Funnel and usage figures inside the product are Docker&rsquo;s and stay internal. I am happy to walk through them in conversation.</p>
       </section>
@@ -230,7 +230,7 @@
     </div>
   </footer>
 
-  <script src="../cryz.js?v=mix5" defer></script>
+  <script src="../cryz.js?v=mix6" defer></script>
   <script src="../gallery.js?v=7" defer></script>
   <script src="../dither-hover.js?v=7" defer></script>
   <script src="../email.js" defer></script>
