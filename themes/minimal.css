@@ -330,7 +330,4 @@
     .chip-role { display: inline-flex; width: auto; margin: 0; padding: 0; font-size: 1em; }
   }
 }
-
-/* home: the specialisation leads the statement */
-@media all { [data-skin="minimal"] .hero-whisper strong { display: block; font-size: 19px; line-height: 1.4; margin-bottom: 8px; } }
 @media all { [data-skin="minimal"] #path > .wrap > .eyebrow { display: none; } [data-skin="minimal"] #path.work { padding-bottom: 0; } }

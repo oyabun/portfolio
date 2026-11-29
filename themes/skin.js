@@ -24,7 +24,7 @@
         link.id = 'nan-skin-css';
         document.head.appendChild(link);
       }
-      link.href = base + '/' + id + '.css?v=31';
+      link.href = base + '/' + id + '.css?v=32';
     }
     if (id === 'os' && !osScript) {
       osScript = document.createElement('script');
