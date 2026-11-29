@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
   <style>
     /* ---- embedded figx viewer, scoped under #figx-app ----
        Every selector here is prefixed so nothing leaks onto (or clashes
@@ -502,33 +502,29 @@ VECTOR  Icon          6:10212</span>
           everywhere else.
         </p>
       </div>
-      <figure class="terminal tui-demo">
-        <div class="term-bar"><span></span><span></span><span></span></div>
+      <figure class="tui-demo">
+        <div class="tui-bar"><span></span><span></span><span></span><em>figx canvas design.fig</em></div>
         <img src="assets/cli/cli-demo.gif" width="1260" height="756" loading="lazy"
-             alt="The figx terminal UI: browsing pages, zooming into a page, filtering the gallery, reading the tokens and switching theme" />
+             alt="The figx terminal UI in its Figx light theme: browsing pages, zooming into a page, filtering the gallery and reading the tokens" />
       </figure>
       <div class="tui-tabs">
         <article>
-          <img src="assets/cli/cli-canvas.png" width="1260" height="756" loading="lazy" alt="Canvas tab: the page list beside a zoomable page" />
-          <h3><kbd>F1</kbd> Canvas</h3>
+          <h3><kbd>F1</kbd>Canvas</h3>
           <p>Pan and zoom a page with the page list beside it. Vectors render sharp again at each zoom level, and <kbd>s</kbd> saves a PNG of the view.</p>
         </article>
         <article>
-          <img src="assets/cli/cli-browse.png" width="1260" height="756" loading="lazy" alt="Browse tab: a thumbnail gallery filtered by name" />
-          <h3><kbd>F2</kbd> Browse</h3>
+          <h3><kbd>F2</kbd>Browse</h3>
           <p>A thumbnail gallery. Type to filter, Enter for full screen, Enter again to pick. The pick is printed, so it pipes into <code>export</code>.</p>
         </article>
         <article>
-          <img src="assets/cli/cli-tokens.png" width="1260" height="756" loading="lazy" alt="Tokens tab: variables per mode and styles, with colour swatches" />
-          <h3><kbd>F3</kbd> Tokens</h3>
+          <h3><kbd>F3</kbd>Tokens</h3>
           <p>The variables of the file, per mode, and its styles. Also the tokens used by the node you highlighted in Browse.</p>
         </article>
+        <article>
+          <h3><kbd>F4</kbd>Themes</h3>
+          <p>The same four as the web viewer. It respects <code>NO_COLOR</code>, and every interactive action is also a flag.</p>
+        </article>
       </div>
-      <ul class="tui-notes">
-        <li><b>Keyboard first.</b> Arrows or <kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd> to move, <kbd>+</kbd> <kbd>-</kbd> <kbd>0</kbd> to zoom and fit.</li>
-        <li><b>Four themes.</b> The same as the web viewer. <kbd>F4</kbd> cycles them, or set <code>--theme</code>.</li>
-        <li><b>Respects your terminal.</b> <code>NO_COLOR</code> and <code>--no-color</code> are honoured, and nothing interactive is ever required: every action is also a flag.</li>
-      </ul>
     </section>
   </main>
 

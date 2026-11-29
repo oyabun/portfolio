@@ -833,23 +833,27 @@ body {
 }
 
 .terminal {
-  background: #2a1526;
+  /* the same light window as the terminal UI capture below */
+  border: 1px solid var(--line);
   border-radius: 12px;
+  background: #fdf9f5;
   overflow: hidden;
-  box-shadow: 0 18px 40px -18px rgba(67, 33, 58, 0.5);
+  box-shadow: 0 18px 40px -26px rgba(67, 33, 58, 0.35);
 }
 
 .term-bar {
   display: flex;
   gap: 7px;
-  padding: 13px 15px;
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
 }
 
 .term-bar span {
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: #4a2f44;
+  background: var(--line);
 }
 
 .term-bar span:nth-child(1) { background: var(--blush); }
@@ -857,17 +861,17 @@ body {
 .term-bar span:nth-child(3) { background: var(--leaf); }
 
 .terminal pre {
-  padding: 2px 22px 24px;
+  padding: 18px 22px 22px;
   font-family: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1.85;
-  color: #d9c9d3;
+  color: var(--ink);
   overflow-x: auto;
 }
 
-.t-p  { color: var(--amber); }
-.t-o  { color: #b59cb0; }
-.t-ok { color: #8fb573; }
+.t-p  { color: var(--mauve); font-weight: 600; }
+.t-o  { color: var(--muted); }
+.t-ok { color: var(--leaf); }
 
 .cli-list {
   list-style: none;
@@ -887,7 +891,9 @@ body {
   border-radius: 5px;
 }
 
-/* ================= Terminal UI ================= */
+/* ================= Terminal UI =================
+   Same grid as the rest of the page: a centred head like the hero, a framed capture
+   the width of the code card, and a four-column row with dividers like the features. */
 .tui {
   position: relative;
   z-index: 1;
@@ -895,7 +901,7 @@ body {
 }
 .tui-head {
   max-width: 620px;
-  margin: 0 auto 36px;
+  margin: 0 auto 32px;
   text-align: center;
 }
 .tui-head h2 {
@@ -911,58 +917,65 @@ body {
   color: var(--muted);
 }
 .tui-demo {
-  max-width: 880px;
+  max-width: 782px; /* the width of the code card above */
   margin: 0 auto;
-  background: #0f0f12; /* the colour of the UI's own Clean Dark theme, so the frame and the capture read as one window */
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fdf9f5; /* the background of the UI's Figx light theme, so frame and capture read as one window */
+  overflow: hidden;
+  box-shadow: 0 18px 40px -26px rgba(67, 33, 58, 0.35);
 }
-.tui-demo img, .tui-tabs img {
-  display: block;
-  width: 100%;
-  height: auto;
+.tui-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
 }
+.tui-bar span { width: 11px; height: 11px; border-radius: 50%; background: var(--blush); }
+.tui-bar span:nth-child(2) { background: var(--amber); }
+.tui-bar span:nth-child(3) { background: var(--leaf); }
+.tui-bar em {
+  margin-left: 10px;
+  font: normal 12px/1 ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  color: var(--faint);
+}
+.tui-demo img { display: block; width: 100%; height: auto; }
 .tui-tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-  margin-top: 44px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 48px;
 }
-.tui-tabs img {
-  border-radius: 8px;
-  box-shadow: 0 10px 26px -14px rgba(67, 33, 58, 0.5);
-}
+.tui-tabs article { padding: 10px 30px; }
+.tui-tabs article + article { border-left: 1px solid var(--line); }
 .tui-tabs h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--serif);
-  font-size: 19px;
+  font-size: 17.5px;
   font-weight: 600;
-  margin: 18px 0 6px;
+  margin-bottom: 8px;
 }
-.tui-tabs p, .tui-notes {
-  font-size: 14px;
-  line-height: 1.65;
+.tui-tabs p {
+  font-size: 13px;
+  line-height: 1.6;
   color: var(--muted);
 }
 .tui kbd {
   font-family: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 500;
   color: var(--plum);
   border: 1px solid var(--line);
   border-bottom-width: 2px;
   border-radius: 5px;
   padding: 1px 5px;
-  margin-right: 2px;
   background: #fff;
 }
-.tui-notes {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-  margin: 36px 0 0;
-  padding: 28px 0 0;
-  border-top: 1px solid var(--line);
-}
-.tui-notes b { color: var(--ink); font-weight: 600; }
+.tui-tabs p kbd { margin: 0 2px; }
 
 /* ================= Footer ================= */
 .site-footer {
@@ -1037,13 +1050,18 @@ body {
   .hero-sub br { display: none; }
   .cli { grid-template-columns: 1fr; gap: 28px; }
   .cli-copy > p:not(.eyebrow) { max-width: none; }
-  .tui-tabs, .tui-notes { grid-template-columns: 1fr; }
+  .tui-tabs { grid-template-columns: repeat(2, 1fr); row-gap: 28px; }
+  .tui-tabs article + article { border-left: none; }
+  .tui-tabs article:nth-child(even) { border-left: 1px solid var(--line); }
   .tui-head h2 { font-size: 28px; }
 }
 
 @media (max-width: 600px) {
   .features { grid-template-columns: 1fr; }
   .feature:nth-child(even) { border-left: none; }
+  .tui-tabs { grid-template-columns: 1fr; }
+  .tui-tabs article { padding: 4px 0; }
+  .tui-tabs article:nth-child(even) { border-left: none; }
   .site-nav { gap: 16px; }
   .nav-link { display: none; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
