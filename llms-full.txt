@@ -1,6 +1,6 @@
 # Javier Alonso
 
-> Staff Product Designer at Docker, leading AI and agentic UX. Designs the agents developers run on their own machines, and the part that asks permission first. Twenty years in digital products, the last decade in developer tools, infrastructure and security. Based in Cáceres, Spain; remote, Europe and US hours.
+> Staff Product Designer at Docker, leading AI and agentic UX. An AI-native designer working where design, UX and code meet: turns technical complexity into human capability, and builds with AI as much as designing for it. Twenty years in digital products, the last decade in developer tools, infrastructure and security. Based in Cáceres, Spain; remote, Europe and US hours.
 
 ## For agents
 

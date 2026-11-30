@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  // resume-export.js: adds a "Download" pill (TXT / MD / RTF / PDF) to the resume actions.
+  // resume-export.js: adds a "Download" pill (TXT / MD / RTF / JSON / PDF) to the resume actions.
   // Each file is built in the browser from data/resume.json at click time, so
   // the downloads never drift from the page.
 
@@ -11,6 +11,7 @@
     { ext: "txt", label: "Plain text", mime: "text/plain;charset=utf-8", build: toText },
     { ext: "md", label: "Markdown", mime: "text/markdown;charset=utf-8", build: toMarkdown },
     { ext: "rtf", label: "Rich text", mime: "application/rtf", build: toRtf },
+    { ext: "json", label: "JSON Resume", mime: "application/json;charset=utf-8", build: toJson }, /* jsonresume.org schema */
     { ext: "pdf", label: "PDF", href: "assets/javier-alonso-resume.pdf" } /* printed from resume-print.html */
   ];
 
@@ -21,7 +22,8 @@
   sum.className = "pill pill-open";
   sum.innerHTML =
     '<svg class="brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    '<path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download';
+    '<path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download' +
+    '<svg class="cv-dl-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   var menu = document.createElement("div");
   menu.className = "cv-dl-menu";
   FORMATS.forEach(function (f) {
@@ -142,6 +144,31 @@
     return lines.join("\n").replace(/\n{3,}/g, "\n\n") + "\n";
   }
 
+  // data/resume.json is close to the JSON Resume schema (jsonresume.org). The download
+  // tidies the few places where it differs: the real address instead of
+  // "name [at] domain [dot] tld", location as an object, no empty fields, and
+  // without the site's own "tailoring" block.
+  var COUNTRY = { Spain: "ES" };
+  function toJson(d) {
+    var copy = JSON.parse(JSON.stringify(d));
+    delete copy.tailoring;
+    var b = copy.basics || {};
+    if (b.email) b.email = String(b.email).replace(' [at] ', '@').replace(' [dot] ', '.');
+    if (typeof b.location === "string") {
+      var place = b.location.split(" · ")[0].split(",");
+      var country = (place[1] || "").trim();
+      b.location = { address: b.location, city: place[0].trim() };
+      if (COUNTRY[country]) b.location.countryCode = COUNTRY[country];
+    }
+    (function prune(o) {
+      Object.keys(o).forEach(function (k) {
+        if (o[k] === "" || o[k] == null) delete o[k];
+        else if (typeof o[k] === "object") prune(o[k]);
+      });
+    })(copy);
+    return JSON.stringify(copy, null, 2) + "\n";
+  }
+
   function rtfEsc(s) {
     var out = "";
     for (var i = 0; i < s.length; i++) {
@@ -168,5 +195,5 @@
     return "{\\rtf1\\ansi\\ansicpg1252\\deff0{\\fonttbl{\\f0\\fswiss Helvetica;}}\\f0\\fs22\n" + body + "}\n";
   }
 
-  window.ResumeExport = { text: toText, markdown: toMarkdown, rtf: toRtf };
+  window.ResumeExport = { text: toText, markdown: toMarkdown, rtf: toRtf, json: toJson };
 })();

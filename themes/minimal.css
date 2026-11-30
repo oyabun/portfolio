@@ -90,13 +90,19 @@
     padding: 0; margin: 0; color: var(--text); font: inherit; vertical-align: baseline; cursor: default;
   }
   .docker-chip:hover { transform: none; box-shadow: none; }
-  .docker-chip canvas, .docker-chip svg { display: none; }
+  /* no chip here: the Docker logo sits in the sentence, in the text colour */
+  .docker-chip canvas { display: none; }
+  .docker-chip svg { display: inline-block; position: static; width: auto; height: 0.74em; vertical-align: -0.04em; filter: none; }
+  .docker-chip svg g { fill: var(--text); }
   .docker-chip span { font: inherit; text-transform: capitalize; letter-spacing: inherit; text-shadow: none; background: none; }
   .hero-loc { text-decoration: none; }
   .hero-rule { display: none; }
   .hero-whisper { font-size: 15px; line-height: 1.7; color: var(--text-secondary); margin-top: 18px; }
   .hero-whisper strong { font-weight: 500; color: var(--text); }
   .hero-actions { margin-top: 28px; }
+  /* the narrow column fits the four logos on one line at three quarters of their size */
+  .hero-was { zoom: 0.88; border-top-style: solid; border-top-color: var(--dots); }
+  .hero-was-k { font-size: 13px; }
   .pill, button.pill, .hero-actions .pill-line { font-size: 13.5px; padding: 8px 14px; box-shadow: none; }
   .pill:hover, button.pill-dark:hover { transform: none; }
 
@@ -108,7 +114,7 @@
   }
   .mini-label svg, .mini-label i { display: none; }
   /* section titles carry the page: a clear step above the 15px row titles */
-  section > .wrap > .eyebrow, .mini-label, .detail h2 {
+  section > .wrap > .eyebrow, .meet-col > .eyebrow, .mini-label, .detail h2 {
     font-size: 20px; font-weight: 600; letter-spacing: -0.3px; line-height: 1.25; margin-bottom: 24px;
   }
 
@@ -129,13 +135,16 @@
   .hero-cards .t-contact .lines .k { width: auto; }
   .hero-cards .t-contact .lines > span { color: var(--text-secondary); }
   .t-contact .lines > a, .t-contact .lines > span {
-    justify-content: space-between; padding: 14px 0; font-size: 13.5px;
+    padding: 14px 0; font-size: 13.5px;
     border-top: 1px solid var(--dots); color: var(--text-secondary);
   }
   .t-contact .lines > :last-child { border-bottom: 1px solid var(--dots); }
   .t-contact .lines .k {
     font-family: var(--font-sans); font-size: 15px; font-weight: 500; letter-spacing: 0;
     text-transform: none; color: var(--text); width: auto;
+    /* pushes the value to the right edge; space-between would centre it, because
+       external rows carry a zero-width arrow as a third item */
+    margin-right: auto;
   }
   .t-contact .lines i { display: none; }
 
@@ -194,6 +203,14 @@
   .work.personal:not(:last-child) { padding-bottom: 0; }
   .agents { padding: var(--air) 0 120px; }
   .agents .mini { margin-top: 0; }
+  /* stacked in the one narrow column; "For humans" is the heading, so the card's own label goes */
+  .meet-col + .meet-col { margin-top: var(--air); }
+  .meet .t-contact .mini-label { display: none; }
+  .meet .agents-card .mini-label { font-size: 15px; font-weight: 500; letter-spacing: 0; margin-bottom: 4px; }
+  .meet .agents-txt { padding-top: 0; }
+  .meet .agents-txt p { font-size: 13.5px; }
+  .meet .agents-hint { margin-top: 18px !important; padding-top: 0; }
+  .meet .t-contact .lines { padding-top: 0; }
   .agents-card { display: block; }
   .agents-txt h3 { font-size: 15px; font-weight: 500; letter-spacing: 0; margin-bottom: 4px; }
   .agents-txt p { font-size: 13.5px; max-width: none; }

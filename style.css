@@ -1607,7 +1607,7 @@ main > .work:last-child { padding-bottom: 140px; }
   z-index: 2;
   width: 13px;
   height: 13px;
-  margin: 5px 0 -18px -3px;
+  margin: 5px 0 -18px -2px; /* centre on the rail: the line sits at 4.5px, the marker is 13px wide */
   border-radius: 50%;
   background: var(--link);
   box-shadow: 0 0 0 5px color-mix(in srgb, var(--link) 18%, transparent);
@@ -1692,6 +1692,8 @@ main > .work:last-child { padding-bottom: 140px; }
   .hero-face { width: 1.8em; height: 1.8em; margin: 0 0.12em; }
   /* tooltips must not widen the page: anchor them to the term's right edge */
   .term[data-tip]::after { left: auto; right: 0; width: min(240px, 78vw); }
+  /* the 0→1 term sits near the left edge of the title, so its tip opens to the right */
+  .hero-title .term[data-tip]::after { left: 0; right: auto; width: min(240px, 60vw); }
   body { overflow-x: hidden; }
 }
 
@@ -2536,6 +2538,9 @@ button.pill-dark:hover { transform: translateY(-2px); }
 .cv-dl summary { list-style: none; cursor: pointer; user-select: none; color: var(--text); }
 .cv-dl summary::-webkit-details-marker { display: none; }
 .cv-dl .brand { fill: none; }
+.cv-dl-caret { width: 14px; height: 14px; flex: none; margin-left: 2px; margin-right: -3px; opacity: 0.7; transition: transform 0.2s ease; }
+.cv-dl[open] .cv-dl-caret { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .cv-dl-caret { transition: none; } }
 .cv-dl-menu {
   position: absolute; top: calc(100% + 8px); left: 0; z-index: 60; min-width: 190px; padding: 6px;
   background: var(--highlight); border: 1px solid var(--dots); border-radius: 14px;
@@ -2647,6 +2652,15 @@ button.pill-dark:hover { transform: translateY(-2px); }
 /* About: how I work with AI */
 .docker-mark { display: inline-block; width: 4.05em; height: 0.67em; vertical-align: -0.02em; margin: 0 0.12em; background: currentColor; -webkit-mask: url(assets/docker-logo.svg) center / contain no-repeat; mask: url(assets/docker-logo.svg) center / contain no-repeat; }
 .detail .about-ai .ai-tools { margin: 20px 0 0; font-family: var(--font-mono); font-size: 13px; line-height: 1.7; color: var(--text-secondary); max-width: none; }
+/* each tool carries its logo: single-colour marks are masks tinted with the brand colour */
+.ai-tools .tool { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; vertical-align: middle; }
+.tool-logo { display: inline-block; flex: none; width: 15px; height: 15px; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+img.tool-logo { background: none; -webkit-mask: none; mask: none; border-radius: 4px; object-fit: cover; }
+.tl-claude { --m: url(assets/logos/claude.svg); background: #D97757; }
+.tl-opencode { --m: url(assets/logos/opencode.svg); background: var(--text); }
+.tl-qwen { --m: url(assets/logos/qwen.svg); background: #615CED; }
+.tl-playwright { --m: url(assets/logos/playwright.svg); background: #2EAD33; }
+.tl-figma { --m: url(assets/logos/figma.svg); background: #F24E1E; }
 .about-ai .ai-tools b { font-family: var(--font-sans); font-weight: 600; color: var(--text); margin-right: 10px; }
 
 /* a collapsed detail in a case study */
@@ -2658,6 +2672,28 @@ button.pill-dark:hover { transform: translateY(-2px); }
 .detail.case details.more summary::after { display: none; }
 .detail.case details.more[open] summary { margin-bottom: 4px; }
 
-/* home: experience and contact, now after the case studies */
 .hero:has(+ #lens) { padding-bottom: 56px; }
-.path .hero-cards { margin-top: 0; }
+/* hero: where I worked before, as a quiet row of logos, all in one colour (the text colour, softened) */
+.hero-was { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 16px 40px; margin: 32px 0 -10px; padding-top: 24px; border-top: 1px dashed var(--leader); color: var(--text); }
+.hero-was-k { flex-basis: 100%; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.04em; color: var(--text-secondary); }
+.was-logo { display: block; flex: none; width: auto; }
+.hero-was > svg, .was-metrist { opacity: 0.72; }
+/* sized so every wordmark has the same cap height (15px) and the letters share one centre line; the small nudges correct each file's own offset */
+.was-netdata { height: 27px; transform: translateY(1.15px); }
+.was-atrio { height: 34px; }
+.was-sngular { height: 16.5px; transform: translateY(-0.4px); }
+.was-metrist { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-sans); font-weight: 600; font-size: 21px; line-height: 1; letter-spacing: -0.35px; transform: translateY(0.35px); }
+.was-metrist .was-logo { height: 27px; border-radius: 6px; transform: translateY(-0.35px); }
+@media (max-width: 760px) { .hero-was { gap: 14px 26px; zoom: 0.85; } .hero-was-k { font-size: 13px; } }
+/* home, last block: two columns, for agents (the MCP) and for humans (contact).
+   Both cards share one build: a pill label, then the content on the 14/13px card scale, at one height. */
+.meet { margin-top: 0; align-items: stretch; }
+.meet-col { display: flex; flex-direction: column; min-width: 0; }
+.meet-col > .mini { flex: 1; }
+.meet .agents-card { flex-direction: column; align-items: stretch; gap: 0; }
+.meet .agents-txt { flex: 1; display: flex; flex-direction: column; padding-top: 28px; }
+.meet .agents-txt p { font-size: 14px; line-height: 1.55; }
+.meet .agents-hint { margin-top: auto !important; padding-top: 18px; font-size: 13px; }
+.meet .t-contact .lines { flex: 1; justify-content: space-between; margin-block: 0; padding-top: 28px; }
+.meet .mcp-copy { max-width: 100%; }
+@media (max-width: 760px) { .meet { gap: 48px; } }
