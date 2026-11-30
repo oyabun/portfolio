@@ -44,7 +44,7 @@
   a:hover { text-decoration-color: var(--dots); }
 
   /* --- header: a small quiet nav --- */
-  .top { padding-top: 72px; padding-bottom: 88px; }
+  .top { --top-pad: 72px; --top-gap: 88px; }
   .wordmark { font-size: 13.5px; font-weight: 500; }
   .top nav ul { gap: 18px; }
   .top nav a { font-size: 13.5px; }
@@ -308,6 +308,7 @@
     box-shadow: 0 1px 2px rgba(20, 20, 30, 0.06), 0 10px 22px -10px color-mix(in srgb, var(--link) 45%, transparent), 0 18px 30px -18px rgba(20, 20, 30, 0.28);
   }
   .cv-avatar:hover .cv-sticker { transform: rotate(3deg) scale(1.04); }
+  .cv-avatar { margin-left: 4px; }
   .cv-avatar::after { display: none; }
   .cv-id { flex-direction: column; align-items: flex-start; gap: 32px; margin-bottom: 20px; }
   .mini.cv-stat, .mini.cv-skill, .mini.cv-col { margin-top: 0; padding: 20px 0; border-top: 1px solid var(--dots); }
@@ -337,7 +338,7 @@
 
   @media (max-width: 667px) {
     & { --air: 80px; }
-    .top { padding-top: 28px; padding-bottom: 48px; }
+    .top { --top-pad: 28px; --top-gap: 48px; }
     .snaps { grid-template-columns: repeat(2, 1fr); }
     .personal .tile:has(.tile-preview), .xp-card { grid-template-columns: 112px minmax(0, 1fr); column-gap: 16px; }
     .personal .tile .tile-preview, .xp-shot { width: 112px; border-radius: 12px; }

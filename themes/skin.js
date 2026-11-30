@@ -24,7 +24,7 @@
         link.id = 'nan-skin-css';
         document.head.appendChild(link);
       }
-      link.href = base + '/' + id + '.css?v=39';
+      link.href = base + '/' + id + '.css?v=41';
     }
     if (id === 'os' && !osScript) {
       osScript = document.createElement('script');
@@ -33,6 +33,22 @@
     }
     document.dispatchEvent(new CustomEvent('nanskin', { detail: { skin: id || 'bento' } }));
   }
+
+  /* sticky header: flag the moment the bar pins so its backdrop can fade in */
+  var topEl = null, ticking = false;
+  function stuck() {
+    ticking = false;
+    topEl = topEl || document.querySelector('header.top');
+    if (!topEl) return;
+    var pin = parseFloat(getComputedStyle(topEl).top);
+    var on = !isNaN(pin) && window.scrollY > 0 && topEl.getBoundingClientRect().top <= pin + 0.5;
+    document.documentElement.classList.toggle('top-stuck', on);
+  }
+  function queue() { if (!ticking) { ticking = true; requestAnimationFrame(stuck); } }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  document.addEventListener('DOMContentLoaded', stuck);
+  document.addEventListener('nanskin', queue);
 
   var cur = 'bento';
   try {

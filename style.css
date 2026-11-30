@@ -105,9 +105,38 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-ra
 
 /* ----- header ----- */
 .top {
-  padding-top: 100px;
-  padding-bottom: 56px;
+  /* sticky: the tall top padding scrolls away, then the bar pins with --top-stuck of air around it */
+  --top-pad: 100px;
+  --top-gap: 56px;
+  --top-stuck: 16px;
+  position: sticky;
+  top: calc(var(--top-stuck) - var(--top-pad));
+  z-index: 50;
+  padding-top: var(--top-pad);
+  padding-bottom: var(--top-stuck);
+  margin-bottom: calc(var(--top-gap) - var(--top-stuck));
 }
+
+/* backdrop for the pinned bar: full-bleed, only appears once the header is stuck (class set in skin.js) */
+.top::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 100vw;
+  height: calc(100% - var(--top-pad) + var(--top-stuck));
+  transform: translateX(-50%);
+  z-index: -1;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--background) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border-bottom: 1px solid var(--dots);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+html.top-stuck .top::after { opacity: 1; }
+html { scroll-padding-top: 84px; }
 
 .top-inner {
   display: flex;
@@ -1494,6 +1523,9 @@ main > .work:last-child { padding-bottom: 140px; }
   display: inline-block;
   flex: none;
   line-height: 0;
+  /* the sticker is tilted 8deg, so its corners reach ~10px past its box:
+     pull it in so the tilted corner lines up with the text edge */
+  margin-left: 10px;
 }
 
 /* hibiscus glow that blooms behind the sticker on hover */
@@ -1536,7 +1568,7 @@ main > .work:last-child { padding-bottom: 140px; }
 
 .cv-avatar:active .cv-sticker { transform: rotate(0deg) scale(0.99); }
 
-.cv-id { display: flex; align-items: center; gap: 40px; }
+.cv-id { display: flex; align-items: center; gap: 36px; margin-bottom: 38px; }
 .cv-id-text { min-width: 0; flex: 1; }
 .cv-id h1 { margin: 0; }
 
@@ -1671,7 +1703,8 @@ main > .work:last-child { padding-bottom: 140px; }
 
 @media (max-width: 667px) {
   .cv-head .hero-card { padding: 24px; border-radius: 20px; }
-  .cv-id { flex-direction: column; align-items: flex-start; gap: 22px; }
+  .cv-id { flex-direction: column; align-items: flex-start; gap: 22px; margin-bottom: 8px; }
+  .cv-avatar { margin-left: 8px; }
   .cv-sticker { width: 120px; height: 120px; }
   .cv-skill-grid, .cv-two, .cv-stats { grid-template-columns: 1fr; }
   .cv-job { padding-left: 24px; }
@@ -1756,7 +1789,7 @@ main > .work:last-child { padding-bottom: 140px; }
 }
 
 @media (max-width: 667px) {
-  .top { padding-top: 40px; padding-bottom: 40px; }
+  .top { --top-pad: 40px; --top-gap: 40px; --top-stuck: 12px; }
   /* header: wordmark left, hamburger right; nav becomes a dropdown panel.
      header/main/footer share z-index:1, so lift the whole header while open
      or the panel paints underneath the hero card. */
@@ -1855,7 +1888,6 @@ main > .work:last-child { padding-bottom: 140px; }
 html.cryz-field #field { display: block; }
 
 /* fade the page background over the top band so the menu stays readable */
-html.cryz-field .top { position: relative; }
 /* the band is wider than the page on purpose; clip it so it can never make the page scroll sideways */
 html.cryz-field, html.cryz-field body { overflow-x: clip; }
 html.cryz-field .top::before {
