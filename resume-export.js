@@ -157,8 +157,9 @@
     if (typeof b.location === "string") {
       var place = b.location.split(" · ")[0].split(",");
       var country = (place[1] || "").trim();
-      b.location = { address: b.location, city: place[0].trim() };
-      if (COUNTRY[country]) b.location.countryCode = COUNTRY[country];
+      // only a real "City, Country" is split into parts; "100% remote, EU/US" stays a plain address
+      if (COUNTRY[country]) b.location = { address: b.location, city: place[0].trim(), countryCode: COUNTRY[country] };
+      else b.location = { address: b.location };
     }
     (function prune(o) {
       Object.keys(o).forEach(function (k) {

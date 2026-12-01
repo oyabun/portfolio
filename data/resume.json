@@ -24,7 +24,7 @@
     ],
     "phone": "",
     "url": "https://javieralonso.com",
-    "location": "Caceres, Spain · 100% remote / EU"
+    "location": "100% remote, EU/US · CET/CEST (Madrid time)"
   },
   "work": [
     {
@@ -60,7 +60,7 @@
       "endDate": "2021",
       "location": "Remote",
       "highlights": [
-        "Led the design of the Sysdig Secure feature for providing security and compliance monitoring for containers across the development and production lifecycle.",
+        "Led the design of the Sysdig Secure feature for providing security and compliance monitoring for Kubernetes containers across the development and production lifecycle.",
         "Migrated team from Sketch → Figma; built a scalable design system integrated with Git/Slack.",
         "Created custom research framework with Dovetail & advanced analytics.",
         "Trained team on research methods, increasing autonomy in testing and instrumentation."
@@ -200,7 +200,9 @@
     {
       "name": "Design Systems",
       "keywords": [
-        "Tokens/Variables",
+        "Design Tokens/Variables",
+        "Storybook",
+        "Figma Code Connect",
         "Git Integration",
         "Slack Integration",
         "Scaling"
@@ -229,6 +231,8 @@
         "HTML",
         "CSS",
         "JavaScript",
+        "React",
+        "Electron",
         "Ruby",
         "Go",
         "GitHub",

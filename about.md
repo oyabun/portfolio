@@ -23,7 +23,7 @@ I design for developers. I was a developer before moving into design, and I stil
 - **Design in code.** I design in code a lot. Sometimes I use Figma for fine-tuning, through the Figma MCP.
 - **In parallel, then consolidate.** Most of the time I explore multiple flows in parallel. Then I consolidate them based on data, feedback and taste.
 
-What I use: Claude, OpenCode with Qwen 3.8, two Hermes agents, Agentation, Playwright and the Figma MCP.
+What I use. Models: Claude, Qwen 3.8 and DeepSeek 4. Tools: Docker Sandboxes, Docker Desktop, OpenCode, two Hermes agents, Agentation and Playwright. MCPs: my own MCP servers and the Figma MCP.
 
 ## Drawing talks
 

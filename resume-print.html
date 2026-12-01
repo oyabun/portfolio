@@ -88,7 +88,7 @@
         var mail = b.email ? String(b.email).replace(" [at] ", "@").replace(" [dot] ", ".") : "";
         var contact = [["Email", mail, "mailto:" + mail], ["Web", bare(b.url), b.url]];
         (b.profiles || []).forEach(function (p) { contact.push([p.network, bare(p.url), p.url]); });
-        contact.push(["Based", String(b.location || "").split(" · ")[0], ""]);
+        contact.push(["Location", String(b.location || ""), ""]);
 
         var h = "";
         h += '<div class="who"><img src="assets/memoji.webp" alt=""></div>';

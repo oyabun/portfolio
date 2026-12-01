@@ -2,7 +2,7 @@
 
 Staff Product Designer / AI and Agentic Flows UX Lead
 
-- Caceres, Spain · 100% remote / EU
+- 100% remote, EU/US · CET/CEST (Madrid time)
 - hello [at] javieralonso [dot] com
 - https://javieralonso.com
 - LinkedIn: http://www.linkedin.com/in/javieralonsogomez
@@ -34,7 +34,7 @@ Staff Product Designer with 20+ years in digital products, the last decade on mo
 ### Sysdig · Lead Product Designer & Design System Lead
 *2020 - 2021 · Remote*
 
-- Led the design of the Sysdig Secure feature for providing security and compliance monitoring for containers across the development and production lifecycle.
+- Led the design of the Sysdig Secure feature for providing security and compliance monitoring for Kubernetes containers across the development and production lifecycle.
 - Migrated team from Sketch → Figma; built a scalable design system integrated with Git/Slack.
 - Created custom research framework with Dovetail & advanced analytics.
 - Trained team on research methods, increasing autonomy in testing and instrumentation.
@@ -80,10 +80,10 @@ Staff Product Designer with 20+ years in digital products, the last decade on mo
 ## Skills
 
 - Design Craft: Figma, Custom Plugins, Advanced Prototypes
-- Design Systems: Tokens/Variables, Git Integration, Slack Integration, Scaling
+- Design Systems: Design Tokens/Variables, Storybook, Figma Code Connect, Git Integration, Slack Integration, Scaling
 - Research & Feedback: Customer Interviews, Usability Testing, Insight Synthesis
 - Data & Analytics: Dovetail, Maze, FullStory, A/B Testing
-- Technical Fluency: HTML, CSS, JavaScript, Ruby, Go, GitHub, GitHub Actions, PHP, CLI, Linux
+- Technical Fluency: HTML, CSS, JavaScript, React, Electron, Ruby, Go, GitHub, GitHub Actions, PHP, CLI, Linux
 - Advanced Prototyping: Figma, Claude Code, MCPs, Pencil, Lovable, v0, Bolt, Origami
 - AI/LLM Tooling: Inference Engines, MCPs, LLM Evaluation, Skills, Agents
 

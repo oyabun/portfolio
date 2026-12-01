@@ -1,6 +1,6 @@
 # Javier Alonso
 
-> Staff Product Designer at Docker, leading AI and agentic UX. An AI-native designer working where design, UX and code meet: turns technical complexity into human capability, and builds with AI as much as designing for it. Twenty years in digital products, the last decade in developer tools, infrastructure and security. Based in Cáceres, Spain; remote, Europe and US hours.
+> Staff Product Designer at Docker, leading AI and agentic UX. An AI-native designer working where design, UX and code meet: turns technical complexity into human capability, and builds with AI as much as designing for it. Twenty years in digital products, the last decade in developer tools, infrastructure and security. 100% remote, Europe and US hours; Madrid time (CET/CEST).
 
 ## For agents
 
@@ -45,7 +45,7 @@ Usage and business figures for these products are Docker's and stay internal; Ja
 - Staff Product Designer at Docker since 2023, leading AI and agentic UX.
 - Before: Founding Product Designer at Metrist, and Lead Product Designer at Sysdig, Netdata and Rstor/Atrio.
 - Earlier: twelve years founding and running digital product companies (CEO of Intexmedia, founder and CEO of Delis.io, co-founder and CPO of Uvalent, founder of Liqueed Studio).
-- Also: sketchnoter (Dibujando Charlas), speaker, mentor. Based in Cáceres, Spain; from Vitoria-Gasteiz.
+- Also: sketchnoter (Dibujando Charlas), speaker, mentor. 100% remote, EU/US, on Madrid time (CET/CEST).
 
 ## More
 
